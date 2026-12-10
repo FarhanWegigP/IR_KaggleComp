@@ -21,9 +21,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--ids", default="stable", choices=["cache", "stable", "none"])
 ap.add_argument("--cuts", default="71,78")
 ap.add_argument("--test", action="store_true")
+ap.add_argument("--src", default="v3k", help="tag cache fitur (v3k, v5c)")
+ap.add_argument("--drop", default="", help="prefix fitur yang dibuang, pisah koma (mis. cx_)")
+ap.add_argument("--tag", default="")
 a = ap.parse_args()
 T = time.time()
-TAG = f"v4lgb_{a.ids}"
+TAG = a.tag or f"v4lgb_{a.ids}"
+DROP = [d for d in a.drop.split(",") if d]
 
 
 def prep(df):
@@ -35,11 +39,12 @@ def prep(df):
 
 
 def fit(cut):
-    tr = prep(E.load_train(R.TRAIN_CUTS[cut], tag="v3k")).sort(["cut", "user_id"])
+    tr = prep(E.load_train(R.TRAIN_CUTS[cut], tag=a.src)).sort(["cut", "user_id"])
     feats = R.feat_cols(tr)
     if a.ids == "none":
         feats = [f for f in feats if f not in v4_ids.CAT_COLS]
-    print(f"[{time.time()-T:.0f}s] cut {cut}: train {R.TRAIN_CUTS[cut]} {tr.height:,} baris | {len(feats)} fitur | ids={a.ids}", flush=True)
+    feats = [f for f in feats if not any(f.startswith(d) for d in DROP)]
+    print(f"[{time.time()-T:.0f}s] cut {cut}: train {R.TRAIN_CUTS[cut]} {tr.height:,} baris | {len(feats)} fitur | ids={a.ids} src={a.src} drop={DROP}", flush=True)
     m = R.fit_lgb(tr, feats, norm=False)
     del tr; gc.collect()
     return m, feats
@@ -59,7 +64,7 @@ def score(m, feats, path):
 
 if a.test:
     m, feats = fit(P.TEST_CUT)
-    out = score(m, feats, P.CACHE / "v3k_test_85.parquet")
+    out = score(m, feats, P.CACHE / f"{a.src}_test_85.parquet")
     assert out["user_id"].n_unique() == P.sub_users().len()
     out.drop("is_repeat").write_parquet(P.CACHE / f"{TAG}_test_scores.parquet")
     print(f"[{time.time()-T:.0f}s] tersimpan cache/{TAG}_test_scores.parquet ({out.height:,} baris)")
@@ -67,7 +72,7 @@ else:
     res = {}
     for vc in [int(c) for c in a.cuts.split(",")]:
         m, feats = fit(vc)
-        va = score(m, feats, P.CACHE / f"v3k_tgt_{vc}.parquet")
+        va = score(m, feats, P.CACHE / f"{a.src}_tgt_{vc}.parquet")
         tv = P.week_target(vc); P._ev = None
         r = R.recall_report(va, "s_lgbnn", tv)
         res[vc] = r[0]

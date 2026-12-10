@@ -1,0 +1,18 @@
+[    21s | RAM bebas 5.1G] cut 57: kandidat lengkap 3,484,004 baris, 7,288 user target
+[    26s | RAM bebas 3.5G] cut 57: tersimpan v5c_train_57_0.15.parquet 527,369 baris, 5,653 pos (22s)
+[    39s | RAM bebas 4.6G] cut 60: kandidat lengkap 3,338,057 baris, 7,086 user target
+[    44s | RAM bebas 4.1G] cut 60: tersimpan v5c_train_60_0.15.parquet 505,304 baris, 5,422 pos (18s)
+[    56s | RAM bebas 4.5G] cut 67: kandidat lengkap 3,169,305 baris, 6,939 user target
+[    60s | RAM bebas 3.9G] cut 67: tersimpan v5c_train_67_0.15.parquet 479,792 baris, 5,164 pos (16s)
+[    75s | RAM bebas 4.6G] cut 71: kandidat lengkap 4,674,671 baris, 10,364 user target
+[    81s | RAM bebas 2.0G] cut 71: tersimpan v5c_train_71_0.15.parquet 707,632 baris, 7,585 pos (21s)
+[    97s | RAM bebas 3.6G] cut 74: kandidat lengkap 6,141,772 baris, 13,501 user target
+[   104s | RAM bebas 1.9G] cut 74: tersimpan v5c_train_74_0.15.parquet 929,735 baris, 9,943 pos (23s)
+[   122s | RAM bebas 4.2G] cut 78: kandidat lengkap 6,482,133 baris, 14,038 user target
+[   129s | RAM bebas 1.9G] cut 78: tersimpan v5c_train_78_0.15.parquet 981,196 baris, 10,430 pos (24s)
+[     3s | RAM bebas 5.8G] v5c_tgt_71: konteks dihitung (7,009,808 baris)
+[    22s | RAM bebas 6.1G] v5c_tgt_71: tersimpan (7,009,808 baris)
+[    27s | RAM bebas 2.3G] v5c_tgt_78: konteks dihitung (9,562,281 baris)
+[    53s | RAM bebas 5.7G] v5c_tgt_78: tersimpan (9,562,281 baris)
+[    58s | RAM bebas 3.3G] v5c_test_85: konteks dihitung (9,012,166 baris)
+[    83s | RAM bebas 5.4G] v5c_test_85: tersimpan (9,012,166 baris)

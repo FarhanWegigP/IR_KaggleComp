@@ -218,6 +218,7 @@ Dua tahap, semua pakai **polars**:
 - Evaluasi blend validasi: `python v4_blend.py --base SPEC --cand SPEC ...` (RRF K=20 + CI90).
 - Detail, grid, dan cara bikin ulang: EXPERIMENTS.md §15. Public LB v4 = **0,43394** (10 Des).
 - §16: DCN dengan 4–5 cut train dan lgbnn dengan ID stabil **tidak menaikkan** final (selisih ±0,001, CI mencakup 0).
+- §17 (`v5_ctx.py`): fitur konteks per user (24 `cx_*`, dihitung atas kandidat lengkap) dan bagging sampel negatif **tidak menaikkan** final. Beda sampel negatif saja menggeser skor 1 cut ±0,003, jadi resolusi validasi ±0,002–0,003. Ranker tampak jenuh di ±0,426; ruang tersisa di kandidat.
 
 ## Rencana v2 (prioritas)
 1. **Naikkan recall kandidat (>0,561):**

@@ -1,0 +1,10 @@
+[1s] cut 71: train [57, 60, 64] 1,510,619 baris | 131 fitur | ids=stable src=v5c drop=[]
+[305s] cut 71 v5lgb_ctx: recall@30 0.4182 (rep 0.2906 exp 0.1277)
+[305s] cut 78: train [64, 67, 71] 1,665,370 baris | 131 fitur | ids=stable src=v5c drop=[]
+[639s] cut 78 v5lgb_ctx: recall@30 0.4148 (rep 0.2841 exp 0.1307)
+RINGKASAN v5lgb_ctx: 71: 0.4182 | 78: 0.4148 | rata 0.4165
+[1s] cut 71: train [57, 60, 64] 1,510,619 baris | 107 fitur | ids=stable src=v5c drop=['cx_']
+[279s] cut 71 v5lgb_noctx: recall@30 0.4221 (rep 0.2908 exp 0.1312)
+[280s] cut 78: train [64, 67, 71] 1,665,370 baris | 107 fitur | ids=stable src=v5c drop=['cx_']
+[606s] cut 78 v5lgb_noctx: recall@30 0.4135 (rep 0.2844 exp 0.1291)
+RINGKASAN v5lgb_noctx: 71: 0.4221 | 78: 0.4135 | rata 0.4178

@@ -324,3 +324,35 @@ Bug ID kategori (§15) **hampir tidak berdampak ke GBDT** (cut 78, tempat kode t
 | DCN 3 cut + 5 cut + lgbnn stabil (cut 78 saja) | – | 0,4207 | −0,0007 |
 
 **Keputusan:** tidak ada yang lolos kriteria §11. **Final tetap `submission_v4_dcn_lgbnn.csv`**, tidak ada submit baru. Kenaikan berikutnya kemungkinan harus dari sinyal baru (fitur konteks per user, re-ranker set-wise, atau kandidat), bukan dari jumlah data atau perbaikan ID.
+
+## 17. v5: Fitur konteks per user & bagging sampel negatif (10 Des 2026)
+Script `v5_ctx.py` (build), `v4_dcn.py --src v5c [--drop cx_]`, `v4_lgbnn.py --src v5c [--drop cx_]`. Log: `output/v5_ctx_build.log`, `v5_dcn.log`, `v5_lgbnn.log`, `v5_blend_bag.log`.
+
+**Masalah yang dipecahkan.** `v3_build.train_part` men-downsample negatif SEBELUM fitur dihitung, jadi statistik per user dari cache train akan bias terhadap frame val/test (lengkap). `v5_ctx.py` membangun ulang kandidat lengkap tiap cut train, menghitung fitur konteks, baru men-downsample (neg 0,15). Build 7 cut + 3 frame val/test ±3,5 menit (RAM bebas ±5 GB).
+- **24 fitur konteks `cx_*`:** persentil dalam user untuk 17 kolom (sas_logp, cv1/cv2/c2b/b2b_rel, knn_score, i_buy7, i_buy1, i_click3, i_conv14, i_trend7_28, i_users7, ui_wdecay, uc_frac, ub_frac, price_ratio, nsrc); `cx_sas_dmax` (selisih ke maks user), `cx_sas_p` (softmax SAS atas kandidat user), `cx_sas_z`, `cx_buy7_rmax`, `cx_cv2_rmax`, `cx_ncand`, `cx_nrep`.
+- **Cek (`v5_ctx.py check`):** nilai fitur untuk pasangan yang sama identik dengan v3k (selisih 0), positif sama (cut 74: 9.943 vs 9.944). **Tapi negatif terpilih hanya ±2/3 sama**, karena urutan baris kandidat tidak deterministik antar run (`group_by` polars). Karena itu pembanding = model di cache v5c yang sama tanpa `cx_*`.
+
+**Hasil (rata-rata 71/78, pasangan dengan sampel yang sama):**
+
+| Model | Cut 71 | Cut 78 | Rata-rata |
+|---|---|---|---|
+| DCN noid e3, tanpa cx | 0,4304 | 0,4197 | **0,4250** |
+| DCN noid e3, dengan cx | 0,4301 | 0,4186 | 0,4243 |
+| DCN noid e2, tanpa cx / dengan cx | 0,4298 / 0,4297 | 0,4197 / 0,4180 | 0,4248 / 0,4239 |
+| lgbnn (ID stabil), tanpa cx | 0,4221 | 0,4135 | **0,4178** |
+| lgbnn (ID stabil), dengan cx | 0,4182 | 0,4148 | 0,4165 |
+
+**Fitur konteks tidak membantu** (DCN −0,0007, lgbnn −0,0013; arah lgbnn berlawanan antar cut). Dugaan: informasi relatif per user sudah tertangkap fitur rank sumber (`*_r`, `ui_recency_rank`) dan `sas_logp`/`sas_gap` yang sudah ternormalisasi.
+
+**Noise sampel negatif.** lgbnn dengan fitur identik: v3k 0,4192 / 0,4147 vs v5c 0,4221 / 0,4135. Beda sampel negatif saja menggeser satu cut sampai ±0,003. **Resolusi validasi kita ±0,002–0,003 per model tunggal.**
+
+**Bagging dua sampel negatif (blend RRF, BASE = final v4, 0,4304 / 0,4214):**
+
+| Kandidat | Cut 71 | Cut 78 | vs BASE [CI90] |
+|---|---|---|---|
+| DCN (v3k + v5c) + lgbnn v3k | 0,4305 | 0,4211 | −0,0001 [−0,0006, +0,0004] |
+| DCN v3k + lgbnn (v3k + v5c) | 0,4308 | 0,4206 | −0,0002 [−0,0009, +0,0005] |
+| DCN (v3k + v5c) + lgbnn (v3k + v5c) | 0,4308 | 0,4203 | −0,0004 [−0,0011, +0,0003] |
+| + DCN dengan cx | 0,4300 | 0,4202 | −0,0008 [−0,0017, −0,0000] |
+
+**Keputusan:** fitur konteks dan bagging dibuang. **Final tetap `submission_v4_dcn_lgbnn.csv`.** Sisi ranker (model, data, fitur relatif, ensemble) tampaknya sudah jenuh di ±0,426 untuk kandidat v3k. Ruang tersisa ada di kandidat: ±37% pembelian explore tidak ada di kandidat (§1).

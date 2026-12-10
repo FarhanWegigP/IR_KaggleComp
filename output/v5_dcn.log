@@ -1,0 +1,84 @@
+[     0s | RAM bebas 7.2G | VRAM 0.0G] === VAL CUT 71 | train [57, 60, 64] | drop [] | 2 konfigurasi ===
+[    12s | RAM bebas 6.0G | VRAM 0.7G] train 1,510,619 baris (16,243 pos) | 128 num + 104 flag
+[    71s | RAM bebas 3.8G | VRAM 3.9G] [v5c_ctx_e2] cut 71 seed 42 ep 1/2 loss 0.0641 [2s] | val recall@30 0.4256 (rep 0.2941 exp 0.1314)
+[    80s | RAM bebas 3.7G | VRAM 3.9G] [v5c_ctx_e2] cut 71 seed 42 ep 2/2 loss 0.0342 [1s] | val recall@30 0.4294 (rep 0.2924 exp 0.1370)
+[    97s | RAM bebas 3.5G | VRAM 3.9G] [v5c_ctx_e2] cut 71 seed 43 ep 1/2 loss 0.0572 [1s] | val recall@30 0.4282 (rep 0.2930 exp 0.1352)
+[   107s | RAM bebas 3.5G | VRAM 3.9G] [v5c_ctx_e2] cut 71 seed 43 ep 2/2 loss 0.0343 [2s] | val recall@30 0.4299 (rep 0.2929 exp 0.1370)
+[   124s | RAM bebas 3.6G | VRAM 3.9G] [v5c_ctx_e2] cut 71 seed 44 ep 1/2 loss 0.0570 [1s] | val recall@30 0.4279 (rep 0.2940 exp 0.1340)
+[   133s | RAM bebas 3.6G | VRAM 3.9G] [v5c_ctx_e2] cut 71 seed 44 ep 2/2 loss 0.0343 [1s] | val recall@30 0.4282 (rep 0.2934 exp 0.1348)
+[   141s | RAM bebas 3.9G | VRAM 3.9G] [v5c_ctx_e2] cut 71 FINAL recall@30 0.4297 (rep 0.2929 exp 0.1368)
+[   155s | RAM bebas 3.1G | VRAM 3.9G] [v5c_ctx_e3] cut 71 seed 42 ep 1/3 loss 0.0692 [1s] | val recall@30 0.4271 (rep 0.2940 exp 0.1331)
+[   169s | RAM bebas 3.1G | VRAM 3.9G] [v5c_ctx_e3] cut 71 seed 42 ep 2/3 loss 0.0345 [1s] | val recall@30 0.4276 (rep 0.2920 exp 0.1356)
+[   183s | RAM bebas 3.1G | VRAM 3.9G] [v5c_ctx_e3] cut 71 seed 42 ep 3/3 loss 0.0336 [1s] | val recall@30 0.4296 (rep 0.2930 exp 0.1365)
+[   205s | RAM bebas 3.4G | VRAM 3.9G] [v5c_ctx_e3] cut 71 seed 43 ep 1/3 loss 0.0609 [1s] | val recall@30 0.4285 (rep 0.2932 exp 0.1353)
+[   214s | RAM bebas 3.4G | VRAM 3.9G] [v5c_ctx_e3] cut 71 seed 43 ep 2/3 loss 0.0345 [1s] | val recall@30 0.4279 (rep 0.2924 exp 0.1354)
+[   224s | RAM bebas 2.6G | VRAM 3.9G] [v5c_ctx_e3] cut 71 seed 43 ep 3/3 loss 0.0336 [2s] | val recall@30 0.4311 (rep 0.2935 exp 0.1376)
+[   241s | RAM bebas 2.6G | VRAM 3.9G] [v5c_ctx_e3] cut 71 seed 44 ep 1/3 loss 0.0607 [1s] | val recall@30 0.4257 (rep 0.2935 exp 0.1322)
+[   250s | RAM bebas 2.6G | VRAM 3.9G] [v5c_ctx_e3] cut 71 seed 44 ep 2/3 loss 0.0345 [1s] | val recall@30 0.4273 (rep 0.2936 exp 0.1336)
+[   260s | RAM bebas 2.6G | VRAM 3.9G] [v5c_ctx_e3] cut 71 seed 44 ep 3/3 loss 0.0337 [1s] | val recall@30 0.4279 (rep 0.2918 exp 0.1360)
+[   268s | RAM bebas 3.1G | VRAM 3.9G] [v5c_ctx_e3] cut 71 FINAL recall@30 0.4301 (rep 0.2928 exp 0.1373)
+[   268s | RAM bebas 3.3G | VRAM 0.0G] === VAL CUT 78 | train [64, 67, 71] | drop [] | 2 konfigurasi ===
+[   284s | RAM bebas 2.6G | VRAM 0.8G] train 1,665,370 baris (17,917 pos) | 128 num + 102 flag
+[   355s | RAM bebas 1.2G | VRAM 5.1G] [v5c_ctx_e2] cut 78 seed 42 ep 1/2 loss 0.0668 [2s] | val recall@30 0.4169 (rep 0.2865 exp 0.1304)
+[   360s | RAM bebas 1.3G | VRAM 5.1G] [v5c_ctx_e2] cut 78 seed 42 ep 2/2 loss 0.0349 [1s] | val recall@30 0.4176 (rep 0.2854 exp 0.1322)
+[   368s | RAM bebas 1.1G | VRAM 5.1G] [v5c_ctx_e2] cut 78 seed 43 ep 1/2 loss 0.0549 [1s] | val recall@30 0.4164 (rep 0.2841 exp 0.1323)
+[   373s | RAM bebas 1.1G | VRAM 5.1G] [v5c_ctx_e2] cut 78 seed 43 ep 2/2 loss 0.0349 [1s] | val recall@30 0.4184 (rep 0.2865 exp 0.1319)
+[   381s | RAM bebas 1.1G | VRAM 5.1G] [v5c_ctx_e2] cut 78 seed 44 ep 1/2 loss 0.0730 [1s] | val recall@30 0.4179 (rep 0.2859 exp 0.1320)
+[   386s | RAM bebas 1.0G | VRAM 5.1G] [v5c_ctx_e2] cut 78 seed 44 ep 2/2 loss 0.0349 [1s] | val recall@30 0.4183 (rep 0.2851 exp 0.1332)
+[   389s | RAM bebas 0.9G | VRAM 5.1G] [v5c_ctx_e2] cut 78 FINAL recall@30 0.4180 (rep 0.2856 exp 0.1324)
+[   395s | RAM bebas 0.4G | VRAM 5.1G] [v5c_ctx_e3] cut 78 seed 42 ep 1/3 loss 0.0722 [2s] | val recall@30 0.4168 (rep 0.2860 exp 0.1308)
+[   399s | RAM bebas 0.4G | VRAM 5.1G] [v5c_ctx_e3] cut 78 seed 42 ep 2/3 loss 0.0352 [1s] | val recall@30 0.4196 (rep 0.2854 exp 0.1342)
+[   404s | RAM bebas 0.5G | VRAM 5.1G] [v5c_ctx_e3] cut 78 seed 42 ep 3/3 loss 0.0343 [2s] | val recall@30 0.4184 (rep 0.2850 exp 0.1334)
+[   412s | RAM bebas 0.7G | VRAM 5.1G] [v5c_ctx_e3] cut 78 seed 43 ep 1/3 loss 0.0581 [1s] | val recall@30 0.4158 (rep 0.2846 exp 0.1312)
+[   417s | RAM bebas 0.7G | VRAM 5.1G] [v5c_ctx_e3] cut 78 seed 43 ep 2/3 loss 0.0351 [1s] | val recall@30 0.4172 (rep 0.2848 exp 0.1324)
+[   422s | RAM bebas 0.8G | VRAM 5.1G] [v5c_ctx_e3] cut 78 seed 43 ep 3/3 loss 0.0343 [1s] | val recall@30 0.4179 (rep 0.2847 exp 0.1332)
+[   431s | RAM bebas 0.8G | VRAM 5.1G] [v5c_ctx_e3] cut 78 seed 44 ep 1/3 loss 0.0795 [2s] | val recall@30 0.4168 (rep 0.2859 exp 0.1309)
+[   435s | RAM bebas 0.8G | VRAM 5.1G] [v5c_ctx_e3] cut 78 seed 44 ep 2/3 loss 0.0351 [1s] | val recall@30 0.4176 (rep 0.2841 exp 0.1334)
+[   440s | RAM bebas 0.8G | VRAM 5.1G] [v5c_ctx_e3] cut 78 seed 44 ep 3/3 loss 0.0344 [2s] | val recall@30 0.4187 (rep 0.2851 exp 0.1335)
+[   444s | RAM bebas 0.8G | VRAM 5.1G] [v5c_ctx_e3] cut 78 FINAL recall@30 0.4186 (rep 0.2853 exp 0.1334)
+
+RINGKASAN GRID
+  v5c_ctx_e2                   71: 0.4297 | 78: 0.4180 | rata 0.4239  per-epoch rata: 0.4222 0.4236
+  v5c_ctx_e3                   71: 0.4301 | 78: 0.4186 | rata 0.4243  per-epoch rata: 0.4218 0.4228 0.4239
+[     0s | RAM bebas 6.3G | VRAM 0.0G] === VAL CUT 71 | train [57, 60, 64] | drop ['cx_'] | 2 konfigurasi ===
+[    10s | RAM bebas 5.1G | VRAM 0.6G] train 1,510,619 baris (16,243 pos) | 104 num + 84 flag
+[    53s | RAM bebas 4.1G | VRAM 3.2G] [v5c_noctx_e2] cut 71 seed 42 ep 1/2 loss 0.0624 [2s] | val recall@30 0.4250 (rep 0.2945 exp 0.1306)
+[    57s | RAM bebas 4.1G | VRAM 3.2G] [v5c_noctx_e2] cut 71 seed 42 ep 2/2 loss 0.0343 [1s] | val recall@30 0.4284 (rep 0.2926 exp 0.1359)
+[    62s | RAM bebas 4.1G | VRAM 3.2G] [v5c_noctx_e2] cut 71 seed 43 ep 1/2 loss 0.0708 [1s] | val recall@30 0.4286 (rep 0.2935 exp 0.1351)
+[    66s | RAM bebas 3.8G | VRAM 3.2G] [v5c_noctx_e2] cut 71 seed 43 ep 2/2 loss 0.0344 [1s] | val recall@30 0.4294 (rep 0.2934 exp 0.1360)
+[    71s | RAM bebas 3.8G | VRAM 3.2G] [v5c_noctx_e2] cut 71 seed 44 ep 1/2 loss 0.0611 [1s] | val recall@30 0.4266 (rep 0.2940 exp 0.1326)
+[    74s | RAM bebas 3.9G | VRAM 3.2G] [v5c_noctx_e2] cut 71 seed 44 ep 2/2 loss 0.0344 [1s] | val recall@30 0.4305 (rep 0.2935 exp 0.1370)
+[    76s | RAM bebas 3.8G | VRAM 3.2G] [v5c_noctx_e2] cut 71 FINAL recall@30 0.4298 (rep 0.2934 exp 0.1364)
+[    80s | RAM bebas 3.7G | VRAM 3.2G] [v5c_noctx_e3] cut 71 seed 42 ep 1/3 loss 0.0675 [1s] | val recall@30 0.4261 (rep 0.2944 exp 0.1318)
+[    83s | RAM bebas 3.8G | VRAM 3.2G] [v5c_noctx_e3] cut 71 seed 42 ep 2/3 loss 0.0346 [1s] | val recall@30 0.4258 (rep 0.2922 exp 0.1336)
+[    86s | RAM bebas 3.8G | VRAM 3.2G] [v5c_noctx_e3] cut 71 seed 42 ep 3/3 loss 0.0338 [1s] | val recall@30 0.4284 (rep 0.2937 exp 0.1347)
+[    92s | RAM bebas 3.9G | VRAM 3.2G] [v5c_noctx_e3] cut 71 seed 43 ep 1/3 loss 0.0775 [1s] | val recall@30 0.4274 (rep 0.2938 exp 0.1336)
+[    95s | RAM bebas 3.9G | VRAM 3.2G] [v5c_noctx_e3] cut 71 seed 43 ep 2/3 loss 0.0346 [1s] | val recall@30 0.4289 (rep 0.2940 exp 0.1349)
+[    98s | RAM bebas 3.9G | VRAM 3.2G] [v5c_noctx_e3] cut 71 seed 43 ep 3/3 loss 0.0338 [1s] | val recall@30 0.4306 (rep 0.2940 exp 0.1366)
+[   104s | RAM bebas 3.9G | VRAM 3.2G] [v5c_noctx_e3] cut 71 seed 44 ep 1/3 loss 0.0660 [1s] | val recall@30 0.4244 (rep 0.2935 exp 0.1309)
+[   107s | RAM bebas 3.9G | VRAM 3.2G] [v5c_noctx_e3] cut 71 seed 44 ep 2/3 loss 0.0346 [1s] | val recall@30 0.4288 (rep 0.2938 exp 0.1350)
+[   110s | RAM bebas 3.9G | VRAM 3.2G] [v5c_noctx_e3] cut 71 seed 44 ep 3/3 loss 0.0338 [1s] | val recall@30 0.4307 (rep 0.2923 exp 0.1384)
+[   112s | RAM bebas 3.9G | VRAM 3.2G] [v5c_noctx_e3] cut 71 FINAL recall@30 0.4304 (rep 0.2936 exp 0.1368)
+[   112s | RAM bebas 3.9G | VRAM 0.0G] === VAL CUT 78 | train [64, 67, 71] | drop ['cx_'] | 2 konfigurasi ===
+[   124s | RAM bebas 3.2G | VRAM 0.7G] train 1,665,370 baris (17,917 pos) | 104 num + 82 flag
+[   184s | RAM bebas 2.7G | VRAM 4.2G] [v5c_noctx_e2] cut 78 seed 42 ep 1/2 loss 0.0623 [2s] | val recall@30 0.4159 (rep 0.2874 exp 0.1286)
+[   188s | RAM bebas 2.7G | VRAM 4.2G] [v5c_noctx_e2] cut 78 seed 42 ep 2/2 loss 0.0350 [1s] | val recall@30 0.4197 (rep 0.2874 exp 0.1322)
+[   196s | RAM bebas 2.7G | VRAM 4.2G] [v5c_noctx_e2] cut 78 seed 43 ep 1/2 loss 0.0621 [1s] | val recall@30 0.4154 (rep 0.2851 exp 0.1303)
+[   200s | RAM bebas 2.7G | VRAM 4.2G] [v5c_noctx_e2] cut 78 seed 43 ep 2/2 loss 0.0350 [2s] | val recall@30 0.4181 (rep 0.2876 exp 0.1304)
+[   207s | RAM bebas 2.7G | VRAM 4.2G] [v5c_noctx_e2] cut 78 seed 44 ep 1/2 loss 0.0620 [1s] | val recall@30 0.4163 (rep 0.2868 exp 0.1295)
+[   212s | RAM bebas 2.7G | VRAM 4.2G] [v5c_noctx_e2] cut 78 seed 44 ep 2/2 loss 0.0350 [1s] | val recall@30 0.4194 (rep 0.2868 exp 0.1325)
+[   215s | RAM bebas 2.6G | VRAM 4.2G] [v5c_noctx_e2] cut 78 FINAL recall@30 0.4197 (rep 0.2876 exp 0.1321)
+[   220s | RAM bebas 2.2G | VRAM 4.2G] [v5c_noctx_e3] cut 78 seed 42 ep 1/3 loss 0.0672 [2s] | val recall@30 0.4161 (rep 0.2872 exp 0.1289)
+[   224s | RAM bebas 2.2G | VRAM 4.2G] [v5c_noctx_e3] cut 78 seed 42 ep 2/3 loss 0.0352 [1s] | val recall@30 0.4177 (rep 0.2862 exp 0.1315)
+[   228s | RAM bebas 2.2G | VRAM 4.2G] [v5c_noctx_e3] cut 78 seed 42 ep 3/3 loss 0.0345 [2s] | val recall@30 0.4195 (rep 0.2868 exp 0.1328)
+[   236s | RAM bebas 2.0G | VRAM 4.2G] [v5c_noctx_e3] cut 78 seed 43 ep 1/3 loss 0.0670 [1s] | val recall@30 0.4145 (rep 0.2856 exp 0.1289)
+[   240s | RAM bebas 1.7G | VRAM 4.2G] [v5c_noctx_e3] cut 78 seed 43 ep 2/3 loss 0.0352 [2s] | val recall@30 0.4168 (rep 0.2864 exp 0.1304)
+[   247s | RAM bebas 1.1G | VRAM 4.2G] [v5c_noctx_e3] cut 78 seed 43 ep 3/3 loss 0.0345 [3s] | val recall@30 0.4180 (rep 0.2861 exp 0.1319)
+[   255s | RAM bebas 1.1G | VRAM 4.2G] [v5c_noctx_e3] cut 78 seed 44 ep 1/3 loss 0.0669 [2s] | val recall@30 0.4151 (rep 0.2867 exp 0.1284)
+[   259s | RAM bebas 1.2G | VRAM 4.2G] [v5c_noctx_e3] cut 78 seed 44 ep 2/3 loss 0.0352 [2s] | val recall@30 0.4168 (rep 0.2860 exp 0.1308)
+[   265s | RAM bebas 1.1G | VRAM 4.2G] [v5c_noctx_e3] cut 78 seed 44 ep 3/3 loss 0.0345 [2s] | val recall@30 0.4192 (rep 0.2870 exp 0.1322)
+[   268s | RAM bebas 1.1G | VRAM 4.2G] [v5c_noctx_e3] cut 78 FINAL recall@30 0.4197 (rep 0.2870 exp 0.1327)
+
+RINGKASAN GRID
+  v5c_noctx_e2                 71: 0.4298 | 78: 0.4197 | rata 0.4248  per-epoch rata: 0.4213 0.4242
+  v5c_noctx_e3                 71: 0.4304 | 78: 0.4197 | rata 0.4250  per-epoch rata: 0.4206 0.4225 0.4244
