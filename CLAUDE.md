@@ -210,6 +210,14 @@ Dua tahap, semua pakai **polars**:
   - CI dan pecahan per keranjang belum dihitung.
 - **Log semua uji, hasil, dan keputusan: [EXPERIMENTS.md](EXPERIMENTS.md)**, termasuk kriteria keputusan yang disepakati sebelum ablation dan daftar yang belum dikerjakan.
 
+## Fase 2 (10 Des 2026): `v4_dcn.py`, `v4_blend.py`, `v4_lgbnn_test.py`, `bb_v4_checks.py`
+- **DCN-V2 neural re-ranker** di atas kandidat + fitur v3k yang sama. Fitur diproses dengan quantile→normal + flag hilang, tanpa embedding ID, BCE, **3 epoch** (overfit cepat setelah epoch 2–3). ±2–3 detik/epoch di GPU.
+- DCN saja (3 seed): **71 = 0,4313, 78 = 0,4193, rata-rata 0,4253**, sudah mengalahkan semua blend GBDT.
+- **FINAL v4: RRF DCN@3 + lgbnn@1** (LightGBM `lambdarank_norm=False`): val **0,4259** (+0,0061 vs final lama, CI90 [+0,0045, +0,0079]). File `output/submission_v4_dcn_lgbnn.csv`. Alternatif: `output/submission_v4_dcn.csv`.
+- **Bug:** `cat_id`/`cat1_id`/`brand_id` di cache tidak konsisten antar proses build (kode `pl.Categorical`). GBDT cut 78/85 terkena; belum dibenahi. `v4_dcn.py` memetakan ulang dari item.csv (`stable_ids()`).
+- Evaluasi blend validasi: `python v4_blend.py --base SPEC --cand SPEC ...` (RRF K=20 + CI90).
+- Detail, grid, dan cara bikin ulang: EXPERIMENTS.md §15.
+
 ## Rencana v2 (prioritas)
 1. **Naikkan recall kandidat (>0,561):**
    - covis dengan bobot tipe event (click 1, cart 3, buy 6) dan recency,

@@ -1,0 +1,32 @@
+######## bce : --loss bce
+[     0s | RAM bebas 2.5G | VRAM 0.0G] === VAL CUT 71 | train [57, 60, 64] | loss bce | drop [] ===
+[    10s | RAM bebas 1.6G | VRAM 0.6G] train 1,510,815 baris (16,244 pos, 15,077 grup) | 104 fitur num + 84 flag hilang + 3 id
+[    47s | RAM bebas 0.9G | VRAM 3.1G] val 7,009,808 baris | cand recall 0.6469
+[    54s | RAM bebas 0.6G | VRAM 3.2G] cut 71 seed 42 ep 1/8 loss 0.0890 [3s] | val recall@30 0.4241 (rep 0.2932 exp 0.1309)
+[    58s | RAM bebas 0.6G | VRAM 3.2G] cut 71 seed 42 ep 2/8 loss 0.0348 [2s] | val recall@30 0.4235 (rep 0.2941 exp 0.1294)
+[    62s | RAM bebas 0.6G | VRAM 3.2G] cut 71 seed 42 ep 3/8 loss 0.0339 [2s] | val recall@30 0.4199 (rep 0.2872 exp 0.1327)
+[    66s | RAM bebas 0.6G | VRAM 3.2G] cut 71 seed 42 ep 4/8 loss 0.0331 [2s] | val recall@30 0.4216 (rep 0.2902 exp 0.1314)
+[    69s | RAM bebas 0.6G | VRAM 3.2G] cut 71 seed 42 ep 5/8 loss 0.0321 [2s] | val recall@30 0.4143 (rep 0.2848 exp 0.1295)
+[    73s | RAM bebas 0.6G | VRAM 3.2G] cut 71 seed 42 ep 6/8 loss 0.0309 [2s] | val recall@30 0.4070 (rep 0.2819 exp 0.1251)
+[    77s | RAM bebas 0.5G | VRAM 3.2G] cut 71 seed 42 ep 7/8 loss 0.0297 [2s] | val recall@30 0.4042 (rep 0.2784 exp 0.1258)
+[    81s | RAM bebas 0.5G | VRAM 3.2G] cut 71 seed 42 ep 8/8 loss 0.0286 [2s] | val recall@30 0.3994 (rep 0.2766 exp 0.1228)
+[    84s | RAM bebas 0.5G | VRAM 3.2G] cut 71 FINAL recall@30 0.3994 (rep 0.2766 exp 0.1228) -> cache/v4e_bce_pred_71.parquet
+[    84s | RAM bebas 0.5G | VRAM 0.0G] === VAL CUT 78 | train [64, 67, 71] | loss bce | drop [] ===
+[    96s | RAM bebas 3.3G | VRAM 0.7G] train 1,665,510 baris (17,917 pos, 16,531 grup) | 104 fitur num + 82 flag hilang + 3 id
+[   148s | RAM bebas 2.8G | VRAM 4.1G] val 9,562,281 baris | cand recall 0.6472
+[   172s | RAM bebas 1.8G | VRAM 4.2G] cut 78 seed 42 ep 1/8 loss 0.0869 [2s] | val recall@30 0.4105 (rep 0.2854 exp 0.1252)
+[   195s | RAM bebas 1.9G | VRAM 4.2G] cut 78 seed 42 ep 2/8 loss 0.0353 [2s] | val recall@30 0.4167 (rep 0.2869 exp 0.1298)
+[   218s | RAM bebas 2.0G | VRAM 4.2G] cut 78 seed 42 ep 3/8 loss 0.0346 [2s] | val recall@30 0.4133 (rep 0.2843 exp 0.1289)
+[   241s | RAM bebas 2.0G | VRAM 4.2G] cut 78 seed 42 ep 4/8 loss 0.0338 [2s] | val recall@30 0.4101 (rep 0.2840 exp 0.1260)
+[   263s | RAM bebas 2.0G | VRAM 4.2G] cut 78 seed 42 ep 5/8 loss 0.0329 [2s] | val recall@30 0.4089 (rep 0.2822 exp 0.1268)
+[   286s | RAM bebas 1.8G | VRAM 4.2G] cut 78 seed 42 ep 6/8 loss 0.0317 [2s] | val recall@30 0.4058 (rep 0.2812 exp 0.1247)
+[   309s | RAM bebas 1.7G | VRAM 4.2G] cut 78 seed 42 ep 7/8 loss 0.0305 [2s] | val recall@30 0.3999 (rep 0.2776 exp 0.1223)
+[   332s | RAM bebas 1.6G | VRAM 4.2G] cut 78 seed 42 ep 8/8 loss 0.0295 [2s] | val recall@30 0.3972 (rep 0.2762 exp 0.1210)
+[   354s | RAM bebas 2.1G | VRAM 4.2G] cut 78 FINAL recall@30 0.3972 (rep 0.2762 exp 0.1210) -> cache/v4e_bce_pred_78.parquet
+
+RINGKASAN v4e_bce {'cuts': '71,78', 'test': False, 'src': 'v3k', 'tag': 'v4e_bce', 'loss': 'bce', 'seeds': 1, 'epochs': 8, 'bs': 4096, 'lr': 0.002, 'wd': 0.0001, 'drop': '', 'deep': '512,256,128', 'ncross': 3, 'dropout': 0.15, 'noid': False, 'eval_every': 1}
+  cut 71: recall 0.3994 (rep 0.2766 exp 0.1228)  per-epoch (rata seed): 0.4241 0.4235 0.4199 0.4216 0.4143 0.4070 0.4042 0.3994
+  cut 78: recall 0.3972 (rep 0.2762 exp 0.1210)  per-epoch (rata seed): 0.4105 0.4167 0.4133 0.4101 0.4089 0.4058 0.3999 0.3972
+  rata-rata: 0.3983
+  rata-rata per epoch: 0.4173 0.4201 0.4166 0.4158 0.4116 0.4064 0.4021 0.3983 | terbaik ep 2
+######## list : --loss list

@@ -28,7 +28,9 @@ Dua sesi Claude Code bekerja paralel pada 9 Des 2026:
 | **Final: RRF v1 + v3k(xgbbin, xgb, lgb)** | 0,4230 | 0,4166 | **0,4198** | belum | `output/submission_v1_v3k_blend.csv` |
 | RRF v1 + v3x + v3k(3) | 0,4238 | 0,4169 | 0,4203 | – | frame test v3 lama tidak bisa direproduksi |
 | v3k tanpa kNN (ablation) | 0,4185 | 0,4133 | 0,4159 | – | lihat §11 |
-| v3k lgb `lambdarank_norm=False` (ablation) | 0,4181 | 0,4146 | 0,4164 | – | model tunggal terbaik, lihat §11 |
+| v3k lgb `lambdarank_norm=False` (ablation) | 0,4181 | 0,4146 | 0,4164 | – | model GBDT tunggal terbaik, lihat §11 |
+| v4 DCN-V2 saja (noid, 3 seed) | 0,4313 | 0,4193 | 0,4253 | – | §15, `output/submission_v4_dcn.csv` |
+| **v4 final: RRF DCN@3 + lgbnn@1** | 0,4304 | 0,4214 | **0,4259** | belum | §15, `output/submission_v4_dcn_lgbnn.csv` |
 
 Taksiran LB = validasi + ±0,022 (offset v1: 0,4319 − 0,4097). Target Tio: **LB ≥ 0,44**, setara validasi ≥ ±0,418.
 
@@ -201,9 +203,84 @@ Tafsiran menurut kriteria §11 (titik saja; **CI dan pecahan per keranjang belum
 - Cara bikin ulang: lihat CLAUDE.md bagian "FINAL v1+v3k".
 
 ## 14. Belum dikerjakan
-Antrean sesi bb berhenti saat sesi ditutup 9 Des malam:
-- **CI90 + pecahan per keranjang** untuk ablation v3k (atribusi SAS/kNN dan uji H1 per segmen) via `bb_compare.py`.
-- **Cek silang skew independen** (`bb_skew.py`), yang merekonstruksi blend final sendiri.
-- **Probe kNN** ruang riwayat (TIFU) vs SAS (`bb_knn_probe.py`, k = 500).
-- **Build v3k tanpa kNN** + lgbnn/xgbbin + blend dengan v1, lalu bandingkan dengan final saat ini dengan CI.
-- **Pemilihan 2 submission final** untuk private LB.
+Antrean sesi bb berhenti saat sesi ditutup 9 Des malam (status per 10 Des di akhir tiap poin):
+- **CI90 + pecahan per keranjang** untuk ablation v3k (atribusi SAS/kNN dan uji H1 per segmen) via `bb_compare.py`. Belum.
+- **Cek silang skew independen** (`bb_skew.py`), yang merekonstruksi blend final sendiri. Belum.
+- **Probe kNN** ruang riwayat (TIFU) vs SAS (`bb_knn_probe.py`, k = 500). Belum.
+- **Build v3k tanpa kNN** + lgbnn/xgbbin + blend dengan v1, lalu bandingkan dengan final saat ini dengan CI. Sebagian terjawab di §15: lgbnn dipakai di final v4.
+- **Pemilihan 2 submission final** untuk private LB. Kandidat baru di §15.
+
+## 15. v4: Neural re-ranker DCN-V2 (10 Des 2026)
+Script `v4_dcn.py` (DCN), `v4_blend.py` (evaluasi blend RRF + CI90), `v4_lgbnn_test.py` (skor test lgbnn), `bb_v4_checks.py` (cek pendukung).
+Log: `output/v4_dcn_exp1.log`, `v4_dcn_grid1.log`, `v4_dcn_grid2.log`, `v4_blend_check.log`, `v4_blend_1.log`, `v4_blend_2.log`, `v4_dcn_test.log`, `v4_lgbnn_test.log`, `bb_v4_checks.txt`.
+Paper: Wang dkk., *DCN V2*, WWW 2021. DOI: 10.1145/3442381.3450078.
+
+**Setup.** Kandidat & fitur persis v3k (cache `v3k_train_*`, `v3k_tgt_*`, `v3k_test_85`), train cut sama dengan GBDT (71←[57,60,64], 78←[64,67,71], 85←[71,74,78]), negatif 0,15.
+- Numerik: quantile transform (fit di train, 513 titik) → normal (ndtri), nilai hilang = 0 + flag hilang (84 flag). 104 fitur numerik.
+- Model: DCN-V2 paralel, 3 cross layer full-rank + MLP 512-256-128 (BN, SiLU, dropout 0,15). AdamW lr 2e-3, wd 1e-4, OneCycle, batch 4096.
+- Data val/test dibaca per batch dan disimpan fp16 di VRAM; recall@30 dihitung di GPU. ±2–3 detik/epoch.
+
+**Temuan bug: kode cat_id/cat1_id/brand_id di cache tidak konsisten antar proses build** (`bb_v4_checks.py` §1).
+- Kode berasal dari `pl.Categorical.to_physical()` yang urutannya tergantung proses. Ada 3 grup: {train 57/60/64, tgt71}, {train 67/71, tgt78}, {train 74/78, test85}. Antar grup, ±100% produk punya kode berbeda.
+- Dampak: validasi cut 71 bersih; cut 78 dan test 85 melatih GBDT dengan kode campur. Untuk DCN, kode dipetakan ulang dari item.csv (`stable_ids()`), dan ternyata versi tanpa embedding ID (`--noid`) tetap lebih baik.
+- **GBDT belum dibenahi.** Uji lanjutan: GBDT dengan ID stabil atau tanpa ID.
+
+**Uji 1: 8 epoch (bce).** Overfit kuat: puncak di epoch 1–2 (rata-rata 0,4201), turun ke 0,3983 di epoch 8. Batch dihentikan, diganti jadwal pendek.
+
+**Grid 1 (1 seed, `--grid`, rata-rata 71/78):**
+
+| Varian | Cut 71 | Cut 78 | Rata-rata |
+|---|---|---|---|
+| e2 | 0,4279 | 0,4177 | 0,4228 |
+| e3 | 0,4269 | 0,4175 | 0,4222 |
+| e4 | 0,4226 | 0,4148 | 0,4187 |
+| e3 lr 1e-3 | 0,4280 | 0,4179 | 0,4229 |
+| e4 dropout 0,3 wd 1e-2 | 0,4233 | 0,4157 | 0,4195 |
+| e3 batch 1024 | 0,4265 | 0,4175 | 0,4220 |
+| list loss (softmax per user) | 0,4243 | 0,4164 | 0,4203 |
+| mix (list + bce) | 0,4250 | 0,4163 | 0,4206 |
+| **noid e3** | **0,4299** | **0,4198** | **0,4248** |
+| small (256-128, 2 cross) | 0,4288 | 0,4172 | 0,4230 |
+| wide (1024-512-256, dropout 0,3) | 0,4257 | 0,4191 | 0,4224 |
+
+**Grid 2 (3 seed, noid, 3 epoch):** noid3 **0,4313 / 0,4193 = 0,4253** | lr 1e-3 0,4247 | small 0,4241 | tanpa kNN 0,4244. Beda dengan GBDT, kNN sedikit membantu DCN, jadi tetap dipakai.
+
+**Verifikasi** (`bb_v4_checks.py` §2): `R.recall_report` lama memberi angka sama (0,4313). Tie di dalam user 52 baris, tie-break acak tidak mengubah hasil. Overlap top-30 DCN vs xgbbin 72%.
+
+**Blend RRF K=20** (`v4_blend.py`, model dipotong top-300/user; BASE = final lama v1 + v3k xgbbin/xgb/lgb, direproduksi persis 0,4230 / 0,4166):
+
+| Blend | Cut 71 | Cut 78 | Rata-rata | vs BASE [CI90] |
+|---|---|---|---|---|
+| BASE (final lama) | 0,4230 | 0,4166 | 0,4198 | – |
+| DCN saja | 0,4313 | 0,4193 | 0,4253 | +0,0055 [+0,0037, +0,0076] |
+| 4 konfigurasi DCN | 0,4301 | 0,4199 | 0,4250 | +0,0052 |
+| BASE + DCN@4 | 0,4285 | 0,4203 | 0,4244 | +0,0046 |
+| BASE + DCN@8 | 0,4299 | 0,4204 | 0,4251 | +0,0053 |
+| DCN@3 + xgbbin | 0,4296 | 0,4195 | 0,4246 | +0,0048 |
+| DCN@4 + v1 | 0,4299 | 0,4197 | 0,4248 | +0,0050 |
+| DCN@2 + lgbnn | 0,4289 | 0,4213 | 0,4251 | +0,0053 |
+| **DCN@3 + lgbnn** | 0,4304 | **0,4214** | **0,4259** | **+0,0061 [+0,0045, +0,0079]** |
+| DCN@4 + lgbnn | 0,4311 | 0,4212 | 0,4262 | +0,0063 |
+| DCN@4 + lgbnn + xgbbin | 0,4296 | 0,4200 | 0,4248 | +0,0050 |
+
+- **DCN sendiri sudah mengalahkan semua blend GBDT.** Menambah GBDT dengan bobot rata justru menurunkan hasil.
+- **DCN + lgbnn** terbaik dan menang di cut 78, minggu yang paling mirip test. Bobot 3–4 datar; dipilih 3 (opsi yang ditandai sebelum grid bobot). Selisih dengan DCN saja (+0,0006) masih noise.
+- Catatan: noid3 dipilih dari 11 konfigurasi di 2 cut yang sama, jadi angkanya mungkin sedikit optimis. Konfirmasi 3 seed mengurangi risiko ini.
+
+**Test.** DCN dilatih di [71,74,78] (2,62 juta baris, 27.959 positif), 5 seed, 3 epoch, 164 detik. lgbnn dilatih di cut yang sama (288 detik).
+- Skew top-30 DCN test vs val 78 (`bb_v4_checks.py` §3): slot repeat 9,4→10,0 / 6,9→7,1 / 4,0→3,4; slot gp≤30 naik di semua segmen (4,2→5,1, 7,6→8,5, 13,2→14,7). Arahnya sama dengan GBDT di §13, semua <25%.
+- Overlap top-30 submission v4 final vs final lama: 82,7%. vs DCN saja: 93,8%.
+
+**Keputusan.**
+- Final baru: **`output/submission_v4_dcn_lgbnn.csv`** (val 0,4259, +0,0061 vs final lama, CI90 > 0 di kriteria §11). Taksiran LB ±0,448.
+- Kandidat slot kedua: `output/submission_v4_dcn.csv` (DCN saja, val 0,4253) atau final lama `submission_v1_v3k_blend.csv` (overlap 82,7%, lebih beragam).
+- Cara bikin ulang:
+  1. `python v4_dcn.py --test --noid --epochs 3 --seeds 5 --tag v4dcn`
+  2. `python v4_lgbnn_test.py`
+  3. `python v3_final.py --out submission_v4_dcn_lgbnn.csv cache/v4dcn_test_scores.parquet:s_dcn@3 cache/v3k_lgbnn_test_scores.parquet:s_lgbnn@1`
+
+**Lanjutan yang masuk akal:**
+- Benahi ID kategori di GBDT.
+- Lebih banyak seed DCN di val.
+- DCN dengan cut train lebih banyak (5 cut). Dengan NN, tambahan data mungkin lebih berguna daripada di GBDT.
+- Model khusus explore (ide #2 di daftar metode).

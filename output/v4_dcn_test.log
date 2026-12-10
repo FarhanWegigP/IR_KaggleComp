@@ -1,0 +1,19 @@
+[     0s] === TEST 85 | train [71, 74, 78] | loss bce | drop [] | seeds 5 | epochs 3 ===
+[    17s] train 2,618,801 baris (27,959 pos) | 104 fitur
+[    64s] test 9,012,166 baris, 13,089 user
+[    68s] test seed 42 ep 1/3 loss 0.0585 [3s]
+[    70s] test seed 42 ep 2/3 loss 0.0354 [2s]
+[    72s] test seed 42 ep 3/3 loss 0.0346 [2s]
+[    87s] test seed 43 ep 1/3 loss 0.0654 [2s]
+[    89s] test seed 43 ep 2/3 loss 0.0353 [2s]
+[    91s] test seed 43 ep 3/3 loss 0.0346 [2s]
+[   107s] test seed 44 ep 1/3 loss 0.0575 [2s]
+[   109s] test seed 44 ep 2/3 loss 0.0353 [2s]
+[   111s] test seed 44 ep 3/3 loss 0.0346 [2s]
+[   127s] test seed 45 ep 1/3 loss 0.0664 [2s]
+[   129s] test seed 45 ep 2/3 loss 0.0353 [2s]
+[   131s] test seed 45 ep 3/3 loss 0.0346 [2s]
+[   146s] test seed 46 ep 1/3 loss 0.0682 [2s]
+[   149s] test seed 46 ep 2/3 loss 0.0353 [2s]
+[   151s] test seed 46 ep 3/3 loss 0.0346 [2s]
+[   164s] tersimpan cache/v4dcn_test_scores.parquet (9,012,166 baris)

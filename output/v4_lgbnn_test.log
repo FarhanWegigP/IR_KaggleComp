@@ -1,0 +1,3 @@
+train 2,618,801 baris (27,959 pos) | 107 fitur
+fit selesai 153s
+tersimpan cache/v3k_lgbnn_test_scores.parquet (9,012,166 baris) | 288s
