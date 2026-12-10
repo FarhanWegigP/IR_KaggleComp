@@ -1,0 +1,37 @@
+=== H3: sifat tiap minggu target (pembeli ber-riwayat) ===
+ cut          tgl   user  pairs basket %repeat %user>=3 top30pop share
+  50   2024-11-20   7291   8224  1.128   0.286    0.018          0.130
+  57   2024-11-27   7288   8052  1.105   0.332    0.013          0.151
+  64   2024-12-04   6932   7752  1.118   0.302    0.017          0.142
+  71   2024-12-11  10364  11726  1.131   0.300    0.020          0.127
+  78   2024-12-18  14038  16115  1.148   0.293    0.022          0.133
+
+=== cut 71: H1 recall menurut ukuran keranjang user | H2 explore vs pop ===
+keranjang  %pairs   user  v1_lgb(rank)  v3_lgb(rank)  v3_xgb(ndcg)
+        1   0.795   9326        0.4289        0.4232        0.4320
+        2   0.142    830        0.3633        0.3470        0.3530
+      3-4   0.048    180        0.3386        0.3316        0.3333
+       5+   0.015     28        0.3873        0.3873        0.3988
+  explore pairs 0.700 dari total
+  recall explore (satuan total): pop30 0.0739 | v1_lgb(rank) 0.1249 | v3_lgb(rank) 0.1195 | v3_xgb(ndcg) 0.1266
+  v1_lgb(rank): hit explore yg juga pop30 0.0483 | hanya model (personal) 0.0767 | pop30 kena tapi model miss 0.0256
+  v3_lgb(rank): hit explore yg juga pop30 0.0450 | hanya model (personal) 0.0744 | pop30 kena tapi model miss 0.0288
+  v3_xgb(ndcg): hit explore yg juga pop30 0.0470 | hanya model (personal) 0.0797 | pop30 kena tapi model miss 0.0269
+  v1_lgb(rank): rata-rata slot untuk item pop30 = 9.3/30
+  v3_lgb(rank): rata-rata slot untuk item pop30 = 8.4/30
+  v3_xgb(ndcg): rata-rata slot untuk item pop30 = 8.4/30
+
+=== cut 78: H1 recall menurut ukuran keranjang user | H2 explore vs pop ===
+keranjang  %pairs   user  v1_lgb(rank)  v3_lgb(rank)  v3_xgb(ndcg)
+        1   0.779  12551        0.4319        0.4248        0.4336
+        2   0.145   1172        0.3166        0.3144        0.3174
+      3-4   0.051    256        0.3370        0.3297        0.3358
+       5+   0.025     59        0.2129        0.2030        0.2030
+  explore pairs 0.707 dari total
+  recall explore (satuan total): pop30 0.0759 | v1_lgb(rank) 0.1201 | v3_lgb(rank) 0.1152 | v3_xgb(ndcg) 0.1214
+  v1_lgb(rank): hit explore yg juga pop30 0.0457 | hanya model (personal) 0.0743 | pop30 kena tapi model miss 0.0302
+  v3_lgb(rank): hit explore yg juga pop30 0.0398 | hanya model (personal) 0.0754 | pop30 kena tapi model miss 0.0361
+  v3_xgb(ndcg): hit explore yg juga pop30 0.0434 | hanya model (personal) 0.0780 | pop30 kena tapi model miss 0.0325
+  v1_lgb(rank): rata-rata slot untuk item pop30 = 7.7/30
+  v3_lgb(rank): rata-rata slot untuk item pop30 = 6.2/30
+  v3_xgb(ndcg): rata-rata slot untuk item pop30 = 6.7/30

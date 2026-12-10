@@ -1,0 +1,9 @@
+
+=== cut 78 | train 1,430,358 | val 2,581,822 baris, 4,211 user (30%) | 100 fitur | 18:54
+  (run pertama dihentikan manual: RSS 3.7 GB melebihi batas; diganti versi hemat RAM)
+
+=== cut 78 | val 2,581,822 baris, 4,211 user (30%) | train user 60% | 100 fitur | 18:55
+  !! WATCHDOG: RAM bebas 0.55 GB < 1.5 GB, berhenti (18:55)
+
+=== cut 78 | val 2,581,822 baris, 4,211 user (30%) | train user 60% | 100 fitur | 18:57
+  !! WATCHDOG: RAM bebas 0.39 GB < 1.5 GB, berhenti (18:57)

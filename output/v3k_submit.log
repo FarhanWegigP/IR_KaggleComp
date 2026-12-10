@@ -1,0 +1,12 @@
+  train cut 74: cand recall 0.6462 | 929,961 baris, 9,944 pos (27s)
+  train cut 78: cand recall 0.6472 | 981,116 baris, 10,430 pos (26s)
+  eval cut 85 (test): 9,012,166 baris, 689/user (51s)
+train 2,618,801 | test 9,012,166 (689/user) | 107 fitur
+
+
+  xgbbin seed 42 selesai (212s)
+  xgb seed 42 selesai (367s)
+  lgb seed 42 selesai (692s)
+Tersimpan output/submission_v3k.csv | 693s
+  build cut=85 tag=test: 3,835,928 baris (4s)
+v1 test scores: 3,835,928 baris | 82s

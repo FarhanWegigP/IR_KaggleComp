@@ -1,0 +1,78 @@
+=== (1) CUT 78, skor s_xgb: positif explore rank 31-100 (A) vs negatif rank 1-30 (B)
+A=1,414 | B=414,598 (explore-neg 333,879, dari user A 33,965) | C (pos explore top30)=1,957
+AUC = P(fitur A > fitur B-user-sama), 0.5 = tidak beda; >0.5 A lebih besar. Rank sumber null -> 9999 (tidak diusulkan).
+fitur               %ada A %ada Bs |     med A    med Bs     med C |    mean A   mean Bs | AUC(A vs Bs)
+cv2_r                 0.56    0.79 |    53.000    23.000     9.000 |    60.585    35.510 | 0.699
+cv1_r                 0.39    0.62 |    37.000    17.000     8.000 |    40.775    23.986 | 0.663
+nsrc                  1.00    1.00 |     2.000     3.000     5.000 |     2.825     3.730 | 0.345
+c2b_r                 0.27    0.47 |    26.000    13.000     6.000 |    27.326    16.992 | 0.626
+ub_frac               0.25    0.30 |     0.200     0.250     0.333 |     0.300     0.370 | 0.419
+same_cat_last         1.00    1.00 |     0.000     1.000     1.000 |     0.356     0.508 | 0.424
+cat_r                 0.23    0.37 |    32.000    19.000     9.000 |    41.600    27.565 | 0.576
+same_cat1_last        1.00    1.00 |     0.000     1.000     1.000 |     0.443     0.595 | 0.424
+b2b_r                 0.11    0.22 |    16.000    10.000     6.000 |    17.283    12.962 | 0.560
+u_n                   1.00    1.00 |     6.000     5.000     5.000 |    12.873     9.417 | 0.553
+uc1_frac              0.67    0.80 |     0.645     0.750     0.765 |     0.629     0.684 | 0.449
+uc_frac               0.55    0.71 |     0.600     0.667     0.667 |     0.596     0.645 | 0.456
+br_r                  0.14    0.19 |    15.000    11.000     7.000 |    21.063    15.355 | 0.531
+same_brand_last       0.73    0.75 |     0.000     0.000     0.000 |     0.118     0.180 | 0.469
+u_age                 1.00    1.00 |     9.000    11.000     7.000 |    16.805    18.570 | 0.470
+i_conv14              1.00    1.00 |     0.026     0.026     0.030 |     0.026     0.028 | 0.479
+i_prior_frac          0.96    0.97 |     0.268     0.257     0.270 |     0.276     0.266 | 0.519
+price_z               0.84    0.82 |    -0.288    -0.316    -0.267 |    -0.499     0.902 | 0.519
+price_ratio_last      1.00    1.00 |     1.077     1.000     1.026 |     2.709     2.613 | 0.519
+u_explore_rate        0.27    0.23 |     1.000     1.000     1.000 |     0.790     0.807 | 0.481
+i_last_buy_age        0.96    0.97 |     1.000     1.000     1.000 |     3.401     2.436 | 0.518
+i_cat_rank            1.00    1.00 |     9.000    11.000     7.000 |   806.934   627.294 | 0.484
+gp_r                  0.63    0.62 |    36.000    39.000    29.000 |    68.620    79.621 | 0.487
+price_ratio           1.00    1.00 |     0.828     0.832     0.898 |     1.555     1.483 | 0.509
+i_trend3_14           1.00    1.00 |     0.348     0.346     0.360 |     0.323     0.336 | 0.492
+i_first_age           1.00    1.00 |    78.000    78.000    78.000 |    66.577    66.983 | 0.494
+i_buy7_share          1.00    1.00 |    11.069     8.302    13.836 |    22.149    21.676 | 0.498
+i_buy7                1.00    1.00 |    20.000    15.000    25.000 |    40.021    39.166 | 0.498
+i_pop_rank            1.00    1.00 |   102.000   147.000    77.000 |  5165.546  3478.496 | 0.501
+
+Proporsi diusulkan tiap sumber (A / Bs / C):
+  cv1  0.387 / 0.616 / 0.772
+  cv2  0.559 / 0.786 / 0.880
+  c2b  0.272 / 0.475 / 0.684
+  b2b  0.107 / 0.221 / 0.408
+  gp   0.632 / 0.622 / 0.695
+  cat  0.233 / 0.366 / 0.531
+  br   0.135 / 0.192 / 0.305
+Hanya gp (tanpa sumber personal lain): A 0.286 / Bs 0.132
+
+=== (2) CUT 78: user u_age>=15 (u_age dari v3_tgt)
+
+[u_age>=15] 5,134 pembelian (0.319 dari total), 4,665 user, repeat 0.117
+  r_buy7    top30: 0.148 | top100: 0.250 | top200: 0.313 | top400: 0.394 | top1000: 0.508 | top2000: 0.597 | top5000: 0.699 | tak ada: 0.272
+  r_buy2    top30: 0.148 | top100: 0.243 | top200: 0.309 | top400: 0.387 | top1000: 0.481 | top2000: 0.559 | top5000: 0.657 | tak ada: 0.343
+  r_buy14   top30: 0.146 | top100: 0.247 | top200: 0.314 | top400: 0.392 | top1000: 0.512 | top2000: 0.594 | top5000: 0.703 | tak ada: 0.236
+  r_click7  top30: 0.119 | top100: 0.205 | top200: 0.270 | top400: 0.347 | top1000: 0.466 | top2000: 0.570 | top5000: 0.708 | tak ada: 0.052
+  kategori item kosong: 0.358
+  = kategori dominan (termasuk kosong): 0.358 | = kat dominan non-kosong: 0.155 | = cat1 dominan non-kosong: 0.241 | = brand dominan: 0.120
+  dari item berkategori: = kat dominan non-kosong 0.241 | kat pernah disentuh 0.301 | cat1 pernah disentuh 0.458
+  item di kat dominan, rank dlm kategori (beli 7h): top10: 0.491 | top30: 0.625 | top50: 0.689 | top100: 0.756
+  (gp top-N & kat dominan non-kosong) union: gp200: 0.398 | gp400: 0.468 | gp1000: 0.565
+
+[u_age<15] 10,981 pembelian (0.681 dari total), 9,373 user, repeat 0.376
+  r_buy7    top30: 0.126 | top100: 0.221 | top200: 0.283 | top400: 0.359 | top1000: 0.468 | top2000: 0.560 | top5000: 0.670 | tak ada: 0.297
+  r_buy2    top30: 0.125 | top100: 0.217 | top200: 0.281 | top400: 0.354 | top1000: 0.452 | top2000: 0.524 | top5000: 0.623 | tak ada: 0.377
+  r_buy14   top30: 0.121 | top100: 0.219 | top200: 0.282 | top400: 0.358 | top1000: 0.470 | top2000: 0.560 | top5000: 0.676 | tak ada: 0.251
+  r_click7  top30: 0.099 | top100: 0.186 | top200: 0.249 | top400: 0.317 | top1000: 0.434 | top2000: 0.534 | top5000: 0.688 | tak ada: 0.047
+  kategori item kosong: 0.362
+  = kategori dominan (termasuk kosong): 0.497 | = kat dominan non-kosong: 0.280 | = cat1 dominan non-kosong: 0.352 | = brand dominan: 0.244
+  dari item berkategori: = kat dominan non-kosong 0.438 | kat pernah disentuh 0.633 | cat1 pernah disentuh 0.749
+  item di kat dominan, rank dlm kategori (beli 7h): top10: 0.457 | top30: 0.605 | top50: 0.668 | top100: 0.722
+  (gp top-N & kat dominan non-kosong) union: gp200: 0.451 | gp400: 0.506 | gp1000: 0.582
+
+[semua] 16,115 pembelian (1.000 dari total), 14,038 user, repeat 0.293
+  r_buy7    top30: 0.133 | top100: 0.230 | top200: 0.293 | top400: 0.370 | top1000: 0.481 | top2000: 0.572 | top5000: 0.679 | tak ada: 0.289
+  r_buy2    top30: 0.133 | top100: 0.226 | top200: 0.290 | top400: 0.365 | top1000: 0.461 | top2000: 0.535 | top5000: 0.634 | tak ada: 0.366
+  r_buy14   top30: 0.129 | top100: 0.228 | top200: 0.292 | top400: 0.369 | top1000: 0.484 | top2000: 0.571 | top5000: 0.685 | tak ada: 0.246
+  r_click7  top30: 0.106 | top100: 0.192 | top200: 0.256 | top400: 0.327 | top1000: 0.444 | top2000: 0.546 | top5000: 0.695 | tak ada: 0.049
+  kategori item kosong: 0.360
+  = kategori dominan (termasuk kosong): 0.453 | = kat dominan non-kosong: 0.240 | = cat1 dominan non-kosong: 0.317 | = brand dominan: 0.205
+  dari item berkategori: = kat dominan non-kosong 0.375 | kat pernah disentuh 0.527 | cat1 pernah disentuh 0.656
+  item di kat dominan, rank dlm kategori (beli 7h): top10: 0.464 | top30: 0.609 | top50: 0.672 | top100: 0.729
+  (gp top-N & kat dominan non-kosong) union: gp200: 0.434 | gp400: 0.494 | gp1000: 0.577

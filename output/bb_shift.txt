@@ -1,0 +1,130 @@
+=== Pola harian (pembeli unik / baris buy / user aktif) ===
+  2024-10-01 Tue d 0  buys   1698  buyers   1602  active  63830  carts    255  buy/active 0.027
+  2024-10-02 Wed d 1  buys   1742  buyers   1647  active  60260  carts    265  buy/active 0.029
+  2024-10-03 Thu d 2  buys   1680  buyers   1574  active  54005  carts    285  buy/active 0.031
+  2024-10-04 Fri d 3  buys   2598  buyers   2453  active  67263  carts   1178  buy/active 0.039
+  2024-10-05 Sat d 4  buys   2158  buyers   2040  active  64649  carts    894  buy/active 0.033
+  2024-10-06 Sun d 5  buys   2115  buyers   2010  active  63824  carts    787  buy/active 0.033
+  2024-10-07 Mon d 6  buys   2087  buyers   1982  active  62055  carts    315  buy/active 0.034
+  2024-10-08 Tue d 7  buys   2464  buyers   2329  active  78349  carts    372  buy/active 0.031
+  2024-10-09 Wed d 8  buys   2442  buyers   2295  active  74665  carts    336  buy/active 0.033
+  2024-10-10 Thu d 9  buys   2242  buyers   2114  active  66504  carts    339  buy/active 0.034
+  2024-10-11 Fri d10  buys   2781  buyers   2615  active  76168  carts    415  buy/active 0.037
+  2024-10-12 Sat d11  buys   2916  buyers   2755  active  71720  carts    450  buy/active 0.041
+  2024-10-13 Sun d12  buys   3385  buyers   3145  active  76618  carts    632  buy/active 0.044
+  2024-10-14 Mon d13  buys   2389  buyers   2291  active  66621  carts   2218  buy/active 0.036
+  2024-10-15 Tue d14  buys   2238  buyers   2126  active  71703  carts   2418  buy/active 0.031
+  2024-10-16 Wed d15  buys   2595  buyers   2475  active  69619  carts   2142  buy/active 0.037
+  2024-10-17 Thu d16  buys   2309  buyers   2182  active  64287  carts   1701  buy/active 0.036
+  2024-10-18 Fri d17  buys   2280  buyers   2183  active  72054  carts   1669  buy/active 0.032
+  2024-10-19 Sat d18  buys   2242  buyers   2141  active  66401  carts   1633  buy/active 0.034
+  2024-10-20 Sun d19  buys   2379  buyers   2275  active  72151  carts   1816  buy/active 0.033
+  2024-10-21 Mon d20  buys   2330  buyers   2224  active  69042  carts   1682  buy/active 0.034
+  2024-10-22 Tue d21  buys   2323  buyers   2212  active  68571  carts   1774  buy/active 0.034
+  2024-10-23 Wed d22  buys   2167  buyers   2061  active  66421  carts   1646  buy/active 0.033
+  2024-10-24 Thu d23  buys   2126  buyers   2009  active  61037  carts   1606  buy/active 0.035
+  2024-10-25 Fri d24  buys   2055  buyers   1955  active  66039  carts   1641  buy/active 0.031
+  2024-10-26 Sat d25  buys   2095  buyers   1984  active  59825  carts   1714  buy/active 0.035
+  2024-10-27 Sun d26  buys   2029  buyers   1942  active  60409  carts   1467  buy/active 0.034
+  2024-10-28 Mon d27  buys   1866  buyers   1777  active  60304  carts    301  buy/active 0.031
+  2024-10-29 Tue d28  buys   1811  buyers   1713  active  57681  carts    345  buy/active 0.031
+  2024-10-30 Wed d29  buys   1949  buyers   1861  active  56407  carts    383  buy/active 0.035
+  2024-10-31 Thu d30  buys   1737  buyers   1663  active  59056  carts    357  buy/active 0.029
+  2024-11-01 Fri d31  buys   2046  buyers   1952  active  66701  carts    458  buy/active 0.031
+  2024-11-02 Sat d32  buys   2256  buyers   2142  active  71842  carts    514  buy/active 0.031
+  2024-11-03 Sun d33  buys   2084  buyers   1981  active  72749  carts    526  buy/active 0.029
+  2024-11-04 Mon d34  buys   2866  buyers   2726  active  86635  carts    731  buy/active 0.033
+  2024-11-05 Tue d35  buys   2735  buyers   2585  active  85080  carts    639  buy/active 0.032
+  2024-11-06 Wed d36  buys   2640  buyers   2500  active  83460  carts    633  buy/active 0.032
+  2024-11-07 Thu d37  buys   2712  buyers   2577  active  90160  carts    502  buy/active 0.030
+  2024-11-08 Fri d38  buys   2474  buyers   2336  active  88361  carts   6576  buy/active 0.028
+  2024-11-09 Sat d39  buys   2336  buyers   2203  active  85648  carts   6448  buy/active 0.027
+  2024-11-10 Sun d40  buys   2296  buyers   2166  active  88837  carts   6605  buy/active 0.026
+  2024-11-11 Mon d41  buys   2391  buyers   2274  active  91247  carts   6715  buy/active 0.026
+  2024-11-12 Tue d42  buys   1964  buyers   1853  active  89182  carts   5712  buy/active 0.022
+  2024-11-13 Wed d43  buys   1842  buyers   1753  active  89100  carts   5728  buy/active 0.021
+  2024-11-14 Thu d44  buys   1849  buyers   1763  active 103555  carts  11661  buy/active 0.018
+  2024-11-15 Fri d45  buys      0  buyers      0  active 154855  carts  33585  buy/active 0.000
+  2024-11-16 Sat d46  buys   6285  buyers   5834  active 186731  carts  28983  buy/active 0.034
+  2024-11-17 Sun d47  buys  18350  buyers  16530  active 179709  carts  30547  buy/active 0.102
+  2024-11-18 Mon d48  buys   2115  buyers   2000  active  84721  carts   5927  buy/active 0.025
+  2024-11-19 Tue d49  buys   1817  buyers   1719  active  73760  carts   5134  buy/active 0.025
+  2024-11-20 Wed d50  buys   2061  buyers   1939  active  74625  carts   5333  buy/active 0.028
+  2024-11-21 Thu d51  buys   2195  buyers   2077  active  74515  carts   6001  buy/active 0.029
+  2024-11-22 Fri d52  buys   1950  buyers   1839  active  63891  carts   5089  buy/active 0.031
+  2024-11-23 Sat d53  buys   1779  buyers   1685  active  61689  carts   4476  buy/active 0.029
+  2024-11-24 Sun d54  buys   1842  buyers   1736  active  62611  carts   5020  buy/active 0.029
+  2024-11-25 Mon d55  buys   2156  buyers   2002  active  64283  carts   5502  buy/active 0.034
+  2024-11-26 Tue d56  buys   1861  buyers   1735  active  65635  carts   4908  buy/active 0.028
+  2024-11-27 Wed d57  buys   1778  buyers   1677  active  64853  carts   4577  buy/active 0.027
+  2024-11-28 Thu d58  buys   1705  buyers   1613  active  63230  carts   4560  buy/active 0.027
+  2024-11-29 Fri d59  buys   1995  buyers   1894  active  65141  carts   4835  buy/active 0.031
+  2024-11-30 Sat d60  buys   1794  buyers   1703  active  60711  carts   4574  buy/active 0.030
+  2024-12-01 Sun d61  buys   1886  buyers   1785  active  63669  carts   4700  buy/active 0.030
+  2024-12-02 Mon d62  buys   1912  buyers   1819  active  61801  carts   4679  buy/active 0.031
+  2024-12-03 Tue d63  buys   1692  buyers   1595  active  64197  carts   4260  buy/active 0.026
+  2024-12-04 Wed d64  buys   1631  buyers   1560  active  60315  carts   4054  buy/active 0.027
+  2024-12-05 Thu d65  buys   1752  buyers   1645  active  65024  carts   4336  buy/active 0.027
+  2024-12-06 Fri d66  buys   1808  buyers   1704  active  67306  carts   4707  buy/active 0.027
+  2024-12-07 Sat d67  buys   1847  buyers   1732  active  68441  carts   4828  buy/active 0.027
+  2024-12-08 Sun d68  buys   1715  buyers   1624  active  68456  carts   4740  buy/active 0.025
+  2024-12-09 Mon d69  buys   1807  buyers   1704  active  68213  carts   4728  buy/active 0.026
+  2024-12-10 Tue d70  buys   1860  buyers   1742  active  71258  carts   4853  buy/active 0.026
+  2024-12-11 Wed d71  buys   1682  buyers   1577  active  68575  carts   4575  buy/active 0.025
+  2024-12-12 Thu d72  buys   1741  buyers   1641  active  70070  carts   4661  buy/active 0.025
+  2024-12-13 Fri d73  buys   1779  buyers   1668  active  69858  carts   4748  buy/active 0.025
+  2024-12-14 Sat d74  buys   1897  buyers   1803  active  72944  carts   5141  buy/active 0.026
+  2024-12-15 Sun d75  buys   2426  buyers   2244  active  85347  carts   6443  buy/active 0.028
+  2024-12-16 Mon d76  buys   4556  buyers   4235  active 106380  carts  10265  buy/active 0.043
+  2024-12-17 Tue d77  buys   3988  buyers   3697  active 107260  carts   9414  buy/active 0.037
+  2024-12-18 Wed d78  buys   3665  buyers   3449  active 108408  carts   8842  buy/active 0.034
+  2024-12-19 Thu d79  buys   3600  buyers   3366  active 104126  carts   8486  buy/active 0.035
+  2024-12-20 Fri d80  buys   3490  buyers   3201  active  98172  carts   7920  buy/active 0.036
+  2024-12-21 Sat d81  buys   3490  buyers   3201  active  95125  carts   7882  buy/active 0.037
+  2024-12-22 Sun d82  buys   3412  buyers   3142  active 100041  carts   8083  buy/active 0.034
+  2024-12-23 Mon d83  buys   3439  buyers   3200  active  99472  carts   7858  buy/active 0.035
+  2024-12-24 Tue d84  buys   3233  buyers   2958  active  98275  carts   7607  buy/active 0.033
+
+=== Sanity: apakah user test = pembeli minggu test? ===
+  cut 57: pembeli ber-riwayat 7,288
+  cut 64: pembeli ber-riwayat 6,932
+  cut 71: pembeli ber-riwayat 10,364
+  cut 78: pembeli ber-riwayat 14,038
+  test: 13,089 user sample_submission
+  user test yang aktif di minggu 78-84: 0.572
+
+=== Profil user (median / mean / share) ===
+           users gap med gap mean  n med n7 mean  %beli  %cpend items med ndays med
+test85     13089     6.0    13.98    8.0    4.05  0.292   0.095       7.0       3.0
+val64       6932     7.0    13.06    6.0    2.59  0.331   0.073       6.0       3.0
+val71      10364     8.0    14.00    7.0    2.78  0.300   0.070       6.0       3.0
+val78      14038     6.0    14.16    7.0    3.51  0.299   0.087       6.0       3.0
+
+=== Komposisi segmen gap (share user) ===
+               1 gap1   2 gap2-3   3 gap4-7  4 gap8-14   5 gap15+
+test85          0.194      0.187      0.191      0.140      0.289
+val64           0.162      0.161      0.180      0.150      0.348
+val71           0.160      0.162      0.171      0.155      0.352
+val78           0.218      0.189      0.134      0.127      0.332
+
+=== Komposisi segmen n (share user) ===
+test85     a n<=2 0.216 b n3-8 0.302 c n9-30 0.325 d n>30 0.157
+val64      a n<=2 0.255 b n3-8 0.333 c n9-30 0.301 d n>30 0.110
+val71      a n<=2 0.228 b n3-8 0.318 c n9-30 0.314 d n>30 0.140
+val78      a n<=2 0.226 b n3-8 0.312 c n9-30 0.320 d n>30 0.142
+
+=== Taksiran recall test v1 dari segmen validasi (v1 = phase0_pred) ===
+  cut 71: recall val 0.4146 -> taksiran test (komposisi test) 0.4336  | basket/user val 1.131
+    per segmen gap: rec val / share pembelian val / share pembelian test (taksir)
+    1 gap1     0.584 / 0.171 / 0.206
+    2 gap2-3   0.525 / 0.168 / 0.194
+    3 gap4-7   0.452 / 0.173 / 0.191
+    4 gap8-14  0.389 / 0.151 / 0.135
+    5 gap15+   0.267 / 0.338 / 0.275
+  cut 78: recall val 0.4048 -> taksiran test (komposisi test) 0.4071  | basket/user val 1.148
+    per segmen gap: rec val / share pembelian val / share pembelian test (taksir)
+    1 gap1     0.565 / 0.229 / 0.203
+    2 gap2-3   0.488 / 0.192 / 0.190
+    3 gap4-7   0.428 / 0.134 / 0.191
+    4 gap8-14  0.346 / 0.127 / 0.140
+    5 gap15+   0.254 / 0.319 / 0.276

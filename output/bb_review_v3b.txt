@@ -1,0 +1,48 @@
+REVIEW v3b (sesi bb, 2026-12-09 ±19:35) — v3_build.py, v3_sasrec.py, v3_run.py, v3_blend.py
+Urut prioritas. [K] = kritis, [P] = penting, [B] = bug, [R] = reproduksibilitas, [M] = minor.
+
+[K1] Cache basi: kunci cache tidak mengikat CFG
+  train_part/eval_frame meng-cache ke {tag}_train_{cut}_{neg} / {tag}_{name}_{cut}. Sudah ada cache lama
+  v3_train_{50..71}_0.15 dan v3_tgt_{71,78}, dibuat SEBELUM NORM/SALE_DAYS. Kalau v3_run/v3_submit dijalankan
+  dengan --tag v3 (default), frame lama dipakai diam-diam, sehingga perubahan A/B tidak teruji (atau tercampur
+  dengan frame baru). Pakai tag baru (mis. v3b) di run DAN submit. sas_{cut}.pt juga tidak terikat
+  CFG SAS: kalau CFG SAS diubah, hapus/ganti nama file .pt-nya.
+
+[K2] Skew hari sale (d45–47) masih ada di fitur 28 hari & covis — filter SALE_DAYS hanya untuk c2b/b2b
+  Porsi d45–47 di jendela (rows | buys | carts):
+    cut 57–74, jendela 28 hari: rows 0.23–0.30 | buys 0.31–0.35 | carts 0.32–0.48
+    cut 78 & 85, jendela 28 hari: 0 | 0 | 0
+    jendela 56 hari, semua cut:  rows ±0.16 | buys ±0.18 | carts 0.26–0.41
+  Train (57–74) melihat dunia dengan ±1/3 pembelian 28 hari dari sale; val78/test85 tidak. Yang terdampak:
+    cv1 (same-day covis 28 hari), cv2 (56 hari, cart x3 → carts 30–40% dari sale), br pop (28 hari),
+    i_buy28, i_click28, i_trend7_28, i_buyers56, i_prior_frac, i_buy_all, i_cat_rank (14 hari untuk cut ≤61).
+  Usul: terapkan filter d45–47 ke semua agregat level ITEM/COVIS (covis_matrices, pop, ilife, ib, bp, cp).
+  Fitur user-item (ui_*) dan afinitas user tetap memakai hari itu (minat user nyata).
+
+[P3] Skala skor SASRec bergeser antar model cut (estimasi |ln.w|·|item|·√d):
+    cut 57 17.87 → 64 18.39 → 67 18.42 → 71 18.67 → 78 19.09 (naik monoton, +7%); 85 kemungkinan di luar rentang train.
+  sas_pair (dot product mentah) dan sas_gap (umax − sc) dipelajari dari model 57–71, lalu dipakai di model 78/85.
+  Usul: fitur yang invarian skala, misalnya
+    sas_logp = sc − logsumexp_items(U·E)  (log-prob model sendiri; dihitung bersama umax),
+    dan/atau rank sas_pair per user di antara kandidat. Buang sas_pair mentah.
+
+[B4] SasSource._get: cache user vector dikunci users.len()
+  Dua himpunan user berbeda dengan ukuran sama akan memakai vektor yang salah. Di score_pairs, user yang tidak
+  ada di urow menjadi NaN tanpa peringatan. Kunci dengan isi himpunan, mis. hash(users.sort().to_numpy().tobytes()).
+
+[P5] Skor covis mentah juga tidak dinormalisasi
+  cv1_s/cv2_s/c2b_s/b2b_s dan *_full adalah jumlah absolut co-occurrence, sehingga ikut membesar ±2x setelah d76
+  (regime) dan karena sale. NORM hanya menyentuh count popularitas. Andalkan *_r/*_rel, atau bagi dengan total
+  bobot matriks per cut.
+
+[R6] Tie tanpa pemecah → hasil bisa berbeda antar run
+  sort(...).head(n) / rank("ordinal") tanpa kunci kedua: gp top-400, tr, cp top-40/kategori, bp, lastit
+  (item terakhir di hari yang sama), ui_recency_rank, _topn_user. Sort polars tidak stabil secara default.
+  Aturan lomba mewajibkan prediksi reproducible: tambahkan product_id sebagai kunci kedua.
+
+[M7] v3_blend: grid 4^k bobot dipilih dari 2 cut yang sama → optimistis. Noise selisih berpasangan ±0.0025/cut;
+  kenaikan <0.002 dari tuning bobot = noise. Pakai bobot sama kecuali kedua cut sepakat (cek bb_compare.py).
+
+[M8] SASRec: urutan dalam hari diurutkan menurut tipe (klik<cart<buy), padahal data tidak punya jam. Model belajar
+  pola buatan "token beli selalu di akhir hari"; vektor user ujungnya didominasi item yang baru dibeli, yang jarang
+  dibeli lagi. Pertimbangkan acak dalam hari, atau urut product_id.

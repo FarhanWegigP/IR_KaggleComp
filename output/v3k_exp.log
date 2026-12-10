@@ -1,0 +1,25 @@
+
+
+cut 71 base                 recall 0.4159 (rep 0.2889 exp 0.1270) [104s]
+cut 71 nosas                recall 0.4152 (rep 0.2885 exp 0.1267) [98s]
+cut 71 noknn                recall 0.4185 (rep 0.2895 exp 0.1289) [97s]
+cut 71 nosasnoknn           recall 0.4127 (rep 0.2882 exp 0.1244) [94s]
+cut 71 binary               recall 0.4191 (rep 0.2898 exp 0.1293) [68s]
+cut 71 lgbnn                recall 0.4181 (rep 0.2910 exp 0.1272) [229s]
+cut 71 lgbbin               recall 0.4151 (rep 0.2913 exp 0.1238) [187s]
+cut 78 base                 recall 0.4099 (rep 0.2838 exp 0.1261) [116s]
+cut 78 nosas                recall 0.4091 (rep 0.2836 exp 0.1254) [116s]
+cut 78 noknn                recall 0.4133 (rep 0.2837 exp 0.1296) [117s]
+cut 78 nosasnoknn           recall 0.4088 (rep 0.2828 exp 0.1260) [118s]
+cut 78 binary               recall 0.4111 (rep 0.2843 exp 0.1268) [91s]
+cut 78 lgbnn                recall 0.4146 (rep 0.2845 exp 0.1301) [292s]
+cut 78 lgbbin               recall 0.4128 (rep 0.2843 exp 0.1285) [228s]
+
+rata-rata:
+  base                 0.4129
+  nosas                0.4121
+  noknn                0.4159
+  nosasnoknn           0.4107
+  binary               0.4151
+  lgbnn                0.4164
+  lgbbin               0.4140

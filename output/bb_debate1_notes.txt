@@ -1,0 +1,43 @@
+DISKUSI STRATEGI (sesi bb, 2026-12-09 ±19:50). Data: output/bb_debate1.txt + uji "pop dipaksa" (di bawah).
+
+H1. Objektif ranker vs metrik → MASUK AKAL, perlu eksperimen
+  Recall@30 menurut ukuran keranjang user (v3_xgb):
+    cut 71: 1 item 0.432 (79.5% pasangan) | 2 item 0.353 | 3–4 item 0.333 | 5+ item 0.399 (n kecil)
+    cut 78: 1 item 0.434 (77.9%)          | 2 item 0.317 | 3–4 item 0.336 | 5+ item 0.203
+  21–22% pembelian datang dari user yang beli ≥2 item, dan recall mereka 0.10 lebih rendah.
+  Mekanisme: LGB lambdarank (lambdarank_norm=True, default) menormalisasi gradien per query. User yang beli 5 item
+  mendapat 'suara' total yang sama dengan user 1 item, padahal micro-recall memberi bobot PER ITEM. NDCG juga
+  mendiskon posisi (rank 1 >> rank 30), padahal recall@30 datar di dalam top-30.
+  Tren: keranjang membesar menjelang akhir tahun (basket 1.105 → 1.148; user ≥3 item 1.3% → 2.2%), jadi minggu Natal
+  kemungkinan lebih berat ke multi-buyer.
+  Caveat: recall rendah untuk keranjang besar sebagian memang inheren. Hanya eksperimen yang bisa memisahkan.
+  Usul (murah): LGB lambdarank_norm=False (ada di lightgbm 4.7.0, sudah kuverifikasi), dan bandingkan dengan
+  objektif biner (xgbbin/lgbbin) KHUSUS di segmen keranjang ≥2.
+
+H2. Apakah model mengalahkan 'top-30 terlaris' untuk explore? → YA, tapi tipis, dan v3 menggeser slot dengan buruk
+  recall explore (satuan total) cut 71 / 78: pop30 0.074 / 0.076 | v1 0.125 / 0.120 | v3_xgb 0.127 / 0.121
+  Komposisi hit explore v3_xgb cut 78: 0.043 dari item pop30 + 0.078 'personal'; 0.033 hit pop30 hilang karena model
+  memilih item lain. Slot untuk item pop30: v1 7.7/30, v3 6.2–6.7/30.
+  → v3 memindahkan slot dari item laris ke kandidat personal lemah, dan rugi/untungnya hampir impas. Ini menjelaskan
+    kenapa v3 ≈ v1 dan kenapa blend v1+v3 menang (blend mengembalikan sebagian slot pop).
+  Uji 'paksa top-K pop masuk 30 slot' (menggantikan rank terbawah):
+    cut 71: v1 K0 .4146 K3 .4128 K5 .4112 K10 .4062 | v3x K0 .4156 K3 .4140 K5 .4129
+    cut 78: v1 K0 .4048 K3 .4051 K5 .4045 K10 .4016 | v3x K0 .4060 K3 .4073 K5 .4079
+  → hipotesis 'ranker kurang memberi slot pop' DITOLAK secara rata-rata. TAPI tandanya berlawanan antar minggu:
+    di minggu ramai (78) pop lebih berguna, di minggu normal (71) kurang. Ranker tidak punya sinyal 'regime'.
+
+H3. Minggu test lebih repeat-heavy? → TIDAK ada bukti
+  share repeat per minggu target: 50 .286 | 57 .332 | 64 .302 | 71 .300 | 78 .293. Stabil 0.29–0.33.
+  Gap public LB vs val lebih dijelaskan oleh komposisi user (lebih recent, bb_shift.txt) daripada perilaku repeat.
+
+USUL RISET (sumber kandidat/fitur yang BELUM ada di pipeline: semua sumber kita item-based atau global)
+  (1) User-kNN 'tetangga baru-baru ini membeli' (ide TIFU-KNN: Hu, He, Gao, Zhang, SIGIR 2020,
+      DOI 10.1145/3397271.3401066). Untuk tiap user, cari k tetangga (cosine di vektor frekuensi item ber-decay,
+      atau lebih murah: kNN di ruang vektor user SASRec yang SUDAH dihitung). Fitur untuk setiap kandidat =
+      porsi/bobot tetangga yang membeli item itu dalam 7 hari terakhir. Ini menyasar persis kelompok A (positif explore
+      rank 31–100, 29% hanya dari gp): 'barang laris MANA yang dibeli orang yang mirip dia sekarang'.
+  (2) Popularitas 'saat ini' (Ji, Sun, Zhang, Li, SIGIR 2020, DOI 10.1145/3397271.3401233): sudah kita pakai lewat
+      gp 7 hari. Versi personalnya = (1).
+  (3) Fitur regime per cut: buy_7d / buy_prev7d, active_users_7d / prev, buyers_1d / buyers_7d. Dengan begitu ranker bisa
+      belajar 'saat pasar ramai, naikkan item laris'. Butuh cukup variasi regime di train cut. 3 cut
+      [57,60,64]/[64,67,71] semuanya regime normal, jadi pertimbangkan 4–5 cut yang mencakup 74 untuk submission.
