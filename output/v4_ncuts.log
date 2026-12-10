@@ -1,0 +1,81 @@
+[     0s | RAM bebas 0.1G | VRAM 0.0G] === VAL CUT 71 | train [60, 64] | drop [] | 2 konfigurasi ===
+[    22s | RAM bebas 1.3G | VRAM 0.4G] train 983,337 baris (10,590 pos) | 104 num + 84 flag
+[   108s | RAM bebas 0.6G | VRAM 3.0G] [v4n2_e2] cut 71 seed 42 ep 1/2 loss 0.0713 [3s]
+[   113s | RAM bebas 0.5G | VRAM 3.0G] [v4n2_e2] cut 71 seed 42 ep 2/2 loss 0.0348 [1s] | val recall@30 0.4283 (rep 0.2941 exp 0.1341)
+[   118s | RAM bebas 0.4G | VRAM 3.0G] [v4n2_e2] cut 71 seed 43 ep 1/2 loss 0.0818 [2s]
+[   124s | RAM bebas 0.5G | VRAM 3.0G] [v4n2_e2] cut 71 seed 43 ep 2/2 loss 0.0349 [3s] | val recall@30 0.4296 (rep 0.2949 exp 0.1347)
+[   130s | RAM bebas 0.5G | VRAM 3.0G] [v4n2_e2] cut 71 seed 44 ep 1/2 loss 0.0694 [3s]
+[   136s | RAM bebas 0.5G | VRAM 3.0G] [v4n2_e2] cut 71 seed 44 ep 2/2 loss 0.0348 [3s] | val recall@30 0.4306 (rep 0.2947 exp 0.1359)
+[   140s | RAM bebas 0.4G | VRAM 3.0G] [v4n2_e2] cut 71 FINAL recall@30 0.4307 (rep 0.2946 exp 0.1360)
+[   146s | RAM bebas 0.6G | VRAM 3.0G] [v4n2_e3] cut 71 seed 42 ep 1/3 loss 0.0783 [6s]
+[   151s | RAM bebas 0.6G | VRAM 3.0G] [v4n2_e3] cut 71 seed 42 ep 2/3 loss 0.0350 [4s]
+[   156s | RAM bebas 0.6G | VRAM 3.0G] [v4n2_e3] cut 71 seed 42 ep 3/3 loss 0.0342 [2s] | val recall@30 0.4296 (rep 0.2927 exp 0.1370)
+[   164s | RAM bebas 0.6G | VRAM 3.0G] [v4n2_e3] cut 71 seed 43 ep 1/3 loss 0.0910 [4s]
+[   168s | RAM bebas 0.6G | VRAM 3.0G] [v4n2_e3] cut 71 seed 43 ep 2/3 loss 0.0351 [5s]
+[   173s | RAM bebas 0.6G | VRAM 3.0G] [v4n2_e3] cut 71 seed 43 ep 3/3 loss 0.0343 [1s] | val recall@30 0.4299 (rep 0.2940 exp 0.1359)
+[   182s | RAM bebas 0.6G | VRAM 3.0G] [v4n2_e3] cut 71 seed 44 ep 1/3 loss 0.0760 [6s]
+[   185s | RAM bebas 0.6G | VRAM 3.0G] [v4n2_e3] cut 71 seed 44 ep 2/3 loss 0.0350 [3s]
+[   193s | RAM bebas 0.6G | VRAM 3.0G] [v4n2_e3] cut 71 seed 44 ep 3/3 loss 0.0343 [4s] | val recall@30 0.4300 (rep 0.2933 exp 0.1367)
+[   196s | RAM bebas 0.6G | VRAM 3.0G] [v4n2_e3] cut 71 FINAL recall@30 0.4299 (rep 0.2935 exp 0.1364)
+
+RINGKASAN GRID
+  v4n2_e2                      71: 0.4307 | rata 0.4307  per-epoch rata: 0.4295
+  v4n2_e3                      71: 0.4299 | rata 0.4299  per-epoch rata: 0.4298
+[     0s | RAM bebas 2.8G | VRAM 0.0G] === VAL CUT 78 | train [64, 67, 71] | drop [] | 1 konfigurasi ===
+[    27s | RAM bebas 1.8G | VRAM 0.6G] train 1,665,510 baris (17,917 pos) | 104 num + 82 flag
+[   179s | RAM bebas 0.5G | VRAM 4.2G] [v4n3_e2] cut 78 seed 42 ep 1/2 loss 0.0625 [13s]
+[   226s | RAM bebas 0.2G | VRAM 4.2G] [v4n3_e2] cut 78 seed 42 ep 2/2 loss 0.0350 [20s] | val recall@30 0.4187 (rep 0.2867 exp 0.1320)
+[   258s | RAM bebas 0.9G | VRAM 4.2G] [v4n3_e2] cut 78 seed 43 ep 1/2 loss 0.0622 [11s]
+[   281s | RAM bebas 0.6G | VRAM 4.2G] [v4n3_e2] cut 78 seed 43 ep 2/2 loss 0.0350 [7s] | val recall@30 0.4177 (rep 0.2876 exp 0.1302)
+[   306s | RAM bebas 1.4G | VRAM 4.2G] [v4n3_e2] cut 78 seed 44 ep 1/2 loss 0.0619 [9s]
+[   336s | RAM bebas 1.0G | VRAM 4.2G] [v4n3_e2] cut 78 seed 44 ep 2/2 loss 0.0350 [5s] | val recall@30 0.4192 (rep 0.2875 exp 0.1317)
+[   366s | RAM bebas 1.4G | VRAM 4.2G] [v4n3_e2] cut 78 FINAL recall@30 0.4186 (rep 0.2871 exp 0.1314)
+
+RINGKASAN GRID
+  v4n3_e2                      78: 0.4186 | rata 0.4186  per-epoch rata: 0.4185
+[     0s | RAM bebas 4.1G | VRAM 0.0G] === VAL CUT 78 | train [60, 64, 67, 71] | drop [] | 2 konfigurasi ===
+[    47s | RAM bebas 3.0G | VRAM 0.8G] train 2,170,866 baris (23,339 pos) | 104 num + 82 flag
+[   229s | RAM bebas 1.6G | VRAM 4.4G] [v4n4_e2] cut 78 seed 42 ep 1/2 loss 0.0582 [4s]
+[   252s | RAM bebas 1.0G | VRAM 4.4G] [v4n4_e2] cut 78 seed 42 ep 2/2 loss 0.0347 [3s] | val recall@30 0.4196 (rep 0.2879 exp 0.1317)
+[   277s | RAM bebas 1.8G | VRAM 4.4G] [v4n4_e2] cut 78 seed 43 ep 1/2 loss 0.0580 [5s]
+[   311s | RAM bebas 1.1G | VRAM 4.4G] [v4n4_e2] cut 78 seed 43 ep 2/2 loss 0.0347 [5s] | val recall@30 0.4171 (rep 0.2876 exp 0.1295)
+[   344s | RAM bebas 1.9G | VRAM 4.4G] [v4n4_e2] cut 78 seed 44 ep 1/2 loss 0.0580 [6s]
+[   378s | RAM bebas 1.2G | VRAM 4.4G] [v4n4_e2] cut 78 seed 44 ep 2/2 loss 0.0347 [6s] | val recall@30 0.4183 (rep 0.2873 exp 0.1310)
+[   406s | RAM bebas 1.6G | VRAM 4.4G] [v4n4_e2] cut 78 FINAL recall@30 0.4194 (rep 0.2876 exp 0.1318)
+[   411s | RAM bebas 1.9G | VRAM 4.4G] [v4n4_e3] cut 78 seed 42 ep 1/3 loss 0.0621 [6s]
+[   417s | RAM bebas 2.0G | VRAM 4.4G] [v4n4_e3] cut 78 seed 42 ep 2/3 loss 0.0349 [6s]
+[   461s | RAM bebas 0.9G | VRAM 4.4G] [v4n4_e3] cut 78 seed 42 ep 3/3 loss 0.0342 [6s] | val recall@30 0.4191 (rep 0.2869 exp 0.1322)
+[   504s | RAM bebas 2.2G | VRAM 4.4G] [v4n4_e3] cut 78 seed 43 ep 1/3 loss 0.0619 [5s]
+[   510s | RAM bebas 2.2G | VRAM 4.4G] [v4n4_e3] cut 78 seed 43 ep 2/3 loss 0.0349 [5s]
+[   543s | RAM bebas 1.3G | VRAM 4.4G] [v4n4_e3] cut 78 seed 43 ep 3/3 loss 0.0342 [5s] | val recall@30 0.4188 (rep 0.2874 exp 0.1314)
+[   579s | RAM bebas 2.1G | VRAM 4.4G] [v4n4_e3] cut 78 seed 44 ep 1/3 loss 0.0620 [8s]
+[   585s | RAM bebas 2.2G | VRAM 4.4G] [v4n4_e3] cut 78 seed 44 ep 2/3 loss 0.0350 [6s]
+[   618s | RAM bebas 1.3G | VRAM 4.4G] [v4n4_e3] cut 78 seed 44 ep 3/3 loss 0.0342 [5s] | val recall@30 0.4195 (rep 0.2872 exp 0.1323)
+[   646s | RAM bebas 1.8G | VRAM 4.4G] [v4n4_e3] cut 78 FINAL recall@30 0.4198 (rep 0.2877 exp 0.1321)
+
+RINGKASAN GRID
+  v4n4_e2                      78: 0.4194 | rata 0.4194  per-epoch rata: 0.4183
+  v4n4_e3                      78: 0.4198 | rata 0.4198  per-epoch rata: 0.4191
+[     0s | RAM bebas 4.7G | VRAM 0.0G] === VAL CUT 78 | train [57, 60, 64, 67, 71] | drop [] | 2 konfigurasi ===
+[    38s | RAM bebas 3.3G | VRAM 1.0G] train 2,698,344 baris (28,993 pos) | 104 num + 84 flag
+[   166s | RAM bebas 2.3G | VRAM 4.6G] [v4n5_e2] cut 78 seed 42 ep 1/2 loss 0.0544 [7s]
+[   194s | RAM bebas 1.1G | VRAM 4.6G] [v4n5_e2] cut 78 seed 42 ep 2/2 loss 0.0345 [6s] | val recall@30 0.4187 (rep 0.2872 exp 0.1315)
+[   222s | RAM bebas 2.0G | VRAM 4.6G] [v4n5_e2] cut 78 seed 43 ep 1/2 loss 0.0601 [7s]
+[   252s | RAM bebas 0.9G | VRAM 4.6G] [v4n5_e2] cut 78 seed 43 ep 2/2 loss 0.0345 [7s] | val recall@30 0.4197 (rep 0.2869 exp 0.1327)
+[   286s | RAM bebas 2.1G | VRAM 4.6G] [v4n5_e2] cut 78 seed 44 ep 1/2 loss 0.0534 [11s]
+[   316s | RAM bebas 1.0G | VRAM 4.6G] [v4n5_e2] cut 78 seed 44 ep 2/2 loss 0.0345 [7s] | val recall@30 0.4194 (rep 0.2879 exp 0.1314)
+[   339s | RAM bebas 1.6G | VRAM 4.6G] [v4n5_e2] cut 78 FINAL recall@30 0.4199 (rep 0.2876 exp 0.1323)
+[   348s | RAM bebas 1.6G | VRAM 4.6G] [v4n5_e3] cut 78 seed 42 ep 1/3 loss 0.0575 [9s]
+[   355s | RAM bebas 1.6G | VRAM 4.6G] [v4n5_e3] cut 78 seed 42 ep 2/3 loss 0.0347 [7s]
+[   397s | RAM bebas 0.6G | VRAM 4.6G] [v4n5_e3] cut 78 seed 42 ep 3/3 loss 0.0340 [5s] | val recall@30 0.4188 (rep 0.2871 exp 0.1317)
+[   438s | RAM bebas 2.2G | VRAM 4.6G] [v4n5_e3] cut 78 seed 43 ep 1/3 loss 0.0643 [5s]
+[   443s | RAM bebas 2.2G | VRAM 4.6G] [v4n5_e3] cut 78 seed 43 ep 2/3 loss 0.0347 [5s]
+[   471s | RAM bebas 0.9G | VRAM 4.6G] [v4n5_e3] cut 78 seed 43 ep 3/3 loss 0.0340 [5s] | val recall@30 0.4184 (rep 0.2872 exp 0.1312)
+[   502s | RAM bebas 2.3G | VRAM 4.6G] [v4n5_e3] cut 78 seed 44 ep 1/3 loss 0.0564 [9s]
+[   509s | RAM bebas 2.2G | VRAM 4.6G] [v4n5_e3] cut 78 seed 44 ep 2/3 loss 0.0347 [7s]
+[   536s | RAM bebas 1.4G | VRAM 4.6G] [v4n5_e3] cut 78 seed 44 ep 3/3 loss 0.0340 [5s] | val recall@30 0.4191 (rep 0.2872 exp 0.1318)
+[   558s | RAM bebas 2.2G | VRAM 4.6G] [v4n5_e3] cut 78 FINAL recall@30 0.4197 (rep 0.2875 exp 0.1322)
+
+RINGKASAN GRID
+  v4n5_e2                      78: 0.4199 | rata 0.4199  per-epoch rata: 0.4192
+  v4n5_e3                      78: 0.4197 | rata 0.4197  per-epoch rata: 0.4187

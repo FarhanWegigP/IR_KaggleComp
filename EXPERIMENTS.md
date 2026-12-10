@@ -284,3 +284,43 @@ Paper: Wang dkk., *DCN V2*, WWW 2021. DOI: 10.1145/3442381.3450078.
 - Lebih banyak seed DCN di val.
 - DCN dengan cut train lebih banyak (5 cut). Dengan NN, tambahan data mungkin lebih berguna daripada di GBDT.
 - Model khusus explore (ide #2 di daftar metode).
+
+## 16. Uji lanjutan v4: lebih banyak minggu train DCN & ID kategori stabil di lgbnn (10 Des 2026)
+Konteks: final v4 (`submission_v4_dcn_lgbnn.csv`) disubmit, **public LB 0,43394** (sebelumnya 0,43191; peringkat 2, #1 = 0,44004). Kenaikan public +0,002 vs val +0,006 masih dalam noise selisih berpasangan (sd ±0,0024, §5).
+Script: `v4_dcn.py --ncuts N` (N cut cache terbaru, label selesai sebelum cut), `v4_ids.py` (ID stabil, dipakai DCN & GBDT), `v4_lgbnn.py --ids cache|stable|none`.
+Log: `output/v4_ncuts.log`, `output/v4_lgbnn_ids.log`, `output/v4_blend_3.log`, `output/v4_blend_4.log`.
+
+**Uji 1: DCN noid dengan lebih banyak minggu train** (3 seed). Cut 71 maksimal 3 cut (cache v3k 50/53 tidak ada dan tercemar mega-sale), jadi di cut 71 diuji 2 vs 3.
+
+| Cut train | Cut 71 | Cut 78 |
+|---|---|---|
+| 2 (e3 / e2) | 0,4299 / 0,4307 | – |
+| 3 (e3 / e2, sekarang) | **0,4313** / – | 0,4193 / 0,4186 |
+| 4 (e3 / e2) | – | 0,4198 / 0,4194 |
+| 5 (e3 / e2) | – | 0,4197 / 0,4199 |
+
+Arah "lebih banyak data = lebih baik" ada, tapi jenuh: 3→5 cut di cut 78 hanya +0,0005 (noise 3-seed ±0,001).
+
+**Uji 2: lgbnn dengan ID kategori stabil** (urutan kolom dipertahankan supaya colsample sama; satu-satunya beda = nilai ID).
+
+| Varian | Cut 71 | Cut 78 | Rata-rata |
+|---|---|---|---|
+| kode cache (lgbnn lama) | 0,4181 | 0,4146 | 0,4164 |
+| ID stabil | 0,4192 | 0,4147 | 0,4169 |
+| tanpa ID | 0,4186 | 0,4134 | 0,4160 |
+
+Bug ID kategori (§15) **hampir tidak berdampak ke GBDT** (cut 78, tempat kode tercampur, +0,0001). Fitur kategori memang lemah.
+
+**Blend vs final v4** (BASE = DCN@3 + lgbnn lama, 0,4304 / 0,4214):
+
+| Kandidat | Cut 71 | Cut 78 | vs BASE [CI90] |
+|---|---|---|---|
+| DCN@3 + lgbnn ID stabil | 0,4305 | 0,4205 | −0,0004 [−0,0013, +0,0003] |
+| DCN@3 + lgbnn stabil + lgbnn lama | 0,4294 | 0,4215 | −0,0004 |
+| DCN@3 + lgbnn tanpa ID | 0,4304 | 0,4194 | −0,0010 [−0,0018, −0,0001] |
+| DCN 5 cut @3 + lgbnn lama (cut 78 saja) | – | 0,4218 | +0,0004 [−0,0009, +0,0016] |
+| DCN 4 cut @3 + lgbnn lama (cut 78 saja) | – | 0,4207 | −0,0007 |
+| DCN 3 cut + 5 cut + lgbnn lama (cut 78 saja) | – | 0,4207 | −0,0007 |
+| DCN 3 cut + 5 cut + lgbnn stabil (cut 78 saja) | – | 0,4207 | −0,0007 |
+
+**Keputusan:** tidak ada yang lolos kriteria §11. **Final tetap `submission_v4_dcn_lgbnn.csv`**, tidak ada submit baru. Kenaikan berikutnya kemungkinan harus dari sinyal baru (fitur konteks per user, re-ranker set-wise, atau kandidat), bukan dari jumlah data atau perbaikan ID.

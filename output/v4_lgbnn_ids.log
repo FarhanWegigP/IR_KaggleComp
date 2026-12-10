@@ -1,0 +1,10 @@
+[0s] cut 71: train [57, 60, 64] 1,510,815 baris | 107 fitur | ids=stable
+[285s] cut 71 v4lgb_stable: recall@30 0.4192 (rep 0.2911 exp 0.1280)
+[285s] cut 78: train [64, 67, 71] 1,665,510 baris | 107 fitur | ids=stable
+[625s] cut 78 v4lgb_stable: recall@30 0.4147 (rep 0.2850 exp 0.1298)
+RINGKASAN v4lgb_stable: 71: 0.4192 | 78: 0.4147 | rata 0.4169
+[0s] cut 71: train [57, 60, 64] 1,510,815 baris | 104 fitur | ids=none
+[261s] cut 71 v4lgb_none: recall@30 0.4186 (rep 0.2907 exp 0.1278)
+[262s] cut 78: train [64, 67, 71] 1,665,510 baris | 104 fitur | ids=none
+[575s] cut 78 v4lgb_none: recall@30 0.4134 (rep 0.2854 exp 0.1280)
+RINGKASAN v4lgb_none: 71: 0.4186 | 78: 0.4134 | rata 0.4160

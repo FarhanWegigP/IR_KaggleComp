@@ -214,9 +214,10 @@ Dua tahap, semua pakai **polars**:
 - **DCN-V2 neural re-ranker** di atas kandidat + fitur v3k yang sama. Fitur diproses dengan quantile→normal + flag hilang, tanpa embedding ID, BCE, **3 epoch** (overfit cepat setelah epoch 2–3). ±2–3 detik/epoch di GPU.
 - DCN saja (3 seed): **71 = 0,4313, 78 = 0,4193, rata-rata 0,4253**, sudah mengalahkan semua blend GBDT.
 - **FINAL v4: RRF DCN@3 + lgbnn@1** (LightGBM `lambdarank_norm=False`): val **0,4259** (+0,0061 vs final lama, CI90 [+0,0045, +0,0079]). File `output/submission_v4_dcn_lgbnn.csv`. Alternatif: `output/submission_v4_dcn.csv`.
-- **Bug:** `cat_id`/`cat1_id`/`brand_id` di cache tidak konsisten antar proses build (kode `pl.Categorical`). GBDT cut 78/85 terkena; belum dibenahi. `v4_dcn.py` memetakan ulang dari item.csv (`stable_ids()`).
+- **Bug:** `cat_id`/`cat1_id`/`brand_id` di cache tidak konsisten antar proses build (kode `pl.Categorical`). GBDT cut 78/85 terkena, tapi dampaknya ±0 (uji §16: lgbnn ID stabil 0,4169 vs 0,4164). `v4_dcn.py` memetakan ulang dari item.csv (`stable_ids()`).
 - Evaluasi blend validasi: `python v4_blend.py --base SPEC --cand SPEC ...` (RRF K=20 + CI90).
-- Detail, grid, dan cara bikin ulang: EXPERIMENTS.md §15.
+- Detail, grid, dan cara bikin ulang: EXPERIMENTS.md §15. Public LB v4 = **0,43394** (10 Des).
+- §16: DCN dengan 4–5 cut train dan lgbnn dengan ID stabil **tidak menaikkan** final (selisih ±0,001, CI mencakup 0).
 
 ## Rencana v2 (prioritas)
 1. **Naikkan recall kandidat (>0,561):**

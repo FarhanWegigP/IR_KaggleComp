@@ -27,6 +27,7 @@ import torch.nn.functional as F
 from scipy.special import ndtri
 import v2_pipeline as P
 import v3_run as R
+import v4_ids
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--cuts", default="71,78")
@@ -44,6 +45,7 @@ ap.add_argument("--deep", default="512,256,128")
 ap.add_argument("--ncross", type=int, default=3)
 ap.add_argument("--dropout", type=float, default=0.15)
 ap.add_argument("--noid", action="store_true", help="tanpa embedding cat/brand")
+ap.add_argument("--ncuts", type=int, default=0, help="pakai N cut train terbaru dari cache (0 = R.TRAIN_CUTS, 3 cut)")
 ap.add_argument("--eval_every", type=int, default=1, help="cetak recall val tiap n epoch (0 = hanya akhir)")
 ap.add_argument("--grid", default="", help="validasi banyak konfigurasi sekali muat data: 'nama:--epochs 2 --lr 1e-3;nama2:...'"
                                            " (opsi yang mengubah fitur, --drop/--src, tidak boleh di grid)")
@@ -64,27 +66,9 @@ def log(*s):
           f"VRAM {torch.cuda.memory_allocated()/2**30:.1f}G]", *s, flush=True)
 
 
-# ---------------------------------------------------------------- id kategori stabil
-def stable_ids():
-    it = (pl.read_csv(P.DATA_DIR / "item.csv")
-            .with_columns(pl.col("product_id").cast(pl.Int32),
-                          pl.concat_str([pl.col(c).fill_null("") for c in ["category1", "category2", "category3"]],
-                                        separator=">").alias("cat"),
-                          pl.col("category1").fill_null("").alias("cat1")))
-    out = it.select("product_id")
-    for src, dst in [("cat", "cat_id"), ("cat1", "cat1_id"), ("brand", "brand_id")]:
-        vals = sorted(it[src].drop_nulls().unique().to_list())
-        mp = {v: i + 2 for i, v in enumerate(vals)}           # 0 = null/tak dikenal, 1 = cadangan
-        out = out.with_columns(it[src].replace_strict(mp, default=0, return_dtype=pl.Int32).fill_null(0).alias(dst))
-    return out, {c: int(out[c].max()) + 1 for c in CAT_COLS}
-
-
-IDS, CARD = stable_ids()
-
-
-def fix_ids(df):
-    return df.drop([c for c in CAT_COLS if c in df.columns]).join(IDS, on="product_id", how="left").with_columns(
-        [pl.col(c).fill_null(0) for c in CAT_COLS])
+# ---------------------------------------------------------------- id kategori stabil (v4_ids.py)
+CARD = v4_ids.cards()
+fix_ids = v4_ids.fix_ids
 
 
 def col_np(df, f):
@@ -183,6 +167,17 @@ def load_train(cuts, feats_hint=None):
     tr = pl.concat([pl.read_parquet(P.CACHE / f"{a.src}_train_{c}_{NEG}.parquet") for c in cuts],
                    how="diagonal_relaxed").sort(["cut", "user_id"])
     return fix_ids(tr)
+
+
+ALL_TRAIN_CUTS = [57, 60, 64, 67, 71, 74, 78]          # cache v3k_train_* yang tersedia
+
+
+def train_cuts(vc):
+    if not a.ncuts:
+        return R.TRAIN_CUTS[vc]
+    ok = [c for c in ALL_TRAIN_CUTS if c + 7 <= vc]       # label [c, c+7) harus selesai sebelum vc
+    assert len(ok) >= a.ncuts, f"cut {vc}: hanya {len(ok)} cut tersedia ({ok})"
+    return ok[-a.ncuts:]
 
 
 def feat_list(cols):
@@ -345,8 +340,8 @@ def main_grid(cuts):
     res = {n: {} for n, _ in cfgs}
     for vc in cuts:
         a = BASE_ARGV
-        log(f"=== VAL CUT {vc} | train {R.TRAIN_CUTS[vc]} | drop {DROP} | {len(cfgs)} konfigurasi ===")
-        tr = load_train(R.TRAIN_CUTS[vc])
+        log(f"=== VAL CUT {vc} | train {train_cuts(vc)} | drop {DROP} | {len(cfgs)} konfigurasi ===")
+        tr = load_train(train_cuts(vc))
         feats = feat_list(tr.columns)
         prep = Prep(tr, feats)
         d = to_gpu_train(tr, prep)
@@ -388,8 +383,8 @@ def main_grid(cuts):
 def main_val(cuts):
     res = {}
     for vc in cuts:
-        log(f"=== VAL CUT {vc} | train {R.TRAIN_CUTS[vc]} | loss {a.loss} | drop {DROP} ===")
-        tr = load_train(R.TRAIN_CUTS[vc])
+        log(f"=== VAL CUT {vc} | train {train_cuts(vc)} | loss {a.loss} | drop {DROP} ===")
+        tr = load_train(train_cuts(vc))
         feats = feat_list(tr.columns)
         prep = Prep(tr, feats)
         d = to_gpu_train(tr, prep)
@@ -432,8 +427,8 @@ def main_val(cuts):
 
 def main_test():
     cut = P.TEST_CUT
-    log(f"=== TEST {cut} | train {R.TRAIN_CUTS[cut]} | loss {a.loss} | drop {DROP} | seeds {a.seeds} | epochs {a.epochs} ===")
-    tr = load_train(R.TRAIN_CUTS[cut])
+    log(f"=== TEST {cut} | train {train_cuts(cut)} | loss {a.loss} | drop {DROP} | seeds {a.seeds} | epochs {a.epochs} ===")
+    tr = load_train(train_cuts(cut))
     feats = feat_list(tr.columns)
     prep = Prep(tr, feats)
     d = to_gpu_train(tr, prep)

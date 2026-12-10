@@ -1,0 +1,5 @@
+spec                                                                                              cut71   cut78    rata | vs BASE  CI90 (bootstrap user, rata 2 cut)
+BASE                                                                                            0.4304 0.4214 0.4259
+v4h_noid3_pred:s_dcn@3,v4lgb_stable_pred:s_lgbnn@1                                              0.4305 0.4205 0.4255 | -0.0004  [-0.0013, +0.0003]  P(<=0)=0.800
+v4h_noid3_pred:s_dcn@3,v4lgb_stable_pred:s_lgbnn@1,v3k_exp_lgbnn:s_lgbnn@1                      0.4294 0.4215 0.4255 | -0.0004  [-0.0013, +0.0004]  P(<=0)=0.816
+v4h_noid3_pred:s_dcn@3,v4lgb_none_pred:s_lgbnn@1                                                0.4304 0.4194 0.4249 | -0.0010  [-0.0018, -0.0001]  P(<=0)=0.976
