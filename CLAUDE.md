@@ -202,6 +202,13 @@ Dua tahap, semua pakai **polars**:
     3. `python v1_test_scores.py`
     4. `python v3_final.py --out submission_v1_v3k_blend.csv cache/v1_test_scores.parquet:s_lgb@1 cache/v3k_test_scores.parquet:rn_xgbbin@1 cache/v3k_test_scores.parquet:rn_xgb@1 cache/v3k_test_scores.parquet:rn_lgb@1`
   - Alternatif: `output/submission_v3k.csv` (v3k saja, val 0,4165).
+- **Ablation v3k** (`v3_exp.py`, `output/v3k_exp.log`, rata-rata 71/78):
+  - base 0,4129 | nosas 0,4121 | **noknn 0,4159** | nosasnoknn 0,4107 | binary 0,4151 | **lgbnn 0,4164** | lgbbin 0,4140.
+  - **kNN merugikan:** dibuang = +0,003 di kedua cut. Final saat ini masih memakai kNN.
+  - SASRec berguna kalau tanpa kNN (+0,005).
+  - `lambdarank_norm=False` = model tunggal terbaik (H1).
+  - CI dan pecahan per keranjang belum dihitung.
+- **Log semua uji, hasil, dan keputusan: [EXPERIMENTS.md](EXPERIMENTS.md)**, termasuk kriteria keputusan yang disepakati sebelum ablation dan daftar yang belum dikerjakan.
 
 ## Rencana v2 (prioritas)
 1. **Naikkan recall kandidat (>0,561):**
