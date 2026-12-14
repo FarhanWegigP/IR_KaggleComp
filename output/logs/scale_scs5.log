@@ -1,0 +1,2 @@
+[scs5] cut 78: latih [57, 60, 64, 67, 71] | 71 fitur | 2,748,230 baris | val 0.4256 [1100s]
+   gain top: nwb_lp, nwb_rk, nwb_gap, r_inv_age, rp_rk, sas_logp, r_log_n, ease_rel

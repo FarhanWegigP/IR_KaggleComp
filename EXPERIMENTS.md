@@ -532,3 +532,161 @@ Patokan c1 (MLP 2×64 listwise + fitur C, seed 0): 0,4273 / 0,4201 = 0,4237. Sat
 - **sc** = XGB rank:ndcg, v8 + r,te, depth 6, neg 0,2, 1000 pohon: seed 0–3 = 0,4308/0,4234, 0,4315/0,4239, 0,4308/0,4254, 0,4313/0,4243 (rata-rata ±0,4277, model tunggal terbaik). scens 0,4307 / 0,4246.
 - Stacking temporal (`v9_stack2.py`, basis sa,sb,sc): 0,4231 / 0,4205 < RRF basis 0,4327 / 0,4236. Buang. Catatan: untuk val 71 tahap-2 hanya punya 1 cut latih (64).
 - **FINAL8 = FINAL7 − g1 − g2 + scens@40:** 0,4336 / 0,4261 = **0,4298** (+0,0009 [−0,0007,+0,0023] / +0,0017 [+0,0004,+0,0031]). Bobot 24–60 semua naik. `python v9_final.py FINAL8_f7_xgbrank4seed_val0.4298 "-w1;v8p_wbens@16;v8p_x_ranklw@8;v8p_scens@40"`. Cut 78 sudah sering dipakai memilih, jadi kenaikan aslinya mungkin lebih kecil.
+
+## 22. Sesi 13–14 Des 2026: XGB DOE tahap 2, cut harian, 8 lawan 8 seed
+Tabel lengkap dan kesimpulan ada di [HANDOFF.md](HANDOFF.md) §8.5 dan §9. Data mentah: `output/logs/rdoe_results.tsv`, `output/logs/scale_*.log`.
+- CatBoost binary k04 (0,4301 / 0,4230): di blend FINAL8 cut 78 −0,0001..−0,0007. Buang.
+- r02 / r09 (1 seed) menggantikan sc di FINAL8: 0,4340 / 0,4249 dan 0,4337 / 0,4251. Tidak lolos.
+- Seed tambahan: r09 dan sc sementara sama-sama rata-rata 0,4246 di cut 78.
+- Build fitur `x` cut harian (`v9_xstale.py`) selesai untuk 20 cut tambahan.
+
+---
+
+# Lampiran: catatan sesi laptop (disalin dari branch `main`, nomor diberi awalan L)
+
+## L15. (laptop) v4: Neural re-ranker DCN-V2 (10 Des 2026)
+Script `v4_dcn.py` (DCN), `v4_blend.py` (evaluasi blend RRF + CI90), `v4_lgbnn_test.py` (skor test lgbnn), `bb_v4_checks.py` (cek pendukung).
+Log: `output/v4_dcn_exp1.log`, `v4_dcn_grid1.log`, `v4_dcn_grid2.log`, `v4_blend_check.log`, `v4_blend_1.log`, `v4_blend_2.log`, `v4_dcn_test.log`, `v4_lgbnn_test.log`, `bb_v4_checks.txt`.
+Paper: Wang dkk., *DCN V2*, WWW 2021. DOI: 10.1145/3442381.3450078.
+
+**Setup.** Kandidat & fitur persis v3k (cache `v3k_train_*`, `v3k_tgt_*`, `v3k_test_85`), train cut sama dengan GBDT (71←[57,60,64], 78←[64,67,71], 85←[71,74,78]), negatif 0,15.
+- Numerik: quantile transform (fit di train, 513 titik) → normal (ndtri), nilai hilang = 0 + flag hilang (84 flag). 104 fitur numerik.
+- Model: DCN-V2 paralel, 3 cross layer full-rank + MLP 512-256-128 (BN, SiLU, dropout 0,15). AdamW lr 2e-3, wd 1e-4, OneCycle, batch 4096.
+- Data val/test dibaca per batch dan disimpan fp16 di VRAM; recall@30 dihitung di GPU. ±2–3 detik/epoch.
+
+**Temuan bug: kode cat_id/cat1_id/brand_id di cache tidak konsisten antar proses build** (`bb_v4_checks.py` §1).
+- Kode berasal dari `pl.Categorical.to_physical()` yang urutannya tergantung proses. Ada 3 grup: {train 57/60/64, tgt71}, {train 67/71, tgt78}, {train 74/78, test85}. Antar grup, ±100% produk punya kode berbeda.
+- Dampak: validasi cut 71 bersih; cut 78 dan test 85 melatih GBDT dengan kode campur. Untuk DCN, kode dipetakan ulang dari item.csv (`stable_ids()`), dan ternyata versi tanpa embedding ID (`--noid`) tetap lebih baik.
+- **GBDT belum dibenahi.** Uji lanjutan: GBDT dengan ID stabil atau tanpa ID.
+
+**Uji 1: 8 epoch (bce).** Overfit kuat: puncak di epoch 1–2 (rata-rata 0,4201), turun ke 0,3983 di epoch 8. Batch dihentikan, diganti jadwal pendek.
+
+**Grid 1 (1 seed, `--grid`, rata-rata 71/78):**
+
+| Varian | Cut 71 | Cut 78 | Rata-rata |
+|---|---|---|---|
+| e2 | 0,4279 | 0,4177 | 0,4228 |
+| e3 | 0,4269 | 0,4175 | 0,4222 |
+| e4 | 0,4226 | 0,4148 | 0,4187 |
+| e3 lr 1e-3 | 0,4280 | 0,4179 | 0,4229 |
+| e4 dropout 0,3 wd 1e-2 | 0,4233 | 0,4157 | 0,4195 |
+| e3 batch 1024 | 0,4265 | 0,4175 | 0,4220 |
+| list loss (softmax per user) | 0,4243 | 0,4164 | 0,4203 |
+| mix (list + bce) | 0,4250 | 0,4163 | 0,4206 |
+| **noid e3** | **0,4299** | **0,4198** | **0,4248** |
+| small (256-128, 2 cross) | 0,4288 | 0,4172 | 0,4230 |
+| wide (1024-512-256, dropout 0,3) | 0,4257 | 0,4191 | 0,4224 |
+
+**Grid 2 (3 seed, noid, 3 epoch):** noid3 **0,4313 / 0,4193 = 0,4253** | lr 1e-3 0,4247 | small 0,4241 | tanpa kNN 0,4244. Beda dengan GBDT, kNN sedikit membantu DCN, jadi tetap dipakai.
+
+**Verifikasi** (`bb_v4_checks.py` §2): `R.recall_report` lama memberi angka sama (0,4313). Tie di dalam user 52 baris, tie-break acak tidak mengubah hasil. Overlap top-30 DCN vs xgbbin 72%.
+
+**Blend RRF K=20** (`v4_blend.py`, model dipotong top-300/user; BASE = final lama v1 + v3k xgbbin/xgb/lgb, direproduksi persis 0,4230 / 0,4166):
+
+| Blend | Cut 71 | Cut 78 | Rata-rata | vs BASE [CI90] |
+|---|---|---|---|---|
+| BASE (final lama) | 0,4230 | 0,4166 | 0,4198 | – |
+| DCN saja | 0,4313 | 0,4193 | 0,4253 | +0,0055 [+0,0037, +0,0076] |
+| 4 konfigurasi DCN | 0,4301 | 0,4199 | 0,4250 | +0,0052 |
+| BASE + DCN@4 | 0,4285 | 0,4203 | 0,4244 | +0,0046 |
+| BASE + DCN@8 | 0,4299 | 0,4204 | 0,4251 | +0,0053 |
+| DCN@3 + xgbbin | 0,4296 | 0,4195 | 0,4246 | +0,0048 |
+| DCN@4 + v1 | 0,4299 | 0,4197 | 0,4248 | +0,0050 |
+| DCN@2 + lgbnn | 0,4289 | 0,4213 | 0,4251 | +0,0053 |
+| **DCN@3 + lgbnn** | 0,4304 | **0,4214** | **0,4259** | **+0,0061 [+0,0045, +0,0079]** |
+| DCN@4 + lgbnn | 0,4311 | 0,4212 | 0,4262 | +0,0063 |
+| DCN@4 + lgbnn + xgbbin | 0,4296 | 0,4200 | 0,4248 | +0,0050 |
+
+- **DCN sendiri sudah mengalahkan semua blend GBDT.** Menambah GBDT dengan bobot rata justru menurunkan hasil.
+- **DCN + lgbnn** terbaik dan menang di cut 78, minggu yang paling mirip test. Bobot 3–4 datar; dipilih 3 (opsi yang ditandai sebelum grid bobot). Selisih dengan DCN saja (+0,0006) masih noise.
+- Catatan: noid3 dipilih dari 11 konfigurasi di 2 cut yang sama, jadi angkanya mungkin sedikit optimis. Konfirmasi 3 seed mengurangi risiko ini.
+
+**Test.** DCN dilatih di [71,74,78] (2,62 juta baris, 27.959 positif), 5 seed, 3 epoch, 164 detik. lgbnn dilatih di cut yang sama (288 detik).
+- Skew top-30 DCN test vs val 78 (`bb_v4_checks.py` §3): slot repeat 9,4→10,0 / 6,9→7,1 / 4,0→3,4; slot gp≤30 naik di semua segmen (4,2→5,1, 7,6→8,5, 13,2→14,7). Arahnya sama dengan GBDT di §13, semua <25%.
+- Overlap top-30 submission v4 final vs final lama: 82,7%. vs DCN saja: 93,8%.
+
+**Keputusan.**
+- Final baru: **`output/submission_v4_dcn_lgbnn.csv`** (val 0,4259, +0,0061 vs final lama, CI90 > 0 di kriteria §11). Taksiran LB ±0,448.
+- Kandidat slot kedua: `output/submission_v4_dcn.csv` (DCN saja, val 0,4253) atau final lama `submission_v1_v3k_blend.csv` (overlap 82,7%, lebih beragam).
+- Cara bikin ulang:
+  1. `python v4_dcn.py --test --noid --epochs 3 --seeds 5 --tag v4dcn`
+  2. `python v4_lgbnn_test.py`
+  3. `python v3_final.py --out submission_v4_dcn_lgbnn.csv cache/v4dcn_test_scores.parquet:s_dcn@3 cache/v3k_lgbnn_test_scores.parquet:s_lgbnn@1`
+
+**Lanjutan yang masuk akal:**
+- Benahi ID kategori di GBDT.
+- Lebih banyak seed DCN di val.
+- DCN dengan cut train lebih banyak (5 cut). Dengan NN, tambahan data mungkin lebih berguna daripada di GBDT.
+- Model khusus explore (ide #2 di daftar metode).
+
+## L16. (laptop) Uji lanjutan v4: lebih banyak minggu train DCN & ID kategori stabil di lgbnn (10 Des 2026)
+Konteks: final v4 (`submission_v4_dcn_lgbnn.csv`) disubmit, **public LB 0,43394** (sebelumnya 0,43191; peringkat 2, #1 = 0,44004). Kenaikan public +0,002 vs val +0,006 masih dalam noise selisih berpasangan (sd ±0,0024, §5).
+Script: `v4_dcn.py --ncuts N` (N cut cache terbaru, label selesai sebelum cut), `v4_ids.py` (ID stabil, dipakai DCN & GBDT), `v4_lgbnn.py --ids cache|stable|none`.
+Log: `output/v4_ncuts.log`, `output/v4_lgbnn_ids.log`, `output/v4_blend_3.log`, `output/v4_blend_4.log`.
+
+**Uji 1: DCN noid dengan lebih banyak minggu train** (3 seed). Cut 71 maksimal 3 cut (cache v3k 50/53 tidak ada dan tercemar mega-sale), jadi di cut 71 diuji 2 vs 3.
+
+| Cut train | Cut 71 | Cut 78 |
+|---|---|---|
+| 2 (e3 / e2) | 0,4299 / 0,4307 | – |
+| 3 (e3 / e2, sekarang) | **0,4313** / – | 0,4193 / 0,4186 |
+| 4 (e3 / e2) | – | 0,4198 / 0,4194 |
+| 5 (e3 / e2) | – | 0,4197 / 0,4199 |
+
+Arah "lebih banyak data = lebih baik" ada, tapi jenuh: 3→5 cut di cut 78 hanya +0,0005 (noise 3-seed ±0,001).
+
+**Uji 2: lgbnn dengan ID kategori stabil** (urutan kolom dipertahankan supaya colsample sama; satu-satunya beda = nilai ID).
+
+| Varian | Cut 71 | Cut 78 | Rata-rata |
+|---|---|---|---|
+| kode cache (lgbnn lama) | 0,4181 | 0,4146 | 0,4164 |
+| ID stabil | 0,4192 | 0,4147 | 0,4169 |
+| tanpa ID | 0,4186 | 0,4134 | 0,4160 |
+
+Bug ID kategori (§15) **hampir tidak berdampak ke GBDT** (cut 78, tempat kode tercampur, +0,0001). Fitur kategori memang lemah.
+
+**Blend vs final v4** (BASE = DCN@3 + lgbnn lama, 0,4304 / 0,4214):
+
+| Kandidat | Cut 71 | Cut 78 | vs BASE [CI90] |
+|---|---|---|---|
+| DCN@3 + lgbnn ID stabil | 0,4305 | 0,4205 | −0,0004 [−0,0013, +0,0003] |
+| DCN@3 + lgbnn stabil + lgbnn lama | 0,4294 | 0,4215 | −0,0004 |
+| DCN@3 + lgbnn tanpa ID | 0,4304 | 0,4194 | −0,0010 [−0,0018, −0,0001] |
+| DCN 5 cut @3 + lgbnn lama (cut 78 saja) | – | 0,4218 | +0,0004 [−0,0009, +0,0016] |
+| DCN 4 cut @3 + lgbnn lama (cut 78 saja) | – | 0,4207 | −0,0007 |
+| DCN 3 cut + 5 cut + lgbnn lama (cut 78 saja) | – | 0,4207 | −0,0007 |
+| DCN 3 cut + 5 cut + lgbnn stabil (cut 78 saja) | – | 0,4207 | −0,0007 |
+
+**Keputusan:** tidak ada yang lolos kriteria §11. **Final tetap `submission_v4_dcn_lgbnn.csv`**, tidak ada submit baru. Kenaikan berikutnya kemungkinan harus dari sinyal baru (fitur konteks per user, re-ranker set-wise, atau kandidat), bukan dari jumlah data atau perbaikan ID.
+
+## L17. (laptop) v5: Fitur konteks per user & bagging sampel negatif (10 Des 2026)
+Script `v5_ctx.py` (build), `v4_dcn.py --src v5c [--drop cx_]`, `v4_lgbnn.py --src v5c [--drop cx_]`. Log: `output/v5_ctx_build.log`, `v5_dcn.log`, `v5_lgbnn.log`, `v5_blend_bag.log`.
+
+**Masalah yang dipecahkan.** `v3_build.train_part` men-downsample negatif SEBELUM fitur dihitung, jadi statistik per user dari cache train akan bias terhadap frame val/test (lengkap). `v5_ctx.py` membangun ulang kandidat lengkap tiap cut train, menghitung fitur konteks, baru men-downsample (neg 0,15). Build 7 cut + 3 frame val/test ±3,5 menit (RAM bebas ±5 GB).
+- **24 fitur konteks `cx_*`:** persentil dalam user untuk 17 kolom (sas_logp, cv1/cv2/c2b/b2b_rel, knn_score, i_buy7, i_buy1, i_click3, i_conv14, i_trend7_28, i_users7, ui_wdecay, uc_frac, ub_frac, price_ratio, nsrc); `cx_sas_dmax` (selisih ke maks user), `cx_sas_p` (softmax SAS atas kandidat user), `cx_sas_z`, `cx_buy7_rmax`, `cx_cv2_rmax`, `cx_ncand`, `cx_nrep`.
+- **Cek (`v5_ctx.py check`):** nilai fitur untuk pasangan yang sama identik dengan v3k (selisih 0), positif sama (cut 74: 9.943 vs 9.944). **Tapi negatif terpilih hanya ±2/3 sama**, karena urutan baris kandidat tidak deterministik antar run (`group_by` polars). Karena itu pembanding = model di cache v5c yang sama tanpa `cx_*`.
+
+**Hasil (rata-rata 71/78, pasangan dengan sampel yang sama):**
+
+| Model | Cut 71 | Cut 78 | Rata-rata |
+|---|---|---|---|
+| DCN noid e3, tanpa cx | 0,4304 | 0,4197 | **0,4250** |
+| DCN noid e3, dengan cx | 0,4301 | 0,4186 | 0,4243 |
+| DCN noid e2, tanpa cx / dengan cx | 0,4298 / 0,4297 | 0,4197 / 0,4180 | 0,4248 / 0,4239 |
+| lgbnn (ID stabil), tanpa cx | 0,4221 | 0,4135 | **0,4178** |
+| lgbnn (ID stabil), dengan cx | 0,4182 | 0,4148 | 0,4165 |
+
+**Fitur konteks tidak membantu** (DCN −0,0007, lgbnn −0,0013; arah lgbnn berlawanan antar cut). Dugaan: informasi relatif per user sudah tertangkap fitur rank sumber (`*_r`, `ui_recency_rank`) dan `sas_logp`/`sas_gap` yang sudah ternormalisasi.
+
+**Noise sampel negatif.** lgbnn dengan fitur identik: v3k 0,4192 / 0,4147 vs v5c 0,4221 / 0,4135. Beda sampel negatif saja menggeser satu cut sampai ±0,003. **Resolusi validasi kita ±0,002–0,003 per model tunggal.**
+
+**Bagging dua sampel negatif (blend RRF, BASE = final v4, 0,4304 / 0,4214):**
+
+| Kandidat | Cut 71 | Cut 78 | vs BASE [CI90] |
+|---|---|---|---|
+| DCN (v3k + v5c) + lgbnn v3k | 0,4305 | 0,4211 | −0,0001 [−0,0006, +0,0004] |
+| DCN v3k + lgbnn (v3k + v5c) | 0,4308 | 0,4206 | −0,0002 [−0,0009, +0,0005] |
+| DCN (v3k + v5c) + lgbnn (v3k + v5c) | 0,4308 | 0,4203 | −0,0004 [−0,0011, +0,0003] |
+| + DCN dengan cx | 0,4300 | 0,4202 | −0,0008 [−0,0017, −0,0000] |
+
+**Keputusan:** fitur konteks dan bagging dibuang. **Final tetap `submission_v4_dcn_lgbnn.csv`.** Sisi ranker (model, data, fitur relatif, ensemble) tampaknya sudah jenuh di ±0,426 untuk kandidat v3k. Ruang tersisa ada di kandidat: ±37% pembelian explore tidak ada di kandidat (§1).

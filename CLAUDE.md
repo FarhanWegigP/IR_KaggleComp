@@ -2,6 +2,8 @@
 
 Konteks proyek untuk Claude Code. Baca seluruh file ini sebelum mengubah apa pun.
 
+**Sesi baru: baca [HANDOFF.md](HANDOFF.md) dulu.** Isinya status terbaru, semua eksperimen, resep FINAL8, yang sedang jalan, dan jebakan. Perbarui file itu setiap ada hasil atau keputusan baru.
+
 ## Tentang user
 - Tio (Farhan Wegig), mahasiswa Sains Data UNS. Komunikasi dalam Bahasa Indonesia santai.
 - Mesin: Windows, Python 3.12 (`C:\Users\Farhan Wegig\AppData\Local\Programs\Python\Python312`), GPU NVIDIA RTX (CUDA lewat XGBoost).
