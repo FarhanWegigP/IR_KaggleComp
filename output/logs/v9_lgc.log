@@ -1,0 +1,4 @@
+[lgc] cut 71: latih [57, 60, 64] | 62 fitur | muat 20s
+   listwise: latih 0.4723 | val 0.4267 [93s]
+[lgc] cut 78: latih [57, 60, 64, 67, 71] | 62 fitur | muat 38s
+   listwise: latih 0.4615 | val 0.4206 [168s]

@@ -1,0 +1,15 @@
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+  nwb cut 78: 60,284 sampel, 67,461 pasangan beli, vocab 79,774 (3s prep)
+    nwb cut 78 ep0 loss 4.4595 (7s)
+    nwb cut 78 ep1 loss 3.8411 (10s)
+    nwb cut 78 ep2 loss 3.4224 (13s)
+    nwb cut 78 ep3 loss 3.0830 (16s)
+    nwb cut 78 ep4 loss 2.8748 (19s)
+    nwb cut 78 ep5 loss 2.7866 (22s)
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+  nwb cut 78 @30: recall 0.3585 | explore 0.1153
+  nwb cut 78 @100: recall 0.4479 | explore 0.1858
+  nwb cut 78 @150: recall 0.4807 | explore 0.2132
+  nwb cut 78 @300: recall 0.5379 | explore 0.2633

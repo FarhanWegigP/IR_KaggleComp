@@ -1,0 +1,6 @@
+  graf cut 48: 1,716,068 user, 67,769 item, W nnz 39,974,264 [6s]
+v8r 48: 3,776,091 baris, null 0.547 [23s]
+  graf cut 50: 1,787,255 user, 69,144 item, W nnz 42,045,418 [7s]
+v8r 50: 3,797,352 baris, null 0.544 [23s]
+  graf cut 53: 1,880,971 user, 70,539 item, W nnz 44,681,222 [8s]
+v8r 53: 3,742,761 baris, null 0.547 [19s]

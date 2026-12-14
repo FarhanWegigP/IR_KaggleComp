@@ -1,0 +1,4 @@
+  ease cut 78: 1,972,428 user x 30,000 item (277s, cpu)
+  ease cut 78 @30: recall 0.2554 | explore 0.0997
+  ease cut 78 @100: recall 0.3522 | explore 0.1528
+  ease cut 78 @200: recall 0.4035 | explore 0.1856

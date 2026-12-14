@@ -16,6 +16,12 @@ import v2_pipeline as P
 
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 CFG = dict(maxlen=64, d=128, layers=2, heads=2, drop=0.2, epochs=5, bs=512, nneg=4096, lr=1.5e-3, buy_w=3.0, min_cnt=2)
+import os as _os
+SAS_TAG = _os.environ.get("SAS_TAG", "")     # v9: model seed lain -> cache/sas_{cut}{TAG}.pt
+for _k, _e in (("d", "SAS_D"), ("maxlen", "SAS_LEN"), ("epochs", "SAS_EP"), ("layers", "SAS_LAYERS")):
+    if _os.environ.get(_e):
+        CFG[_k] = int(_os.environ[_e])
+CFG["bs"] = int(_os.environ.get("SAS_BS", CFG["bs"])); CFG["nneg"] = int(_os.environ.get("SAS_NNEG", CFG["nneg"]))
 
 
 class SASRec(nn.Module):
@@ -78,8 +84,10 @@ def _pad(col, L, dtype):
 
 @torch.enable_grad()
 def train(cut, c=CFG, verbose=True):
-    p = P.CACHE / f"sas_{cut}.pt"
+    p = P.CACHE / f"sas_{cut}{SAS_TAG}.pt"
     vocab, seq = make_seqs(cut, c)
+    if SAS_TAG:
+        torch.manual_seed(P.SEED + 1000 + len(SAS_TAG))
     V = vocab.height
     model = SASRec(V, c).to(DEV)
     if p.exists():
@@ -102,7 +110,7 @@ def train(cut, c=CFG, verbose=True):
     steps = c["epochs"] * (n // c["bs"] + n // CH + 2)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=c["lr"], total_steps=steps, pct_start=0.1)
     scaler = torch.amp.GradScaler("cuda")
-    g = torch.Generator().manual_seed(P.SEED)
+    g = torch.Generator().manual_seed(P.SEED + (1000 if SAS_TAG else 0))
     for ep in range(c["epochs"]):
         model.train()
         perm = torch.randperm(n, generator=g)
@@ -212,9 +220,9 @@ class SasSource:
         ur = torch.from_numpy(xs["urow"].to_numpy()).long()
         ir = torch.from_numpy(xs["idx"].to_numpy()).long()
         vals = []
-        for i in range(0, len(ur), 4_000_000):
-            a = U[ur[i:i + 4_000_000].to(DEV)]
-            b = E[ir[i:i + 4_000_000].to(DEV)]
+        for i in range(0, len(ur), 1_000_000):
+            a = U[ur[i:i + 1_000_000].to(DEV)]
+            b = E[ir[i:i + 1_000_000].to(DEV)]
             vals.append((a * b).sum(1).cpu().numpy())
         if vals:
             out[xs["r"].to_numpy()] = np.concatenate(vals)

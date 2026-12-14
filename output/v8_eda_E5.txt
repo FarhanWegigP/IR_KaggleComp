@@ -1,0 +1,10 @@
+
+[E5] Transisi item horizon minggu vs co-visit same-day, sebagai sumber explore (cut 78 & 71)
+  cut 71: pasangan T7 9,145 | CV 3,627,334 [6s]
+  explore target 0.700 dari total | explore di luar kandidat v4 0.370
+    T7 (sentuh->beli 1-9h)   @20 explore 0.0247 (baru di luar kandidat v4 0.0001) | @50 explore 0.0264 (baru di luar kandidat v4 0.0002) | @100 explore 0.0266 (baru di luar kandidat v4 0.0002) | @200 explore 0.0266 (baru di luar kandidat v4 0.0002)
+    CV same-day              @20 explore 0.0443 (baru di luar kandidat v4 0.0004) | @50 explore 0.0606 (baru di luar kandidat v4 0.0014) | @100 explore 0.0751 (baru di luar kandidat v4 0.0039) | @200 explore 0.0895 (baru di luar kandidat v4 0.0079)
+  cut 78: pasangan T7 9,242 | CV 3,847,866 [6s]
+  explore target 0.707 dari total | explore di luar kandidat v4 0.368
+    T7 (sentuh->beli 1-9h)   @20 explore 0.0258 (baru di luar kandidat v4 0.0000) | @50 explore 0.0277 (baru di luar kandidat v4 0.0002) | @100 explore 0.0285 (baru di luar kandidat v4 0.0003) | @200 explore 0.0285 (baru di luar kandidat v4 0.0003)
+    CV same-day              @20 explore 0.0485 (baru di luar kandidat v4 0.0002) | @50 explore 0.0678 (baru di luar kandidat v4 0.0018) | @100 explore 0.0818 (baru di luar kandidat v4 0.0039) | @200 explore 0.0977 (baru di luar kandidat v4 0.0089)

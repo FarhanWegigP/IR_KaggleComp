@@ -1,0 +1,4 @@
+[x_nonwb] cut 71: latih [57, 60, 64] | 53 fitur | muat 16s
+   listwise: latih 0.4706 | val 0.4270 [74s]
+[x_nonwb] cut 78: latih [57, 60, 64, 67, 71] | 53 fitur | muat 27s
+   listwise: latih 0.4591 | val 0.4182 [128s]

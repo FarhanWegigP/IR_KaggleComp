@@ -1,0 +1,6 @@
+[r05] cut 67: latih [50, 53, 57, 60] | 71 fitur | 2,102,995 baris | val 0.4490 [479s]
+   gain top: nwb_rk, nwb_lp, nwb_gap, sas_logp, r_inv_age, rp_rk, r_log_days, r_log_n
+[r05] cut 71: latih [50, 53, 57, 60, 64] | 71 fitur | 2,588,917 baris | val 0.4317 [545s]
+   gain top: nwb_rk, nwb_lp, nwb_gap, sas_logp, r_inv_age, rp_rk, sas_gap, r_log_n
+[r05] cut 78: latih [50, 53, 57, 60, 64, 67, 71] | 71 fitur | 3,794,014 baris | val 0.4229 [926s]
+   gain top: nwb_rk, nwb_lp, nwb_gap, sas_logp, r_inv_age, rp_rk, sas_gap, ease_rel

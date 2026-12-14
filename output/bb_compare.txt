@@ -14,3 +14,83 @@ cut 71   0.4146   0.4156   0.4190   0.4175   | B: +0.0009 [-0.0023,+0.0042] (sd 
 cut 78   0.4048   0.4060   0.4093   0.4105   | B: +0.0011 [-0.0016,+0.0039] (sd 0.0036, 0.40) C: +0.0045 [+0.0026,+0.0064] (sd 0.0026, 0.05) D: +0.0057 [+0.0037,+0.0077] (sd 0.0025, 0.01)
 rata2    0.4097   0.4108   0.4141   0.4140   | B: +0.0010 [-0.0011,+0.0032] P(<=0) 0.218 C: +0.0044 [+0.0028,+0.0060] P(<=0) 0.000 D: +0.0043 [+0.0028,+0.0058] P(<=0) 0.000
   (RSS 2.03 GB)
+
+##### 2026-12-10 08:28 | recall@30 | cuts 71,78
+  A = cache/phase0_pred_{cut}.parquet:s_lgb
+  B = cache/v4p_e1_xgbbin_{cut}.parquet:s
+  C = cache/phase0_pred_{cut}.parquet:s_lgb+cache/v4p_e1_xgbbin_{cut}.parquet:s
+  D = cache/phase0_pred_{cut}.parquet:s_lgb+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s
+              A        B        C        D   | selisih vs A: titik [CI90 bootstrap] (sd public-20%, P(LB terbalik))
+cut 71   0.4120   0.4163   0.4190   0.4186   | B: +0.0043 [+0.0009,+0.0077] (sd 0.0037, 0.14) C: +0.0070 [+0.0045,+0.0093] (sd 0.0026, 0.01) D: +0.0066 [+0.0038,+0.0093] (sd 0.0028, 0.02)
+cut 78   0.4056   0.4066   0.4115   0.4125   | B: +0.0010 [-0.0017,+0.0040] (sd 0.0037, 0.40) C: +0.0058 [+0.0038,+0.0079] (sd 0.0026, 0.00) D: +0.0068 [+0.0046,+0.0092] (sd 0.0030, 0.01)
+rata2    0.4088   0.4114   0.4152   0.4155   | B: +0.0026 [+0.0004,+0.0049] P(<=0) 0.019 C: +0.0064 [+0.0049,+0.0080] P(<=0) 0.000 D: +0.0067 [+0.0049,+0.0086] P(<=0) 0.000
+Tumpang tindih top-30 dengan A (|A∩X|/30, rata-rata user): cut 71: B 0.634 C 0.818 D 0.764 | cut 78: B 0.681 C 0.842 D 0.795
+
+Per segmen ukuran keranjang (recall dalam segmen | selisih vs A [CI90] | kontribusi ke total)
+cut 71 keranjang  1 (share 0.795, 9326 user): A 0.4263 B 0.4322 C 0.4334 D 0.4333 | B +0.0059 [+0.0020,+0.0099] (+0.0047) C +0.0071 [+0.0043,+0.0099] (+0.0056) D +0.0070 [+0.0040,+0.0101] (+0.0055)
+cut 71 keranjang  2 (share 0.142, 830 user): A 0.3572 B 0.3578 C 0.3639 D 0.3614 | B +0.0006 [-0.0084,+0.0102] (+0.0001) C +0.0066 [+0.0006,+0.0133] (+0.0009) D +0.0042 [-0.0036,+0.0120] (+0.0006)
+cut 71 keranjang 3+ (share 0.063, 208 user): A 0.3541 B 0.3459 C 0.3608 D 0.3608 | B -0.0081 [-0.0240,+0.0083] (-0.0005) C +0.0068 [-0.0053,+0.0197] (+0.0004) D +0.0068 [-0.0041,+0.0196] (+0.0004)
+cut 78 keranjang  1 (share 0.779, 12551 user): A 0.4323 B 0.4343 C 0.4396 D 0.4404 | B +0.0020 [-0.0012,+0.0051] (+0.0016) C +0.0073 [+0.0049,+0.0097] (+0.0057) D +0.0081 [+0.0057,+0.0108] (+0.0063)
+cut 78 keranjang  2 (share 0.145, 1172 user): A 0.3187 B 0.3166 C 0.3183 D 0.3212 | B -0.0021 [-0.0090,+0.0051] (-0.0003) C -0.0004 [-0.0055,+0.0051] (-0.0001) D +0.0026 [-0.0030,+0.0085] (+0.0004)
+cut 78 keranjang 3+ (share 0.076, 315 user): A 0.2984 B 0.2951 C 0.3008 D 0.3000 | B -0.0033 [-0.0152,+0.0077] (-0.0002) C +0.0025 [-0.0065,+0.0109] (+0.0002) D +0.0016 [-0.0084,+0.0114] (+0.0001)
+  (RSS 0.17 GB)
+
+##### 2026-12-10 08:40 | recall@30 | cuts 71,78
+  A = cache/phase0_pred_{cut}.parquet:s_lgb+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s
+  B = cache/phase0_pred_{cut}.parquet:s_lgb+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s+cache/v4p_e2_xgbbin_{cut}.parquet:s+cache/v4p_e2_xgb_{cut}.parquet:s
+  C = cache/phase0_pred_{cut}.parquet:s_lgb@2+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s+cache/v4p_e2_xgbbin_{cut}.parquet:s+cache/v4p_e2_xgb_{cut}.parquet:s
+              A        B        C   | selisih vs A: titik [CI90 bootstrap] (sd public-20%, P(LB terbalik))
+cut 71   0.4186   0.4189   0.4203   | B: +0.0003 [-0.0013,+0.0020] (sd 0.0017, 0.49) C: +0.0017 [+0.0003,+0.0031] (sd 0.0015, 0.17)
+cut 78   0.4125   0.4120   0.4132   | B: -0.0005 [-0.0019,+0.0008] (sd 0.0018, 0.43) C: +0.0007 [-0.0005,+0.0019] (sd 0.0015, 0.33)
+rata2    0.4155   0.4154   0.4167   | B: -0.0001 [-0.0011,+0.0010] P(<=0) 0.567 C: +0.0012 [+0.0003,+0.0022] P(<=0) 0.017
+Tumpang tindih top-30 dengan A (|A∩X|/30, rata-rata user): cut 71: B 0.915 C 0.937 | cut 78: B 0.926 C 0.944
+
+Per segmen ukuran keranjang (recall dalam segmen | selisih vs A [CI90] | kontribusi ke total)
+cut 71 keranjang  1 (share 0.795, 9326 user): A 0.4333 B 0.4335 C 0.4349 | B +0.0002 [-0.0016,+0.0021] (+0.0002) C +0.0016 [+0.0000,+0.0032] (+0.0013)
+cut 71 keranjang  2 (share 0.142, 830 user): A 0.3614 B 0.3645 C 0.3639 | B +0.0030 [+0.0000,+0.0060] (+0.0004) C +0.0024 [-0.0006,+0.0054] (+0.0003)
+cut 71 keranjang 3+ (share 0.063, 208 user): A 0.3608 B 0.3568 C 0.3622 | B -0.0041 [-0.0098,+0.0014] (-0.0003) C +0.0014 [-0.0042,+0.0068] (+0.0001)
+cut 78 keranjang  1 (share 0.779, 12551 user): A 0.4404 B 0.4395 C 0.4412 | B -0.0010 [-0.0025,+0.0006] (-0.0007) C +0.0008 [-0.0006,+0.0022] (+0.0006)
+cut 78 keranjang  2 (share 0.145, 1172 user): A 0.3212 B 0.3212 C 0.3212 | B +0.0000 [-0.0038,+0.0034] (+0.0000) C +0.0000 [-0.0030,+0.0030] (+0.0000)
+cut 78 keranjang 3+ (share 0.076, 315 user): A 0.3000 B 0.3033 C 0.3016 | B +0.0033 [-0.0017,+0.0089] (+0.0002) C +0.0016 [-0.0040,+0.0072] (+0.0001)
+  (RSS 0.19 GB)
+
+##### 2026-12-10 08:41 | recall@30 | cuts 71,78
+  A = cache/phase0_pred_{cut}.parquet:s_lgb+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s
+  B = cache/phase0_pred_{cut}.parquet:s_lgb@2+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s
+  C = cache/phase0_pred_{cut}.parquet:s_lgb@3+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s
+              A        B        C   | selisih vs A: titik [CI90 bootstrap] (sd public-20%, P(LB terbalik))
+cut 71   0.4186   0.4186   0.4179   | B: +0.0000 [-0.0015,+0.0015] (sd 0.0016, 0.92) C: -0.0007 [-0.0026,+0.0013] (sd 0.0020, 0.44)
+cut 78   0.4125   0.4124   0.4117   | B: -0.0001 [-0.0013,+0.0012] (sd 0.0017, 0.54) C: -0.0008 [-0.0024,+0.0008] (sd 0.0020, 0.36)
+rata2    0.4155   0.4155   0.4148   | B: -0.0000 [-0.0011,+0.0010] P(<=0) 0.487 C: -0.0007 [-0.0020,+0.0005] P(<=0) 0.832
+Tumpang tindih top-30 dengan A (|A∩X|/30, rata-rata user): cut 71: B 0.926 C 0.885 | cut 78: B 0.937 C 0.904
+
+Per segmen ukuran keranjang (recall dalam segmen | selisih vs A [CI90] | kontribusi ke total)
+cut 71 keranjang  1 (share 0.795, 9326 user): A 0.4333 B 0.4331 C 0.4319 | B -0.0002 [-0.0018,+0.0015] (-0.0002) C -0.0014 [-0.0035,+0.0008] (-0.0011)
+cut 71 keranjang  2 (share 0.142, 830 user): A 0.3614 B 0.3633 C 0.3645 | B +0.0018 [-0.0030,+0.0060] (+0.0003) C +0.0030 [-0.0024,+0.0084] (+0.0004)
+cut 71 keranjang 3+ (share 0.063, 208 user): A 0.3608 B 0.3595 C 0.3608 | B -0.0014 [-0.0083,+0.0054] (-0.0001) C +0.0000 [-0.0096,+0.0094] (+0.0000)
+cut 78 keranjang  1 (share 0.779, 12551 user): A 0.4404 B 0.4403 C 0.4397 | B -0.0002 [-0.0016,+0.0013] (-0.0001) C -0.0007 [-0.0025,+0.0011] (-0.0006)
+cut 78 keranjang  2 (share 0.145, 1172 user): A 0.3212 B 0.3204 C 0.3208 | B -0.0009 [-0.0043,+0.0021] (-0.0001) C -0.0004 [-0.0043,+0.0030] (-0.0001)
+cut 78 keranjang 3+ (share 0.076, 315 user): A 0.3000 B 0.3025 C 0.2975 | B +0.0025 [-0.0034,+0.0084] (+0.0002) C -0.0025 [-0.0091,+0.0043] (-0.0002)
+  (RSS 0.17 GB)
+
+##### 2026-12-10 12:01 | recall@30 | cuts 71,78
+  A = cache/phase0_pred_{cut}.parquet:s_lgb@2+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s+cache/v4p_e2_xgbbin_{cut}.parquet:s+cache/v4p_e2_xgb_{cut}.parquet:s
+  B = cache/phase0_pred_{cut}.parquet:s_lgb+cache/v4p_e3_xgbbin_{cut}.parquet:s+cache/v4p_e3_xgb_{cut}.parquet:s
+  C = cache/phase0_pred_{cut}.parquet:s_lgb@2+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s+cache/v4p_e3_xgbbin_{cut}.parquet:s+cache/v4p_e3_xgb_{cut}.parquet:s
+  D = cache/phase0_pred_{cut}.parquet:s_lgb@3+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s+cache/v4p_e2_xgbbin_{cut}.parquet:s+cache/v4p_e2_xgb_{cut}.parquet:s+cache/v4p_e3_xgbbin_{cut}.parquet:s+cache/v4p_e3_xgb_{cut}.parquet:s
+  E = cache/phase0_pred_{cut}.parquet:s_lgb@3+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s+cache/v4p_e3_xgbbin_{cut}.parquet:s+cache/v4p_e3_xgb_{cut}.parquet:s+cache/v4p_e5_lgbnn_{cut}.parquet:s
+  F = cache/phase0_pred_{cut}.parquet:s_lgb@4+cache/v4p_e1_xgbbin_{cut}.parquet:s+cache/v4p_e1_xgb_{cut}.parquet:s+cache/v4p_e2_xgbbin_{cut}.parquet:s+cache/v4p_e2_xgb_{cut}.parquet:s+cache/v4p_e3_xgbbin_{cut}.parquet:s+cache/v4p_e3_xgb_{cut}.parquet:s+cache/v4p_e5_lgbnn_{cut}.parquet:s@2
+              A        B        C        D        E        F   | selisih vs A: titik [CI90 bootstrap] (sd public-20%, P(LB terbalik))
+cut 71   0.4203   0.4221   0.4225   0.4220   0.4227   0.4222   | B: +0.0019 [-0.0008,+0.0043] (sd 0.0026, 0.28) C: +0.0022 [+0.0003,+0.0040] (sd 0.0019, 0.17) D: +0.0017 [+0.0003,+0.0031] (sd 0.0014, 0.16) E: +0.0025 [+0.0007,+0.0043] (sd 0.0018, 0.13) F: +0.0020 [+0.0004,+0.0035] (sd 0.0015, 0.12)
+cut 78   0.4132   0.4154   0.4146   0.4141   0.4146   0.4138   | B: +0.0022 [+0.0003,+0.0041] (sd 0.0026, 0.24) C: +0.0014 [-0.0000,+0.0028] (sd 0.0019, 0.26) D: +0.0009 [-0.0002,+0.0020] (sd 0.0015, 0.31) E: +0.0014 [+0.0002,+0.0028] (sd 0.0017, 0.23) F: +0.0006 [-0.0005,+0.0017] (sd 0.0015, 0.39)
+rata2    0.4167   0.4188   0.4185   0.4180   0.4187   0.4180   | B: +0.0020 [+0.0005,+0.0036] P(<=0) 0.014 C: +0.0018 [+0.0006,+0.0029] P(<=0) 0.004 D: +0.0013 [+0.0004,+0.0022] P(<=0) 0.010 E: +0.0020 [+0.0008,+0.0031] P(<=0) 0.001 F: +0.0013 [+0.0003,+0.0022] P(<=0) 0.014
+Tumpang tindih top-30 dengan A (|A∩X|/30, rata-rata user): cut 71: B 0.824 C 0.902 D 0.940 E 0.911 F 0.934 | cut 78: B 0.848 C 0.917 D 0.948 E 0.924 F 0.943
+
+Per segmen ukuran keranjang (recall dalam segmen | selisih vs A [CI90] | kontribusi ke total)
+cut 71 keranjang  1 (share 0.795, 9326 user): A 0.4349 B 0.4380 C 0.4376 D 0.4368 E 0.4381 F 0.4373 | B +0.0031 [+0.0005,+0.0057] (+0.0025) C +0.0027 [+0.0008,+0.0047] (+0.0021) D +0.0019 [+0.0005,+0.0034] (+0.0015) E +0.0032 [+0.0014,+0.0051] (+0.0026) F +0.0024 [+0.0008,+0.0041] (+0.0019)
+cut 71 keranjang  2 (share 0.142, 830 user): A 0.3639 B 0.3620 C 0.3645 D 0.3639 E 0.3645 F 0.3645 | B -0.0018 [-0.0078,+0.0042] (-0.0003) C +0.0006 [-0.0042,+0.0054] (+0.0001) D +0.0000 [-0.0030,+0.0030] (+0.0000) E +0.0006 [-0.0036,+0.0048] (+0.0001) F +0.0006 [-0.0030,+0.0042] (+0.0001)
+cut 71 keranjang 3+ (share 0.063, 208 user): A 0.3622 B 0.3568 C 0.3622 D 0.3649 E 0.3595 F 0.3622 | B -0.0054 [-0.0157,+0.0057] (-0.0003) C +0.0000 [-0.0095,+0.0104] (+0.0000) D +0.0027 [-0.0027,+0.0083] (+0.0002) E -0.0027 [-0.0106,+0.0054] (-0.0002) F +0.0000 [-0.0056,+0.0067] (+0.0000)
+cut 78 keranjang  1 (share 0.779, 12551 user): A 0.4412 B 0.4432 C 0.4423 D 0.4416 E 0.4419 F 0.4412 | B +0.0020 [-0.0002,+0.0042] (+0.0016) C +0.0010 [-0.0006,+0.0028] (+0.0008) D +0.0003 [-0.0011,+0.0017] (+0.0002) E +0.0006 [-0.0009,+0.0022] (+0.0005) F +0.0000 [-0.0013,+0.0014] (+0.0000)
+cut 78 keranjang  2 (share 0.145, 1172 user): A 0.3212 B 0.3255 C 0.3221 D 0.3238 E 0.3234 F 0.3221 | B +0.0043 [-0.0004,+0.0094] (+0.0006) C +0.0009 [-0.0026,+0.0043] (+0.0001) D +0.0026 [+0.0009,+0.0047] (+0.0004) E +0.0021 [-0.0013,+0.0055] (+0.0003) F +0.0009 [-0.0017,+0.0034] (+0.0001)
+cut 78 keranjang 3+ (share 0.076, 315 user): A 0.3016 B 0.3016 C 0.3074 D 0.3049 E 0.3098 F 0.3074 | B +0.0000 [-0.0078,+0.0082] (+0.0000) C +0.0057 [+0.0000,+0.0114] (+0.0004) D +0.0033 [-0.0008,+0.0076] (+0.0002) E +0.0082 [+0.0034,+0.0137] (+0.0006) F +0.0057 [+0.0008,+0.0110] (+0.0004)
+  (RSS 0.23 GB)

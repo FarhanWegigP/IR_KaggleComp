@@ -1,0 +1,6 @@
+  sampel: 456,608 pembeli + 0 non-pembeli | target bantu klik: 2,332,589 pasangan
+[data cut 74] 12,836,542 token, 2,528,352 user, V 87,880, 456,608 sampel latih, 510,780 pasangan beli (4s)
+[h11] cut 74 model 24.9M param | cfg {"maxlen": 100, "d": 256, "layers": 4, "heads": 4, "drop": 0.2, "epochs": 2, "bs": 1024, "lr": 0.001, "wd": 0.05, "warm": 0.05, "amin": 14, "seed": 42, "item_feats": true, "ctx": true, "arch": "hstu", "fourier": true, "repeat_head": true, "xhead": true, "xk": 150, "rep_len": 0, "aux_next": 1.0, "cl": 0.0, "aux_click": 1.0, "aux_cap": 60, "next_max": 8192, "next_neg": 4096, "nb_n": 0, "nb_click": true, "anomaly_w": 0.3, "tok_drop": 0.2, "mask_future": true, "rec_tau": 0.0, "eval_every": 1}
+  [h11] ep 1/2 loss 22.9169 (258s) | @30 0.3784(rep 0.2807 exp 0.0977) @100 0.4588(rep 0.2866 exp 0.1722) @300 0.5418(rep 0.2905 exp 0.2513)
+  [h11] ep 2/2 loss 19.3924 (255s) | @30 0.3857(rep 0.2832 exp 0.1025) @100 0.4642(rep 0.2875 exp 0.1767) @300 0.5470(rep 0.2905 exp 0.2565)
+HASIL h11 cut 74: @30 0.3857 (rep 0.2832 exp 0.1025) @100 0.4642 @300 0.5470 | terbaik ep 2 0.3857 | 8.8 menit

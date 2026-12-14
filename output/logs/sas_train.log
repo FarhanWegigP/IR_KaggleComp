@@ -1,0 +1,64 @@
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+    sas cut 78 ep0 loss 4.6559 n=1,606,277 (143s)
+    sas cut 78 ep1 loss 3.2381 n=1,606,277 (273s)
+    sas cut 78 ep2 loss 3.0177 n=1,606,277 (409s)
+    sas cut 78 ep3 loss 2.8671 n=1,606,277 (535s)
+    sas cut 78 ep4 loss 2.7653 n=1,606,277 (661s)
+SAS cut 78 selesai rc=0 675s
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+    sas cut 71 ep0 loss 4.7125 n=1,481,798 (124s)
+    sas cut 71 ep1 loss 3.2715 n=1,481,798 (239s)
+    sas cut 71 ep2 loss 3.0459 n=1,481,798 (355s)
+    sas cut 71 ep3 loss 2.8936 n=1,481,798 (473s)
+    sas cut 71 ep4 loss 2.7872 n=1,481,798 (591s)
+SAS cut 71 selesai rc=0 604s
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+    sas cut 64 ep0 loss 4.7259 n=1,377,457 (117s)
+    sas cut 64 ep1 loss 3.3065 n=1,377,457 (192s)
+    sas cut 64 ep2 loss 3.0769 n=1,377,457 (262s)
+    sas cut 64 ep3 loss 2.9213 n=1,377,457 (334s)
+    sas cut 64 ep4 loss 2.8186 n=1,377,457 (405s)
+SAS cut 64 selesai rc=0 416s
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+    sas cut 67 ep0 loss 4.7764 n=1,420,177 (78s)
+    sas cut 67 ep1 loss 3.3002 n=1,420,177 (152s)
+    sas cut 67 ep2 loss 3.0659 n=1,420,177 (225s)
+    sas cut 67 ep3 loss 2.9134 n=1,420,177 (299s)
+    sas cut 67 ep4 loss 2.8123 n=1,420,177 (373s)
+SAS cut 67 selesai rc=0 380s
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+    sas cut 57 ep0 loss 4.8029 n=1,280,921 (69s)
+    sas cut 57 ep1 loss 3.3358 n=1,280,921 (133s)
+    sas cut 57 ep2 loss 3.0978 n=1,280,921 (198s)
+    sas cut 57 ep3 loss 2.9376 n=1,280,921 (262s)
+    sas cut 57 ep4 loss 2.8326 n=1,280,921 (327s)
+SAS cut 57 selesai rc=0 335s
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+    sas cut 60 ep0 loss 4.8176 n=1,322,611 (78s)
+    sas cut 60 ep1 loss 3.3297 n=1,322,611 (165s)
+    sas cut 60 ep2 loss 3.0875 n=1,322,611 (257s)
+    sas cut 60 ep3 loss 2.9303 n=1,322,611 (343s)
+    sas cut 60 ep4 loss 2.8268 n=1,322,611 (456s)
+SAS cut 60 selesai rc=0 464s
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+    sas cut 74 ep0 loss 4.7073 n=1,526,362 (155s)
+    sas cut 74 ep1 loss 3.2579 n=1,526,362 (307s)
+    sas cut 74 ep2 loss 3.0339 n=1,526,362 (466s)
+    sas cut 74 ep3 loss 2.8783 n=1,526,362 (607s)
+    sas cut 74 ep4 loss 2.7759 n=1,526,362 (744s)
+SAS cut 74 selesai rc=0 757s
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+    sas cut 85 ep0 loss 4.6032 n=1,755,761 (118s)
+    sas cut 85 ep1 loss 3.2074 n=1,755,761 (223s)
+    sas cut 85 ep2 loss 2.9957 n=1,755,761 (318s)
+    sas cut 85 ep3 loss 2.8459 n=1,755,761 (412s)
+    sas cut 85 ep4 loss 2.7462 n=1,755,761 (508s)
+SAS cut 85 selesai rc=0 516s

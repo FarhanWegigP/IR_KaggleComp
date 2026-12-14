@@ -1,0 +1,4 @@
+[prc] cut 71: latih [57, 60, 64, '67p4'] | 62 fitur | muat 23s
+   listwise: latih 0.4314 | val 0.4279 [118s]
+[prc] cut 78: latih [57, 60, 64, 67, 71, '74p4'] | 62 fitur | muat 40s
+   listwise: latih 0.4311 | val 0.4210 [214s]

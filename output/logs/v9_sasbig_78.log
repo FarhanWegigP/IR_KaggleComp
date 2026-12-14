@@ -1,0 +1,12 @@
+/root/IR_KaggleComp/v3_sasrec.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+    sas cut 78 ep0 loss 5.4247 n=1,606,277 (205s)
+    sas cut 78 ep1 loss 3.8023 n=1,606,277 (408s)
+    sas cut 78 ep2 loss 3.5597 n=1,606,277 (605s)
+    sas cut 78 ep3 loss 3.4177 n=1,606,277 (805s)
+    sas cut 78 ep4 loss 3.2996 n=1,606,277 (1004s)
+    sas cut 78 ep5 loss 3.1943 n=1,606,277 (1202s)
+    sas cut 78 ep6 loss 3.1101 n=1,606,277 (1401s)
+    sas cut 78 ep7 loss 3.0637 n=1,606,277 (1601s)
+SASbig cut 78 cfg d256 len128 ep8 bs512 nneg4096 @30: 0.3500 explore 0.1046
+SASbig cut 78 cfg d256 len128 ep8 bs512 nneg4096 @100: 0.4295 explore 0.1667

@@ -1,0 +1,14 @@
+[v7lc2] cut 78 train [67, 71] 1,302,748 baris / 12,441 pos | eval 10,662,878 | 103 fitur
+/root/IR_KaggleComp/.venv/lib/python3.12/site-packages/xgboost/core.py:569: UserWarning: [05:23:31] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+   xgbbin   cut 78: recall 0.4101 (rep 0.2849 exp 0.1252) [311s]
+   waktu cut 78: 315s
+
+RINGKASAN v7lc2 (315s)
+  xgbbin   78: 0.4101 | rata2 0.4101

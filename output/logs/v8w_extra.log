@@ -1,0 +1,36 @@
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+  sampel: 335,877 pembeli + 0 non-pembeli | target bantu klik: 1,837,777 pasangan
+[data cut 57] 10,378,080 token, 2,129,692 user, V 73,023, 335,877 sampel latih, 376,077 pasangan beli (3s)
+    nwb fitur cut 57: 5,041,452 pasangan, terisi 100.0% (7s)
+v8x 57: 5,041,452 baris, kolom ['ease_s', 'ease_rel', 'ease_rk', 'sas_logp', 'sas_gap', 'nwb_s', 'nwb_lp', 'nwb_rk', 'nwb_gap'] | null ease 0.00 sas 0.00 nwb 0.00 | ease 9s sas 3s nwb 9s
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+  sampel: 357,124 pembeli + 0 non-pembeli | target bantu klik: 1,922,248 pasangan
+[data cut 60] 10,786,354 token, 2,196,677 user, V 74,514, 357,124 sampel latih, 399,998 pasangan beli (3s)
+    nwb fitur cut 60: 4,878,250 pasangan, terisi 100.0% (7s)
+v8x 60: 4,878,250 baris, kolom ['ease_s', 'ease_rel', 'ease_rk', 'sas_logp', 'sas_gap', 'nwb_s', 'nwb_lp', 'nwb_rk', 'nwb_gap'] | null ease 0.00 sas 0.00 nwb 0.00 | ease 9s sas 2s nwb 9s
+  sampel: 386,289 pembeli + 0 non-pembeli | target bantu klik: 2,040,080 pasangan
+[data cut 64] 11,333,133 token, 2,284,699 user, V 77,837, 386,289 sampel latih, 432,486 pasangan beli (3s)
+    nwb fitur cut 64: 4,739,196 pasangan, terisi 100.0% (7s)
+v8x 64: 4,739,196 baris, kolom ['ease_s', 'ease_rel', 'ease_rk', 'sas_logp', 'sas_gap', 'nwb_s', 'nwb_lp', 'nwb_rk', 'nwb_gap'] | null ease 0.00 sas 0.00 nwb 0.00 | ease 9s sas 2s nwb 8s
+  sampel: 407,926 pembeli + 0 non-pembeli | target bantu klik: 2,126,872 pasangan
+[data cut 67] 11,755,806 token, 2,353,166 user, V 81,260, 407,926 sampel latih, 456,403 pasangan beli (3s)
+    nwb fitur cut 67: 4,820,812 pasangan, terisi 100.0% (7s)
+v8x 67: 4,820,812 baris, kolom ['ease_s', 'ease_rel', 'ease_rk', 'sas_logp', 'sas_gap', 'nwb_s', 'nwb_lp', 'nwb_rk', 'nwb_gap'] | null ease 0.00 sas 0.01 nwb 0.00 | ease 9s sas 2s nwb 9s
+  sampel: 435,743 pembeli + 0 non-pembeli | target bantu klik: 2,242,058 pasangan
+[data cut 71] 12,377,882 token, 2,451,448 user, V 84,941, 435,743 sampel latih, 487,403 pasangan beli (3s)
+    nwb fitur cut 71: 7,203,158 pasangan, terisi 100.0% (10s)
+v8x 71: 7,203,158 baris, kolom ['ease_s', 'ease_rel', 'ease_rk', 'sas_logp', 'sas_gap', 'nwb_s', 'nwb_lp', 'nwb_rk', 'nwb_gap'] | null ease 0.00 sas 0.00 nwb 0.00 | ease 11s sas 3s nwb 11s
+  sampel: 456,608 pembeli + 0 non-pembeli | target bantu klik: 2,332,589 pasangan
+[data cut 74] 12,836,542 token, 2,528,352 user, V 87,880, 456,608 sampel latih, 510,780 pasangan beli (4s)
+    nwb fitur cut 74: 9,403,356 pasangan, terisi 100.0% (12s)
+v8x 74: 9,403,356 baris, kolom ['ease_s', 'ease_rel', 'ease_rk', 'sas_logp', 'sas_gap', 'nwb_s', 'nwb_lp', 'nwb_rk', 'nwb_gap'] | null ease 0.00 sas 0.00 nwb 0.00 | ease 13s sas 3s nwb 14s
+  sampel: 490,505 pembeli + 0 non-pembeli | target bantu klik: 2,500,535 pasangan
+[data cut 78] 13,751,530 token, 2,651,932 user, V 90,973, 490,505 sampel latih, 548,959 pasangan beli (4s)
+    nwb fitur cut 78: 9,762,044 pasangan, terisi 100.0% (12s)
+v8x 78: 9,762,044 baris, kolom ['ease_s', 'ease_rel', 'ease_rk', 'sas_logp', 'sas_gap', 'nwb_s', 'nwb_lp', 'nwb_rk', 'nwb_gap'] | null ease 0.00 sas 0.00 nwb 0.00 | ease 14s sas 3s nwb 15s
+  sampel: 586,139 pembeli + 0 non-pembeli | target bantu klik: 3,068,294 pasangan
+[data cut 85] 15,434,216 token, 2,894,318 user, V 97,209, 586,139 sampel latih, 658,254 pasangan beli (4s)
+    nwb fitur cut 85: 9,143,401 pasangan, terisi 100.0% (13s)
+v8x 85: 9,143,401 baris, kolom ['ease_s', 'ease_rel', 'ease_rk', 'sas_logp', 'sas_gap', 'nwb_s', 'nwb_lp', 'nwb_rk', 'nwb_gap'] | null ease 0.00 sas 0.00 nwb 0.00 | ease 13s sas 3s nwb 15s

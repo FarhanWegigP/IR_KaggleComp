@@ -1,0 +1,77 @@
+
+[E1] Regime per minggu (minggu 0 = 18-24 Des, hari 78-84)
+    minggu  hari      buys  buyers  active   events  newusr | %explore %userbaru %dorman>14h %ringan<=2ev | buy/user aktif
+    w12   -6-0     1,698   1,602  63,830  154,762  63,830 |   1.000    1.000      0.000        1.000   | 0.025
+    w11    1-7    14,844  12,772 363,396 1,066,144 342,284 |   0.779    0.596      0.000        0.764   | 0.035
+    w10    8-14   18,393  15,725 398,217 1,183,628 298,454 |   0.701    0.420      0.000        0.604   | 0.039
+    w9    15-21   16,458  14,233 386,832 1,081,586 249,448 |   0.692    0.382      0.023        0.570   | 0.037
+    w8    22-28   14,149  12,298 349,933  966,624 202,133 |   0.667    0.334      0.064        0.521   | 0.035
+    w7    29-35   15,673  13,720 400,553 1,106,851 218,200 |   0.692    0.342      0.108        0.527   | 0.034
+    w6    36-42   16,813  14,473 489,163 1,389,199 266,849 |   0.705    0.339      0.109        0.530   | 0.030
+    w5    43-49   32,258  28,244 623,738 2,450,612 309,879 |   0.729    0.280      0.096        0.449   | 0.045
+    w4    50-56   13,844  11,843 378,934  978,674 178,615 |   0.705    0.293      0.116        0.468   | 0.031
+    w3    57-63   12,762  11,083 360,366  955,053 155,007 |   0.658    0.261      0.141        0.425   | 0.031
+    w2    64-70   12,420  10,660 380,798 1,044,749 166,749 |   0.678    0.267      0.183        0.431   | 0.028
+    w1    71-77   18,069  15,298 461,114 1,373,648 200,484 |   0.655    0.238      0.184        0.387   | 0.033
+    w0    78-84   24,329  20,311 551,733 1,682,686 242,386 |   0.662    0.222      0.166        0.368   | 0.037
+
+    harian hari 70-84:
+    hari 70 buys  1,860 aktif 71,258 user-baru 25,632 | explore 0.680 dorman 0.183 userbaru-beli 0.265
+    hari 71 buys  1,682 aktif 68,575 user-baru 24,897 | explore 0.670 dorman 0.175 userbaru-beli 0.260
+    hari 72 buys  1,741 aktif 70,070 user-baru 26,148 | explore 0.677 dorman 0.172 userbaru-beli 0.257
+    hari 73 buys  1,779 aktif 69,858 user-baru 25,859 | explore 0.663 dorman 0.167 userbaru-beli 0.268
+    hari 74 buys  1,897 aktif 72,944 user-baru 26,006 | explore 0.692 dorman 0.203 userbaru-beli 0.280
+    hari 75 buys  2,426 aktif 85,347 user-baru 29,066 | explore 0.658 dorman 0.178 userbaru-beli 0.232
+    hari 76 buys  4,556 aktif 106,380 user-baru 33,231 | explore 0.626 dorman 0.184 userbaru-beli 0.218
+    hari 77 buys  3,988 aktif 107,260 user-baru 35,277 | explore 0.649 dorman 0.196 userbaru-beli 0.215
+    hari 78 buys  3,665 aktif 108,408 user-baru 37,464 | explore 0.649 dorman 0.178 userbaru-beli 0.222
+    hari 79 buys  3,600 aktif 104,126 user-baru 35,438 | explore 0.654 dorman 0.163 userbaru-beli 0.230
+    hari 80 buys  3,490 aktif 98,172 user-baru 32,608 | explore 0.662 dorman 0.171 userbaru-beli 0.226
+    hari 81 buys  3,490 aktif 95,125 user-baru 31,695 | explore 0.668 dorman 0.158 userbaru-beli 0.213
+    hari 82 buys  3,412 aktif 100,041 user-baru 34,113 | explore 0.682 dorman 0.181 userbaru-beli 0.224
+    hari 83 buys  3,439 aktif 99,472 user-baru 35,544 | explore 0.643 dorman 0.166 userbaru-beli 0.220
+    hari 84 buys  3,233 aktif 98,275 user-baru 35,524 | explore 0.674 dorman 0.147 userbaru-beli 0.223
+
+[E2] Konsentrasi & keterdugaan popularitas per minggu
+    minggu | share buy top30/150/1000 (oracle minggu itu) | share ditangkap top150/1000 minggu SEBELUMNYA | top150 3 hari terakhir | overlap top150
+    w10   8-14  | 0.139 0.314 0.623 | 0.289 0.518 | 0.281 | 0.78
+    w9   15-21  | 0.170 0.361 0.668 | 0.326 0.577 | 0.321 | 0.71
+    w8   22-28  | 0.175 0.365 0.671 | 0.340 0.570 | 0.331 | 0.74
+    w7   29-35  | 0.165 0.351 0.658 | 0.318 0.549 | 0.303 | 0.71
+    w6   36-42  | 0.184 0.370 0.675 | 0.342 0.578 | 0.338 | 0.72
+    w5   43-49  | 0.181 0.340 0.619 | 0.274 0.504 | 0.280 | 0.54
+    w4   50-56  | 0.180 0.361 0.685 | 0.302 0.562 | 0.293 | 0.63
+    w3   57-63  | 0.176 0.349 0.661 | 0.310 0.535 | 0.307 | 0.65
+    w2   64-70  | 0.163 0.335 0.648 | 0.294 0.522 | 0.291 | 0.67
+    w1   71-77  | 0.153 0.317 0.614 | 0.286 0.490 | 0.284 | 0.68
+    w0   78-84  | 0.152 0.309 0.587 | 0.283 0.499 | 0.281 | 0.72
+
+[E3] Profil user test (cut 85) vs pembeli validasi (cut 71/78) vs semua user aktif 28 hari
+    pembeli minggu cut 64      user  6,932 | med ev    6 | ev<=2 0.255 | age<=3 0.322 age<=14 0.652 age>30 0.116 | pernah beli 0.331 | cart14 0.255 | aktif7h 0.502
+    pembeli minggu cut 71      user 10,364 | med ev    7 | ev<=2 0.228 | age<=3 0.322 age<=14 0.648 age>30 0.127 | pernah beli 0.300 | cart14 0.218 | aktif7h 0.493
+    pembeli minggu cut 78      user 14,038 | med ev    7 | ev<=2 0.226 | age<=3 0.407 age<=14 0.668 age>30 0.184 | pernah beli 0.299 | cart14 0.238 | aktif7h 0.541
+    USER TEST cut 85           user 13,089 | med ev    8 | ev<=2 0.216 | age<=3 0.381 age<=14 0.711 age>30 0.171 | pernah beli 0.292 | cart14 0.259 | aktif7h 0.572
+    semua aktif 28h cut 78     user 1,214,315 | med ev    3 | ev<=2 0.464 | age<=3 0.217 age<=14 0.613 age>30 0.000 | pernah beli 0.066 | cart14 0.049 | aktif7h 0.380
+    semua aktif 28h cut 85     user 1,332,522 | med ev    3 | ev<=2 0.456 | age<=3 0.200 age<=14 0.666 age>30 0.000 | pernah beli 0.067 | cart14 0.057 | aktif7h 0.414
+    user test: hari aktif terakhir 78..84 -> 78:0.037 79:0.046 80:0.047 81:0.061 82:0.076 83:0.111 84:0.194
+    pembeli cut 71: hari aktif terakhir 64..70 -> 64:0.032 65:0.038 66:0.044 67:0.057 68:0.068 69:0.093 70:0.160
+    pembeli cut 78: hari aktif terakhir 71..77 -> 71:0.027 72:0.031 73:0.034 74:0.042 75:0.060 76:0.129 77:0.218
+
+[E4] Cart -> beli
+    minggu cart | n cart | beli hari sama | beli 1-7 hari | 8+ hari | tidak beli
+    w11          4,078 | 0.417 | 0.036 | 0.014 | 0.533
+    w10          6,730 | 0.409 | 0.033 | 0.011 | 0.547
+    w9          12,294 | 0.429 | 0.029 | 0.012 | 0.529
+    w8           8,623 | 0.446 | 0.029 | 0.009 | 0.516
+    w7           3,565 | 0.463 | 0.044 | 0.008 | 0.485
+    w6          32,830 | 0.362 | 0.020 | 0.006 | 0.612
+    w5         119,776 | 0.245 | 0.020 | 0.007 | 0.728
+    w4          35,758 | 0.383 | 0.020 | 0.007 | 0.590
+    w3          31,721 | 0.396 | 0.023 | 0.008 | 0.573
+    w2          31,818 | 0.385 | 0.023 | 0.008 | 0.583
+    w1          44,730 | 0.399 | 0.029 | 0.002 | 0.570
+    P(beli di [cut,cut+7) | cart pending, umur cart) per cut:
+    cut 64: 1-1h 0.029(n2,584) | 2-3h 0.012(n5,391) | 4-7h 0.008(n10,459) | 8-14h 0.003(n20,691) | 15-30h 0.001(n103,757) | 31-99h 0.000(n17,259) | porsi target dari cart pending 0.052
+    cut 71: 1-1h 0.047(n3,024) | 2-3h 0.017(n5,727) | 4-7h 0.012(n10,159) | 8-14h 0.004(n17,844) | 15-30h 0.002(n111,873) | 31-99h 0.001(n29,351) | porsi target dari cart pending 0.054
+    cut 78: 1-1h 0.043(n5,473) | 2-3h 0.020(n9,208) | 4-7h 0.012(n11,084) | 8-14h 0.005(n18,040) | 15-30h 0.002(n44,443) | 31-99h 0.001(n113,865) | porsi target dari cart pending 0.052
+Tersimpan output/v8_eda_E1_E2_E3_E4.txt

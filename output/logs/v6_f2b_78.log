@@ -1,0 +1,6 @@
+  target bantu klik: 2,370,179 pasangan
+[data cut 78] 13,751,530 token, 2,651,932 user, V 90,973, 490,505 sampel latih, 548,959 pasangan beli (4s)
+[f2b] cut 78 model 25.7M param | cfg {"maxlen": 100, "d": 256, "layers": 4, "heads": 4, "drop": 0.2, "epochs": 2, "bs": 1024, "lr": 0.001, "wd": 0.05, "warm": 0.05, "amin": 14, "seed": 42, "item_feats": true, "ctx": true, "arch": "hstu", "fourier": true, "repeat_head": true, "aux_next": 0.0, "cl": 0.0, "aux_click": 0.5, "aux_cap": 30, "anomaly_w": 0.3, "tok_drop": 0.2, "mask_future": true, "rec_tau": 0.0, "eval_every": 1}
+  [f2b] ep 1/2 loss 10.7694 (198s) | @30 0.3489(rep 0.2819 exp 0.0670) @100 0.4142(rep 0.2881 exp 0.1261) @300 0.4815(rep 0.2904 exp 0.1912)
+  [f2b] ep 2/2 loss 9.2773 (198s) | @30 0.3451(rep 0.2735 exp 0.0716) @100 0.4112(rep 0.2845 exp 0.1268) @300 0.4801(rep 0.2882 exp 0.1919)
+HASIL f2b cut 78: @30 0.3451 (rep 0.2735 exp 0.0716) @100 0.4112 @300 0.4801 | terbaik ep 1 0.3489 | 6.8 menit

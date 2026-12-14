@@ -1,0 +1,4 @@
+[x_nosas] cut 71: latih [57, 60, 64] | 55 fitur | muat 16s
+   listwise: latih 0.4692 | val 0.4267 [74s]
+[x_nosas] cut 78: latih [57, 60, 64, 67, 71] | 55 fitur | muat 27s
+   listwise: latih 0.4596 | val 0.4158 [129s]

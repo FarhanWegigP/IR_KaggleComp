@@ -1,0 +1,14 @@
+k00	cat	qsm	6	0.4	r	v8	3000
+k01	cat	qsm	8	0.4	r	v8w	3000
+k02	cat	binary	8	0.4	-	v8w	3000
+k03	cat	yeti	6	0.2	r	v8w	3000
+k04	cat	binary	6	0.4	r,te,fc	v8w	3000
+k05	cat	qsm	6	0.4	-	v8w	3000
+k06	cat	yeti	6	0.4	-	v8	3000
+k07	cat	yeti	8	0.4	r	v8	1500
+k08	cat	yeti	8	0.2	r	v8	1500
+k09	cat	qsm	8	0.4	r,te,fc	v8w	3000
+k10	cat	binary	8	0.2	-	v8	1500
+k11	cat	binary	6	0.2	-	v8	3000
+k12	cat	binary	8	0.4	r	v8w	3000
+k13	cat	yeti	8	0.2	-	v8w	1500

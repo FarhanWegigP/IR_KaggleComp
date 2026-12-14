@@ -1,0 +1,12 @@
+/root/IR_KaggleComp/v3_sasrec.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+v8w cut 57: 5,041,452 pasangan, nan 0.001 [5s]
+/root/IR_KaggleComp/v3_sasrec.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+v8w cut 60: 4,878,250 pasangan, nan 0.002 [4s]
+v8w cut 64: 4,739,196 pasangan, nan 0.001 [4s]
+v8w cut 67: 4,820,812 pasangan, nan 0.005 [4s]
+v8w cut 71: 7,203,158 pasangan, nan 0.004 [5s]
+v8w cut 74: 9,403,356 pasangan, nan 0.002 [6s]
+v8w cut 78: 9,762,044 pasangan, nan 0.001 [6s]
+v8w cut 85: 9,143,401 pasangan, nan 0.002 [6s]

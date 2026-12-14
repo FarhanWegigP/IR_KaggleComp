@@ -1,0 +1,234 @@
+
+==========================================================================================
+CUT 71  (prediksi: v4p_h1_xgbbin)
+==========================================================================================
+pasangan target 11,726 | user 10,364 | recall@30 0.4172
+
+[A] Dekomposisi (porsi dari total pembelian)
+    explore  c100plus: 0.1215
+    explore   c31_100: 0.0803
+    explore       hit: 0.1276
+    explore    nocand: 0.3703
+    repeat   c100plus: 0.0032
+    repeat    c31_100: 0.0074
+    repeat        hit: 0.2896
+
+[B] Segmen
+
+  [jumlah item dibeli user di minggu target (bobot micro-recall)]  kolom: porsi penyebut | recall | %rank31-100 | %tidak-di-kandidat | %explore | jml user
+             a:1  porsi 0.795 | recall 0.433 | r31-100 0.083 | nocand 0.356 | explore 0.69 | 9,326
+             b:2  porsi 0.142 | recall 0.357 | r31-100 0.107 | nocand 0.417 | explore 0.75 | 830
+           c:3-4  porsi 0.048 | recall 0.342 | r31-100 0.097 | nocand 0.469 | explore 0.77 | 180
+           d:5-9  porsi 0.013 | recall 0.377 | r31-100 0.106 | nocand 0.417 | explore 0.72 | 26
+           e:10+  porsi 0.002 | recall 0.545 | r31-100 0.182 | nocand 0.227 | explore 0.41 | 2
+
+  [jumlah event riwayat user]  kolom: porsi penyebut | recall | %rank31-100 | %tidak-di-kandidat | %explore | jml user
+           a:1-2  porsi 0.218 | recall 0.331 | r31-100 0.098 | nocand 0.437 | explore 0.84 | 2,368
+           b:3-7  porsi 0.275 | recall 0.401 | r31-100 0.090 | nocand 0.370 | explore 0.75 | 2,919
+          c:8-20  porsi 0.267 | recall 0.461 | r31-100 0.082 | nocand 0.342 | explore 0.65 | 2,779
+         d:21-50  porsi 0.160 | recall 0.471 | r31-100 0.076 | nocand 0.340 | explore 0.58 | 1,586
+        e:51-150  porsi 0.069 | recall 0.464 | r31-100 0.097 | nocand 0.337 | explore 0.52 | 621
+          f:150+  porsi 0.011 | recall 0.378 | r31-100 0.079 | nocand 0.409 | explore 0.56 | 91
+
+  [hari sejak event terakhir user]  kolom: porsi penyebut | recall | %rank31-100 | %tidak-di-kandidat | %explore | jml user
+             a:1  porsi 0.171 | recall 0.590 | r31-100 0.076 | nocand 0.258 | explore 0.50 | 1,659
+           b:2-3  porsi 0.168 | recall 0.521 | r31-100 0.086 | nocand 0.294 | explore 0.57 | 1,676
+           c:4-7  porsi 0.173 | recall 0.457 | r31-100 0.083 | nocand 0.342 | explore 0.67 | 1,777
+          d:8-14  porsi 0.151 | recall 0.400 | r31-100 0.081 | nocand 0.386 | explore 0.72 | 1,607
+         e:15-30  porsi 0.217 | recall 0.290 | r31-100 0.094 | nocand 0.464 | explore 0.85 | 2,324
+           f:31+  porsi 0.121 | recall 0.222 | r31-100 0.110 | nocand 0.487 | explore 0.92 | 1,321
+
+  [jumlah beli di riwayat]  kolom: porsi penyebut | recall | %rank31-100 | %tidak-di-kandidat | %explore | jml user
+             a:0  porsi 0.678 | recall 0.377 | r31-100 0.095 | nocand 0.396 | explore 0.75 | 7,251
+             b:1  porsi 0.167 | recall 0.472 | r31-100 0.072 | nocand 0.334 | explore 0.64 | 1,719
+           c:2-4  porsi 0.110 | recall 0.529 | r31-100 0.068 | nocand 0.302 | explore 0.57 | 1,067
+            d:5+  porsi 0.045 | recall 0.552 | r31-100 0.086 | nocand 0.280 | explore 0.49 | 327
+
+  [hari ke-berapa di minggu target item dibeli]  kolom: porsi penyebut | recall | %rank31-100 | %tidak-di-kandidat | %explore | jml user
+               0  porsi 0.106 | recall 0.566 | r31-100 0.080 | nocand 0.255 | explore 0.55 | 1,165
+               1  porsi 0.100 | recall 0.477 | r31-100 0.093 | nocand 0.322 | explore 0.65 | 1,096
+               2  porsi 0.095 | recall 0.436 | r31-100 0.094 | nocand 0.357 | explore 0.68 | 1,049
+               3  porsi 0.101 | recall 0.411 | r31-100 0.078 | nocand 0.385 | explore 0.70 | 1,115
+               4  porsi 0.134 | recall 0.388 | r31-100 0.090 | nocand 0.390 | explore 0.72 | 1,443
+               5  porsi 0.253 | recall 0.404 | r31-100 0.087 | nocand 0.372 | explore 0.72 | 2,766
+               6  porsi 0.211 | recall 0.343 | r31-100 0.090 | nocand 0.435 | explore 0.77 | 2,306
+
+[C] Presisi per posisi rank (repeat vs explore), di semua user buyer
+    rank      01 explore: slot     1,663 | presisi 0.0289 | hit 48
+    rank      01 repeat : slot     8,701 | presisi 0.2282 | hit 1,986
+    rank   02-03 explore: slot    10,078 | presisi 0.0252 | hit 254
+    rank   02-03 repeat : slot    10,650 | presisi 0.0699 | hit 744
+    rank   04-10 explore: slot    53,722 | presisi 0.0094 | hit 506
+    rank   04-10 repeat : slot    18,826 | presisi 0.0243 | hit 457
+    rank   11-20 explore: slot    89,862 | presisi 0.0046 | hit 415
+    rank   11-20 repeat : slot    13,778 | presisi 0.0107 | hit 147
+    rank   21-30 explore: slot    95,224 | presisi 0.0029 | hit 273
+    rank   21-30 repeat : slot     8,416 | presisi 0.0074 | hit 62
+    rank   31-40 explore: slot    97,702 | presisi 0.0018 | hit 171
+    rank   31-40 repeat : slot     5,938 | presisi 0.0054 | hit 32
+    rank   41-60 explore: slot   198,658 | presisi 0.0017 | hit 346
+    rank   41-60 repeat : slot     8,622 | presisi 0.0037 | hit 32
+    rank  61-100 explore: slot   403,505 | presisi 0.0011 | hit 425
+    rank  61-100 repeat : slot    11,055 | presisi 0.0021 | hit 23
+    rata-rata slot repeat di top30: 5.83 | item riwayat tersedia median 6
+
+[D] Explore yang TIDAK di kandidat: hubungan item dengan riwayat user / pasar
+  explore TIDAK di kandidat: 4,342 pasangan (0.370 dari total)
+    item belum pernah muncul sebelum cut     0.137
+    item baru (muncul pertama <7 hari)       0.145
+    item belum pernah dibeli siapa pun        0.381
+    item tanpa beli 7 hari terakhir           0.617
+    kategori kosong                           0.413
+    kategori = kategori riwayat user          0.116  (7 hari terakhir 0.043)
+    brand = brand riwayat user                0.106
+    rank pop-beli 7hr global: <=150 0.000 | 151-1000 0.122 | 1001-5000 0.261 | >5000/0 0.617
+  explore semua: 8,205 pasangan (0.700 dari total)
+    item belum pernah muncul sebelum cut     0.073
+    item baru (muncul pertama <7 hari)       0.090
+    item belum pernah dibeli siapa pun        0.212
+    item tanpa beli 7 hari terakhir           0.381
+    kategori kosong                           0.380
+    kategori = kategori riwayat user          0.215  (7 hari terakhir 0.084)
+    brand = brand riwayat user                0.177
+    rank pop-beli 7hr global: <=150 0.227 | 151-1000 0.195 | 1001-5000 0.198 | >5000/0 0.381
+
+[E] Explore di kandidat: hit vs rank>30 (median fitur)
+               nsrc: hit med     5.000 (null 0.00) | r31-100 med     2.000 (null 0.00) | r>100 med     1.000 (null 0.00)
+              cv2_r: hit med     8.000 (null 0.16) | r31-100 med    39.000 (null 0.49) | r>100 med    65.000 (null 0.69)
+              c2b_r: hit med     6.000 (null 0.34) | r31-100 med    23.000 (null 0.74) | r>100 med    30.000 (null 0.90)
+               gp_r: hit med    28.000 (null 0.26) | r31-100 med    53.000 (null 0.35) | r>100 med   155.000 (null 0.37)
+              sas_r: hit med    33.000 (null 0.99) | r31-100 med    39.500 (null 0.97) | r>100 med    99.000 (null 0.98)
+           sas_logp: hit med       nan (null 0.00) | r31-100 med       nan (null 0.00) | r>100 med       nan (null 0.00)
+             i_buy7: hit med    17.713 (null 0.00) | r31-100 med     9.662 (null 0.00) | r>100 med     5.636 (null 0.00)
+          i_buyers7: hit med    20.638 (null 0.00) | r31-100 med    10.788 (null 0.00) | r>100 med     5.629 (null 0.00)
+            uc_frac: hit med     0.718 (null 0.25) | r31-100 med     0.564 (null 0.42) | r>100 med     0.533 (null 0.47)
+      same_cat_last: hit med     1.000 (null 0.00) | r31-100 med     0.000 (null 0.00) | r>100 med     0.000 (null 0.00)
+        price_ratio: hit med     0.870 (null 0.00) | r31-100 med     0.747 (null 0.00) | r>100 med     0.685 (null 0.00)
+
+[G] Item explore: ada jalur co-visit 1-hop (user-hari sama, 56 hari) dari item riwayat user?
+          hit: ada link 0.809 | link w>=2 0.785 | n=1,496
+      c31_100: ada link 0.734 | link w>=2 0.684 | n=942
+     c100plus: ada link 0.629 | link w>=2 0.533 | n=1,425
+       nocand: ada link 0.314 | link w>=2 0.205 | n=4,342
+    nocand: rank pop-beli-14hr DALAM kategorinya: <=30 0.134 | 31-100 0.083 | >100 0.253 | tanpa beli 0.529
+
+[F] Repeat yang gagal (bukan hit)
+    125 pasangan (0.0107); status: {'c100plus': 38, 'c31_100': 87}
+    umur interaksi terakhir user-item (hari) median 25 | hit median 5
+
+==========================================================================================
+CUT 78  (prediksi: v4p_h1_xgbbin)
+==========================================================================================
+pasangan target 16,115 | user 14,038 | recall@30 0.4122
+
+[A] Dekomposisi (porsi dari total pembelian)
+    explore  c100plus: 0.1263
+    explore   c31_100: 0.0839
+    explore       hit: 0.1285
+    explore    nocand: 0.3679
+    repeat   c100plus: 0.0021
+    repeat    c31_100: 0.0076
+    repeat        hit: 0.2836
+
+[B] Segmen
+
+  [jumlah item dibeli user di minggu target (bobot micro-recall)]  kolom: porsi penyebut | recall | %rank31-100 | %tidak-di-kandidat | %explore | jml user
+             a:1  porsi 0.779 | recall 0.439 | r31-100 0.091 | nocand 0.339 | explore 0.69 | 12,551
+             b:2  porsi 0.145 | recall 0.325 | r31-100 0.088 | nocand 0.462 | explore 0.77 | 1,172
+           c:3-4  porsi 0.051 | recall 0.357 | r31-100 0.097 | nocand 0.451 | explore 0.77 | 256
+           d:5-9  porsi 0.020 | recall 0.217 | r31-100 0.091 | nocand 0.544 | explore 0.82 | 54
+           e:10+  porsi 0.005 | recall 0.186 | r31-100 0.151 | nocand 0.535 | explore 0.83 | 5
+
+  [jumlah event riwayat user]  kolom: porsi penyebut | recall | %rank31-100 | %tidak-di-kandidat | %explore | jml user
+           a:1-2  porsi 0.216 | recall 0.330 | r31-100 0.101 | nocand 0.422 | explore 0.85 | 3,179
+           b:3-7  porsi 0.267 | recall 0.406 | r31-100 0.097 | nocand 0.361 | explore 0.76 | 3,871
+          c:8-20  porsi 0.274 | recall 0.447 | r31-100 0.082 | nocand 0.357 | explore 0.66 | 3,861
+         d:21-50  porsi 0.161 | recall 0.449 | r31-100 0.081 | nocand 0.348 | explore 0.60 | 2,143
+        e:51-150  porsi 0.070 | recall 0.460 | r31-100 0.106 | nocand 0.318 | explore 0.53 | 852
+          f:150+  porsi 0.012 | recall 0.463 | r31-100 0.095 | nocand 0.337 | explore 0.45 | 132
+
+  [hari sejak event terakhir user]  kolom: porsi penyebut | recall | %rank31-100 | %tidak-di-kandidat | %explore | jml user
+             a:1  porsi 0.229 | recall 0.569 | r31-100 0.077 | nocand 0.261 | explore 0.52 | 3,063
+           b:2-3  porsi 0.192 | recall 0.497 | r31-100 0.083 | nocand 0.313 | explore 0.61 | 2,652
+           c:4-7  porsi 0.134 | recall 0.434 | r31-100 0.091 | nocand 0.353 | explore 0.69 | 1,879
+          d:8-14  porsi 0.127 | recall 0.354 | r31-100 0.099 | nocand 0.403 | explore 0.77 | 1,779
+         e:15-30  porsi 0.144 | recall 0.304 | r31-100 0.100 | nocand 0.435 | explore 0.84 | 2,081
+           f:31+  porsi 0.175 | recall 0.228 | r31-100 0.109 | nocand 0.499 | explore 0.92 | 2,584
+
+  [jumlah beli di riwayat]  kolom: porsi penyebut | recall | %rank31-100 | %tidak-di-kandidat | %explore | jml user
+             a:0  porsi 0.676 | recall 0.373 | r31-100 0.096 | nocand 0.392 | explore 0.76 | 9,837
+             b:1  porsi 0.176 | recall 0.486 | r31-100 0.080 | nocand 0.326 | explore 0.63 | 2,450
+           c:2-4  porsi 0.103 | recall 0.505 | r31-100 0.091 | nocand 0.301 | explore 0.57 | 1,314
+            d:5+  porsi 0.045 | recall 0.497 | r31-100 0.077 | nocand 0.324 | explore 0.53 | 437
+
+  [hari ke-berapa di minggu target item dibeli]  kolom: porsi penyebut | recall | %rank31-100 | %tidak-di-kandidat | %explore | jml user
+               0  porsi 0.177 | recall 0.559 | r31-100 0.089 | nocand 0.249 | explore 0.55 | 2,665
+               1  porsi 0.153 | recall 0.472 | r31-100 0.091 | nocand 0.313 | explore 0.65 | 2,310
+               2  porsi 0.145 | recall 0.417 | r31-100 0.088 | nocand 0.357 | explore 0.71 | 2,126
+               3  porsi 0.142 | recall 0.386 | r31-100 0.097 | nocand 0.383 | explore 0.74 | 2,097
+               4  porsi 0.134 | recall 0.348 | r31-100 0.095 | nocand 0.429 | explore 0.77 | 1,977
+               5  porsi 0.130 | recall 0.338 | r31-100 0.098 | nocand 0.427 | explore 0.77 | 1,959
+               6  porsi 0.119 | recall 0.295 | r31-100 0.084 | nocand 0.477 | explore 0.82 | 1,761
+
+[C] Presisi per posisi rank (repeat vs explore), di semua user buyer
+    rank      01 explore: slot     2,167 | presisi 0.0365 | hit 79
+    rank      01 repeat : slot    11,871 | presisi 0.2268 | hit 2,692
+    rank   02-03 explore: slot    13,290 | presisi 0.0225 | hit 299
+    rank   02-03 repeat : slot    14,786 | presisi 0.0668 | hit 987
+    rank   04-10 explore: slot    72,170 | presisi 0.0103 | hit 745
+    rank   04-10 repeat : slot    26,096 | presisi 0.0234 | hit 610
+    rank   11-20 explore: slot   120,244 | presisi 0.0049 | hit 586
+    rank   11-20 repeat : slot    20,136 | presisi 0.0107 | hit 216
+    rank   21-30 explore: slot   127,914 | presisi 0.0028 | hit 362
+    rank   21-30 repeat : slot    12,466 | presisi 0.0053 | hit 66
+    rank   31-40 explore: slot   131,395 | presisi 0.0024 | hit 316
+    rank   31-40 repeat : slot     8,985 | presisi 0.0041 | hit 37
+    rank   41-60 explore: slot   268,141 | presisi 0.0017 | hit 458
+    rank   41-60 repeat : slot    12,619 | presisi 0.0038 | hit 48
+    rank  61-100 explore: slot   546,229 | presisi 0.0011 | hit 578
+    rank  61-100 repeat : slot    15,291 | presisi 0.0025 | hit 38
+    rata-rata slot repeat di top30: 6.08 | item riwayat tersedia median 6
+
+[D] Explore yang TIDAK di kandidat: hubungan item dengan riwayat user / pasar
+  explore TIDAK di kandidat: 5,928 pasangan (0.368 dari total)
+    item belum pernah muncul sebelum cut     0.112
+    item baru (muncul pertama <7 hari)       0.126
+    item belum pernah dibeli siapa pun        0.347
+    item tanpa beli 7 hari terakhir           0.540
+    kategori kosong                           0.399
+    kategori = kategori riwayat user          0.112  (7 hari terakhir 0.055)
+    brand = brand riwayat user                0.094
+    rank pop-beli 7hr global: <=150 0.000 | 151-1000 0.136 | 1001-5000 0.281 | >5000/0 0.583
+  explore semua: 11,387 pasangan (0.707 dari total)
+    item belum pernah muncul sebelum cut     0.058
+    item baru (muncul pertama <7 hari)       0.081
+    item belum pernah dibeli siapa pun        0.195
+    item tanpa beli 7 hari terakhir           0.329
+    kategori kosong                           0.360
+    kategori = kategori riwayat user          0.212  (7 hari terakhir 0.101)
+    brand = brand riwayat user                0.172
+    rank pop-beli 7hr global: <=150 0.230 | 151-1000 0.210 | 1001-5000 0.200 | >5000/0 0.360
+
+[E] Explore di kandidat: hit vs rank>30 (median fitur)
+               nsrc: hit med     5.000 (null 0.00) | r31-100 med     2.000 (null 0.00) | r>100 med     1.000 (null 0.00)
+              cv2_r: hit med     9.000 (null 0.17) | r31-100 med    49.000 (null 0.48) | r>100 med    78.000 (null 0.75)
+              c2b_r: hit med     6.000 (null 0.37) | r31-100 med    26.000 (null 0.76) | r>100 med    33.000 (null 0.92)
+               gp_r: hit med    24.000 (null 0.28) | r31-100 med    46.000 (null 0.34) | r>100 med   164.000 (null 0.33)
+              sas_r: hit med    28.500 (null 0.99) | r31-100 med    26.000 (null 0.98) | r>100 med    92.000 (null 0.97)
+           sas_logp: hit med       nan (null 0.00) | r31-100 med       nan (null 0.00) | r>100 med       nan (null 0.00)
+             i_buy7: hit med    16.603 (null 0.00) | r31-100 med     9.962 (null 0.00) | r>100 med     5.534 (null 0.00)
+          i_buyers7: hit med    18.957 (null 0.00) | r31-100 med    11.113 (null 0.00) | r>100 med     5.883 (null 0.00)
+            uc_frac: hit med     0.667 (null 0.26) | r31-100 med     0.500 (null 0.44) | r>100 med     0.524 (null 0.52)
+      same_cat_last: hit med     1.000 (null 0.00) | r31-100 med     0.000 (null 0.00) | r>100 med     0.000 (null 0.00)
+        price_ratio: hit med     0.901 (null 0.00) | r31-100 med     0.809 (null 0.00) | r>100 med     0.702 (null 0.00)
+
+[G] Item explore: ada jalur co-visit 1-hop (user-hari sama, 56 hari) dari item riwayat user?
+          hit: ada link 0.727 | link w>=2 0.700 | n=2,071
+      c31_100: ada link 0.650 | link w>=2 0.597 | n=1,352
+     c100plus: ada link 0.547 | link w>=2 0.436 | n=2,036
+       nocand: ada link 0.278 | link w>=2 0.173 | n=5,928
+    nocand: rank pop-beli-14hr DALAM kategorinya: <=30 0.152 | 31-100 0.087 | >100 0.278 | tanpa beli 0.483
+
+[F] Repeat yang gagal (bukan hit)
+    157 pasangan (0.0097); status: {'c100plus': 34, 'c31_100': 123}
+    umur interaksi terakhir user-item (hari) median 24 | hit median 3

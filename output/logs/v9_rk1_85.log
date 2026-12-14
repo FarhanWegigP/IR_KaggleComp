@@ -1,0 +1,2 @@
+[rk1] cut 85: latih [57, 60, 64, 67, 71, 74, 78] | 58 fitur | muat 278s
+   listwise: latih 0.4497 | val nan [498s]

@@ -1,0 +1,2 @@
+[x_rank] cut 85: latih [57, 60, 64, 67, 71, 74, 78] | 58 fitur | muat 247s
+   listwise: latih 0.4496 | val nan [468s]

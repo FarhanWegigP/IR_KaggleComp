@@ -1,0 +1,4 @@
+[rk1] cut 71: latih [57, 60, 64] | 58 fitur | muat 121s
+   listwise: latih 0.4705 | val 0.4267 [194s]
+[rk1] cut 78: latih [57, 60, 64, 67, 71] | 58 fitur | muat 159s
+   listwise: latih 0.4594 | val 0.4207 [286s]

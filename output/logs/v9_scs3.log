@@ -1,0 +1,5 @@
+[scs3] cut 71: latih [50, 53, 57, 60, 64] | 71 fitur | 2,591,222 baris | val 0.4313 [111s]
+   gain top: nwb_lp, nwb_rk, nwb_gap, sas_logp, r_inv_age, rp_rk, sas_gap, ease_rel
+[scs3] cut 78: latih [57, 60, 64, 67, 71] | 71 fitur | 2,749,030 baris | val 0.4243 [122s]
+   gain top: nwb_lp, nwb_rk, nwb_gap, r_inv_age, sas_logp, rp_rk, sas_gap, ease_rel
+[scs3] cut 85: latih [64, 67, 71, 74, 78] | prediksi test disimpan [158s]

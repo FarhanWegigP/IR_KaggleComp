@@ -1,0 +1,5 @@
+  sampel: 435,743 pembeli + 0 non-pembeli | target bantu klik: 2,242,058 pasangan
+[data cut 71] 12,377,882 token, 2,451,448 user, V 84,941, 435,743 sampel latih, 487,403 pasangan beli (4s)
+[g4a] cut 71 model 23.9M param | cfg {"maxlen": 100, "d": 256, "layers": 4, "heads": 4, "drop": 0.2, "epochs": 1, "bs": 1024, "lr": 0.001, "wd": 0.05, "warm": 0.05, "amin": 14, "seed": 42, "item_feats": true, "ctx": true, "arch": "hstu", "fourier": true, "repeat_head": true, "xhead": false, "xk": 150, "rep_len": 0, "aux_next": 1.5, "cl": 0.0, "aux_click": 1.0, "aux_cap": 60, "next_max": 8192, "next_neg": 4096, "nb_n": 0, "nb_click": true, "anomaly_w": 0.3, "tok_drop": 0.2, "mask_future": true, "rec_tau": 0.0, "eval_every": 1}
+  [g4a] ep 1/1 loss 26.5080 (192s) | @30 0.3775(rep 0.2885 exp 0.0889) @100 0.4581(rep 0.2955 exp 0.1626) @300 0.5489(rep 0.2981 exp 0.2507)
+HASIL g4a cut 71: @30 0.3775 (rep 0.2885 exp 0.0889) @100 0.4581 @300 0.5489 | terbaik ep 1 0.3775 | 3.3 menit

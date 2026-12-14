@@ -1,0 +1,4 @@
+[ct3] cut 71: latih [57, 60, 64] | 58 fitur | muat 18s
+   listwise: latih 0.4714 | val 0.4264 [92s]
+[ct3] cut 78: latih [57, 60, 64, 67, 71] | 58 fitur | muat 28s
+   listwise: latih 0.4616 | val 0.4202 [160s]

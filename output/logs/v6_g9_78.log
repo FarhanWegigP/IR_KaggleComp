@@ -1,0 +1,16 @@
+  sampel: 490,505 pembeli + 0 non-pembeli | target bantu klik: 2,500,535 pasangan
+[data cut 78] 13,751,530 token, 2,651,932 user, V 90,973, 490,505 sampel latih, 548,959 pasangan beli (4s)
+[g9] cut 78 model 25.7M param | cfg {"maxlen": 200, "d": 256, "layers": 4, "heads": 4, "drop": 0.2, "epochs": 2, "bs": 1024, "lr": 0.001, "wd": 0.05, "warm": 0.05, "amin": 14, "seed": 42, "item_feats": true, "ctx": true, "arch": "hstu", "fourier": true, "repeat_head": true, "aux_next": 1.0, "cl": 0.0, "aux_click": 1.0, "aux_cap": 60, "next_max": 8192, "next_neg": 4096, "nb_n": 0, "nb_click": true, "anomaly_w": 0.3, "tok_drop": 0.2, "mask_future": true, "rec_tau": 0.0, "eval_every": 1}
+[W1210 22:47:08.104811149 CUDACachingAllocator.cpp:623] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8192000, total: 15683289088).
+[W1210 22:47:08.117210023 CUDACachingAllocator.cpp:623] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8192000, total: 15683289088).
+Traceback (most recent call last):
+  File "/root/IR_KaggleComp/v6_nwb2.py", line 476, in <module>
+    model, D, truth, hist = train(a.cut, c, a.exp)
+                            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/IR_KaggleComp/v6_nwb2.py", line 407, in train
+    s, u = model.scores(D, st, en, t)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/IR_KaggleComp/v6_nwb2.py", line 294, in scores
+    s = u @ E.T + b
+        ~~~~~~~~^~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 356.00 MiB. GPU 0 has a total capacity of 14.61 GiB of which 347.81 MiB is free. Including non-PyTorch memory, this process has 14.26 GiB memory in use. Of the allocated memory 13.79 GiB is allocated by PyTorch, and 273.53 MiB is reserved by PyTorch but unallocated. expandable_segments is enabled. If instead the process is running out of virtual address space (VSZ), expandable segments may be over-reserving VA (each segment reserves ~9/8 of device memory, times the number of streams); reduce it via PYTORCH_CUDA_ALLOC_CONF expandable_segments_reserve / expandable_segments_reserve_by_class.

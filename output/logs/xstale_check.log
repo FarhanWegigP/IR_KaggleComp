@@ -1,0 +1,15 @@
+/root/IR_KaggleComp/v3_sasrec.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+/root/IR_KaggleComp/v3_sasrec.py:220: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  ur = torch.from_numpy(xs["urow"].to_numpy()).long()
+  sampel: 435,559 pembeli + 0 non-pembeli | target bantu klik: 2,240,258 pasangan
+[data cut 71] 12,358,922 token, 2,449,614 user, V 81,260, 435,559 sampel latih, 487,189 pasangan beli (26s)
+    nwb fitur cut 71: 5,484,269 pasangan, terisi 99.6% (53s)
+v8x 71 (model 67): 5,484,269 baris | null sas 0.005 nwb 0.004 [436s]
+  basi ease_s: recall30 0.2627
+  basi sas_logp: recall30 0.3358
+  basi nwb_lp: recall30 0.3825
+  segar ease_s: recall30 0.2627
+  segar sas_logp: recall30 0.3470
+  segar nwb_lp: recall30 0.3930
+EXIT 0

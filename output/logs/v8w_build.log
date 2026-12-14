@@ -1,0 +1,11 @@
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+build 57: 5,041,452 baris, 7,288 user, 52 fitur, 692 kand/user | cand recall 0.7126 [26s]
+/root/IR_KaggleComp/v3_sasrec.py:32: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+build 60: 4,878,250 baris, 7,086 user, 52 fitur, 688 kand/user | cand recall 0.6942 [18s]
+build 64: 4,739,196 baris, 6,932 user, 52 fitur, 684 kand/user | cand recall 0.6770 [17s]
+build 67: 4,820,812 baris, 6,939 user, 52 fitur, 695 kand/user | cand recall 0.6807 [18s]
+build 71: 7,203,158 baris, 10,364 user, 52 fitur, 695 kand/user | cand recall 0.6541 [22s]
+build 74: 9,403,356 baris, 13,501 user, 52 fitur, 696 kand/user | cand recall 0.6529 [26s]
+build 85: 9,143,401 baris, 13,089 user, 52 fitur, 699 kand/user [26s]

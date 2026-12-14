@@ -1,0 +1,4 @@
+[wbr3] cut 71: latih [57, 60, 64] | 62 fitur | muat 26s
+   listwise: latih 0.4679 | val 0.4289 [119s]
+[wbr3] cut 78: latih [57, 60, 64, 67, 71] | 62 fitur | muat 43s
+   listwise: latih 0.4582 | val 0.4218 [213s]

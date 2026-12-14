@@ -1,0 +1,6 @@
+  sampel: 490,505 pembeli + 733,321 non-pembeli | target bantu klik: 4,874,406 pasangan
+[data cut 78] 13,751,530 token, 2,651,932 user, V 90,973, 1,223,826 sampel latih, 548,959 pasangan beli (7s)
+[f3nb] cut 78 model 25.7M param | cfg {"maxlen": 100, "d": 256, "layers": 4, "heads": 4, "drop": 0.2, "epochs": 2, "bs": 1024, "lr": 0.001, "wd": 0.05, "warm": 0.05, "amin": 14, "seed": 42, "item_feats": true, "ctx": true, "arch": "hstu", "fourier": true, "repeat_head": true, "aux_next": 0.0, "cl": 0.0, "aux_click": 1.0, "aux_cap": 60, "nb_n": 1500000, "anomaly_w": 0.3, "tok_drop": 0.2, "mask_future": true, "rec_tau": 0.0, "eval_every": 1}
+  [f3nb] ep 1/2 loss 14.7106 (491s) | @30 0.3376(rep 0.2657 exp 0.0719) @100 0.4081(rep 0.2783 exp 0.1298) @300 0.4802(rep 0.2848 exp 0.1953)
+  [f3nb] ep 2/2 loss 13.1371 (491s) | @30 0.3208(rep 0.2552 exp 0.0657) @100 0.3861(rep 0.2710 exp 0.1151) @300 0.4518(rep 0.2809 exp 0.1710)
+HASIL f3nb cut 78: @30 0.3208 (rep 0.2552 exp 0.0657) @100 0.3861 @300 0.4518 | terbaik ep 1 0.3376 | 16.6 menit

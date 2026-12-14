@@ -1,0 +1,2 @@
+[x_bce] cut 85: latih [57, 60, 64, 67, 71, 74, 78] | 58 fitur | muat 44s
+   listwise: latih 0.4478 | val nan [232s]

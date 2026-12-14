@@ -1,0 +1,6 @@
+/root/IR_KaggleComp/v8b.py:251: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  self.HI[u_, k_] = torch.from_numpy(np.stack([a[k][hp] for k in ("pidx", "cat", "br", "pb")], -1).astype(np.int32))
+[d1b] cut 71: latih [57, 60, 64] | 46 fitur | muat 14s
+   listwise: latih 0.4693 | val 0.4149 [57s]
+[d1b] cut 78: latih [57, 60, 64, 67, 71] | 46 fitur | muat 24s
+   listwise: latih 0.4566 | val 0.4056 [97s]

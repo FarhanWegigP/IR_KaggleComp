@@ -1,0 +1,2 @@
+[x09] cut 78: latih [57, 60, 64, 67, 71] | 73 fitur | 3,758,896 baris | val 0.4216 [721s]
+   gain top: nwb_lp, nwb_rk, nwb_gap, r_inv_age, sas_logp, r_log_days, rp_rk, r_log_n

@@ -1,0 +1,35 @@
+x00	xgb	rank	6	0.1	r	v8w	2500	78	val 0.4191
+x01	xgb	rank	6	0.4	r,te,fc	v8w	2500	78	
+x02	xgb	rank	10	0.2	r	v8w	2500	78	val 0.4043
+x03	xgb	rank	6	0.1	r,te,fc	v8w	2500	78	val 0.4207
+x04	xgb	rank	6	0.2	r,te,fc	v8w	1000	78	val 0.4230
+x05	xgb	rank	8	0.1	r	v8w	1000	78	val 0.4209
+x06	xgb	binary	8	0.2	-	v8	1000	78	val 0.4194
+x07	xgb	binary	8	0.1	r,te,fc	v8w	2500	78	val 0.4155
+x08	xgb	rank	10	0.4	-	v8	2500	78	val 0.4045
+x09	xgb	rank	6	0.2	r,te,fc	v8w	2500	78	val 0.4216
+x10	xgb	rank	6	0.2	-	v8	2500	78	val 0.4191
+x11	xgb	rank	8	0.2	r	v8	2500	78	val 0.4123
+x12	xgb	rank	8	0.2	-	v8	2500	78	val 0.4109
+x13	xgb	rank	10	0.2	r,te,fc	v8w	2500	78	val 0.4094
+x14	xgb	binary	6	0.4	-	v8	1000	78	val 0.4210
+x15	xgb	rank	6	0.1	r	v8w	1000	78	val 0.4223
+x16	xgb	binary	10	0.1	r	v8	2500	78	val 0.4074
+x17	xgb	binary	8	0.1	-	v8	1000	78	val 0.4183
+x18	xgb	binary	6	0.2	r,te,fc	v8w	2500	78	val 0.4205
+x19	xgb	rank	6	0.4	r	v8	2500	78	val 0.4199
+x01	xgb	rank	6	0.4	r,te,fc	v8w	2500	78	val 0.4210
+k00	cat	qsm	6	0.4	r	v8	3000	78	
+k01	cat	qsm	8	0.4	r	v8w	3000	78	
+k02	cat	binary	8	0.4	-	v8w	3000	78	val 0.4204
+k03	cat	yeti	6	0.2	r	v8w	3000	78	
+k04	cat	binary	6	0.4	r,te,fc	v8w	3000	78	val 0.4230
+k05	cat	qsm	6	0.4	-	v8w	3000	78	
+k06	cat	yeti	6	0.4	-	v8	3000	78	
+k07	cat	yeti	8	0.4	r	v8	1500	78	
+k08	cat	yeti	8	0.2	r	v8	1500	78	
+k09	cat	qsm	8	0.4	r,te,fc	v8w	3000	78	
+k10	cat	binary	8	0.2	-	v8	1500	78	val 0.4213
+k11	cat	binary	6	0.2	-	v8	3000	78	val 0.4211
+k12	cat	binary	8	0.4	r	v8w	3000	78	val 0.4210
+k13	cat	yeti	8	0.2	-	v8w	1500	78	

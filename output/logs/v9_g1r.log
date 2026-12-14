@@ -1,0 +1,5 @@
+[g1r] cut 71: latih [50, 53, 57, 60, 64] | 63 fitur | 2,588,917 baris | val 0.4203 [174s]
+   gain top: nwb_gap, nwb_rk, r_inv_cart, nwb_lp, sas_logp, r_log_n, r_inv_age, rp_rk
+[g1r] cut 78: latih [57, 60, 64, 67, 71] | 63 fitur | 2,748,080 baris | val 0.4176 [173s]
+   gain top: nwb_gap, nwb_rk, r_inv_cart, nwb_lp, r_log_n, sas_logp, r_inv_age, rp_rk
+[g1r] cut 85: latih [64, 67, 71, 74, 78] | prediksi test disimpan [197s]
