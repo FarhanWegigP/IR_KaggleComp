@@ -43,13 +43,17 @@ def fit_xgb(tr, feats, n_est=1200, obj="rank:ndcg", seed=P.SEED):
         qid = tr.select((pl.col("cut").cast(pl.Int64) * 10_000_000 + pl.col("user_id")).alias("q"))["q"].to_numpy()
         m = xgb.XGBRanker(objective=obj, lambdarank_num_pair_per_sample=8, lambdarank_pair_method="topk",
                           n_estimators=n_est, learning_rate=0.05, max_depth=8, min_child_weight=20, subsample=0.8,
-                          colsample_bytree=0.6, tree_method="hist", device="cuda", random_state=seed, max_bin=256)
-        m.fit(X, tr["y"].to_numpy(), qid=qid)
+                          colsample_bytree=0.6, tree_method="hist", device=__import__("os").environ.get("XGB_DEVICE", "cuda"), random_state=seed, max_bin=256)
+        if "w" in tr.columns:   # v8 F2: bobot per grup (= bobot cut)
+            gw = tr.select(pl.Series("q", qid), "w").group_by("q", maintain_order=True).agg(pl.col("w").first())["w"].to_numpy()
+            m.fit(X, tr["y"].to_numpy(), qid=qid, sample_weight=gw)
+        else:
+            m.fit(X, tr["y"].to_numpy(), qid=qid)
     else:
         m = xgb.XGBClassifier(objective="binary:logistic", n_estimators=n_est, learning_rate=0.05, max_depth=8,
                               min_child_weight=20, subsample=0.8, colsample_bytree=0.6, tree_method="hist",
-                              device="cuda", random_state=seed, max_bin=256)
-        m.fit(X, tr["y"].to_numpy())
+                              device=__import__("os").environ.get("XGB_DEVICE", "cuda"), random_state=seed, max_bin=256)
+        m.fit(X, tr["y"].to_numpy(), sample_weight=tr["w"].to_numpy() if "w" in tr.columns else None)
     return m
 
 

@@ -1,0 +1,6 @@
+  sampel: 490,505 pembeli + 0 non-pembeli | target bantu klik: 2,500,535 pasangan
+[data cut 78] 13,751,530 token, 2,651,932 user, V 90,973, 490,505 sampel latih, 548,959 pasangan beli (4s)
+[g10] cut 78 model 39.6M param | cfg {"maxlen": 100, "d": 384, "layers": 4, "heads": 4, "drop": 0.2, "epochs": 2, "bs": 1024, "lr": 0.001, "wd": 0.05, "warm": 0.05, "amin": 14, "seed": 42, "item_feats": true, "ctx": true, "arch": "hstu", "fourier": true, "repeat_head": true, "aux_next": 1.0, "cl": 0.0, "aux_click": 1.0, "aux_cap": 60, "next_max": 8192, "next_neg": 4096, "nb_n": 0, "nb_click": true, "anomaly_w": 0.3, "tok_drop": 0.2, "mask_future": true, "rec_tau": 0.0, "eval_every": 1}
+  [g10] ep 1/2 loss 24.3595 (269s) | @30 0.3730(rep 0.2802 exp 0.0928) @100 0.4511(rep 0.2868 exp 0.1644) @300 0.5339(rep 0.2892 exp 0.2447)
+  [g10] ep 2/2 loss 19.5791 (265s) | @30 0.3800(rep 0.2772 exp 0.1028) @100 0.4590(rep 0.2846 exp 0.1744) @300 0.5437(rep 0.2880 exp 0.2557)
+HASIL g10 cut 78: @30 0.3800 (rep 0.2772 exp 0.1028) @100 0.4590 @300 0.5437 | terbaik ep 2 0.3800 | 9.1 menit

@@ -1,0 +1,4 @@
+[x_dcn] cut 71: latih [57, 60, 64] | 58 fitur | muat 17s
+   listwise: latih 0.4180 | val 0.3823 [138s]
+[x_dcn] cut 78: latih [57, 60, 64, 67, 71] | 58 fitur | muat 27s
+   listwise: latih 0.3589 | val 0.3244 [246s]

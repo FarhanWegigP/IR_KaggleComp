@@ -1,0 +1,5 @@
+[r09s1] cut 78: latih [57, 60, 64, 67, 71] | 71 fitur | 2,745,367 baris | val 0.4240 [1036s]
+   gain top: nwb_lp, nwb_rk, r_inv_age, nwb_gap, r_log_days, r_log_n, sas_logp, sas_gap
+[r09s1] cut 71: latih [50, 53, 57, 60, 64] | 71 fitur | 2,589,010 baris | val 0.4317 [994s]
+   gain top: nwb_lp, nwb_rk, r_inv_age, nwb_gap, r_log_days, sas_logp, r_log_n, sas_gap
+r09s1 exit 0

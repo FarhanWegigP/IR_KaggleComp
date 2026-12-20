@@ -1,0 +1,24 @@
+/root/IR_KaggleComp/v8b.py:251: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  self.HI[u_, k_] = torch.from_numpy(np.stack([a[k][hp] for k in ("pidx", "cat", "br", "pb")], -1).astype(np.int32))
+[d1] cut 71: latih [57, 60, 64] | 46 fitur | muat 15s
+Traceback (most recent call last):
+  File "/root/IR_KaggleComp/v8b.py", line 504, in <module>
+    run(vc, a.trials, a.epochs, a.tag, a.model, a.recent, a.decay, a.lr, a.hid, a.drop, a.seed, a.daywt, a.daily, a.extra)
+  File "/root/IR_KaggleComp/v8b.py", line 464, in run
+    fit_listwise(m, trs, epochs=epochs, lr=lr or (0.05 if model == "lin" else 0.003), cutw=cw, bs=512 if cx else 1024)
+  File "/root/IR_KaggleComp/v8b.py", line 399, in fit_listwise
+    sc = model(**batch(c, ix)).masked_fill(~c.M[ix].to(DEV), -1e9)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/IR_KaggleComp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/IR_KaggleComp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/IR_KaggleComp/v8b.py", line 314, in forward
+    qv = self.ivec(CI)
+         ^^^^^^^^^^^^^
+  File "/root/IR_KaggleComp/v8b.py", line 307, in ivec
+    idv = idv * (torch.rand(idv.shape[:-1], device=idv.device) > self.iddrop).unsqueeze(-1)
+          ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 14.61 GiB of which 27.50 MiB is free. Process 457400 has 8.50 GiB memory in use. Including non-PyTorch memory, this process has 3.51 GiB memory in use. Of the allocated memory 3.25 GiB is allocated by PyTorch, and 73.92 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

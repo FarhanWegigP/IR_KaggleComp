@@ -1,0 +1,16 @@
+[m1] cut 71: latih [57, 60, 64] | 46 fitur | muat 13s
+   listwise: latih 0.4608 | val 0.4200 [42s]
+/root/IR_KaggleComp/v8_simple.py:320: FutureWarning: `x0` has been deprecated in v4.9.0. This feature will be removed in v6.0.0. See https://github.com/optuna/optuna/releases/tag/v4.9.0.
+  sampler = optuna.samplers.CmaEsSampler(x0={f"x{i}": 0.0 for i in range(len(v0))}, sigma0=1.0, seed=seed)
+/root/IR_KaggleComp/v8_simple.py:320: FutureWarning: `sigma0` has been deprecated in v4.9.0. This feature will be removed in v6.0.0. See https://github.com/optuna/optuna/releases/tag/v4.9.0.
+  sampler = optuna.samplers.CmaEsSampler(x0={f"x{i}": 0.0 for i in range(len(v0))}, sigma0=1.0, seed=seed)
+   CMA-ES 300: latih 0.4608 -> 0.4613 | val 0.4202 [318s]
+Traceback (most recent call last):
+  File "/root/IR_KaggleComp/v8_simple.py", line 394, in <module>
+    run(vc, a.trials, a.epochs, a.tag, a.model, a.recent, a.decay, a.lr)
+  File "/root/IR_KaggleComp/v8_simple.py", line 354, in run
+    c.to(DEV)
+  File "/root/IR_KaggleComp/v8_simple.py", line 220, in to
+    setattr(self, k, getattr(self, k).to(dev))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 964.00 MiB. GPU 0 has a total capacity of 14.61 GiB of which 399.50 MiB is free. Including non-PyTorch memory, this process has 5.15 GiB memory in use. Process 427794 has 6.50 GiB memory in use. Of the allocated memory 4.90 GiB is allocated by PyTorch, and 54.31 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

@@ -1,0 +1,8 @@
+  sampel: 490,505 pembeli + 0 non-pembeli | target bantu klik: 2,500,535 pasangan
+[data cut 78] 13,751,530 token, 2,651,932 user, V 90,973, 490,505 sampel latih, 548,959 pasangan beli (4s)
+[g5] cut 78 model 25.7M param | cfg {"maxlen": 100, "d": 256, "layers": 4, "heads": 4, "drop": 0.2, "epochs": 4, "bs": 1024, "lr": 0.001, "wd": 0.05, "warm": 0.05, "amin": 14, "seed": 42, "item_feats": true, "ctx": true, "arch": "hstu", "fourier": true, "repeat_head": true, "aux_next": 2.5, "cl": 0.0, "aux_click": 1.0, "aux_cap": 60, "next_max": 16384, "next_neg": 8192, "nb_n": 0, "anomaly_w": 0.3, "tok_drop": 0.2, "mask_future": true, "rec_tau": 0.0, "eval_every": 1}
+  [g5] ep 1/4 loss 34.4826 (222s) | @30 0.3728(rep 0.2748 exp 0.0980) @100 0.4583(rep 0.2836 exp 0.1747) @300 0.5476(rep 0.2882 exp 0.2593)
+  [g5] ep 2/4 loss 28.3288 (219s) | @30 0.3778(rep 0.2686 exp 0.1092) @100 0.4620(rep 0.2807 exp 0.1813) @300 0.5486(rep 0.2854 exp 0.2631)
+  [g5] ep 3/4 loss 26.2354 (220s) | @30 0.3694(rep 0.2576 exp 0.1118) @100 0.4558(rep 0.2725 exp 0.1833) @300 0.5425(rep 0.2806 exp 0.2619)
+  [g5] ep 4/4 loss 25.2546 (219s) | @30 0.3696(rep 0.2583 exp 0.1113) @100 0.4545(rep 0.2721 exp 0.1824) @300 0.5419(rep 0.2807 exp 0.2611)
+HASIL g5 cut 78: @30 0.3696 (rep 0.2583 exp 0.1113) @100 0.4545 @300 0.5419 | terbaik ep 2 0.3778 | 14.9 menit

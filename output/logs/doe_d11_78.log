@@ -1,0 +1,2 @@
+[d11] cut 78: latih [57, 60, 64, 67, 71] | 58 fitur | muat 51s
+   listwise: latih 0.4512 | val 0.4160 [284s]

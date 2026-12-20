@@ -1,0 +1,14 @@
+v8t 57: 3,860,144 baris, null 0.110 [19s]
+  tlin cut 60 lam 30000: 20000 item (24s)
+v8t 60: 3,740,711 baris, null 0.109 [42s]
+  tlin cut 64 lam 30000: 20000 item (28s)
+v8t 64: 3,638,728 baris, null 0.128 [45s]
+  tlin cut 67 lam 30000: 20000 item (25s)
+v8t 67: 3,648,606 baris, null 0.138 [42s]
+  tlin cut 71 lam 30000: 20000 item (27s)
+v8t 71: 5,484,269 baris, null 0.132 [52s]
+  tlin cut 74 lam 30000: 20000 item (24s)
+v8t 74: 7,144,461 baris, null 0.157 [55s]
+v8t 78: 7,455,981 baris, null 0.192 [32s]
+  tlin cut 85 lam 30000: 20000 item (24s)
+v8t 85: 7,033,041 baris, null 0.171 [54s]

@@ -1,0 +1,4 @@
+[c1s1] cut 71: latih [57, 60, 64] | 58 fitur | muat 16s
+   listwise: latih 0.4733 | val 0.4261 [72s]
+[c1s1] cut 78: latih [57, 60, 64, 67, 71] | 58 fitur | muat 28s
+   listwise: latih 0.4620 | val 0.4200 [126s]

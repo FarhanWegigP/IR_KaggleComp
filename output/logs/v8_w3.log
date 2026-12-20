@@ -1,0 +1,21 @@
+[w3] cut 71: latih [57, 60, 64] | 58 fitur | muat 22s
+   listwise: latih 0.4808 | val 0.4273 [223s]
+[w3] cut 78: latih [57, 60, 64, 67, 71] | 58 fitur | muat 43s
+[W1211 13:10:09.381880646 CUDACachingAllocator.cpp:623] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11141120, total: 15683289088).
+[W1211 13:10:09.412361151 CUDACachingAllocator.cpp:623] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 13238272, total: 15683289088).
+Traceback (most recent call last):
+  File "/root/IR_KaggleComp/v8b.py", line 518, in <module>
+    run(vc, a.trials, a.epochs, a.tag, a.model, a.recent, a.decay, a.lr, a.hid, a.drop, a.seed, a.daywt, a.daily, a.extra, a.iddrop)
+  File "/root/IR_KaggleComp/v8b.py", line 477, in run
+    fit_listwise(m, trs, epochs=epochs, lr=lr or (0.05 if model == "lin" else 0.003), cutw=cw, bs=512 if cx else 1024)
+  File "/root/IR_KaggleComp/v8b.py", line 416, in fit_listwise
+    opt.zero_grad(); loss.backward(); opt.step()
+                     ^^^^^^^^^^^^^^^
+  File "/root/IR_KaggleComp/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "/root/IR_KaggleComp/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "/root/IR_KaggleComp/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.04 GiB. GPU 0 has a total capacity of 14.61 GiB of which 832.62 MiB is free. Including non-PyTorch memory, this process has 11.24 GiB memory in use. Of the allocated memory 11.02 GiB is allocated by PyTorch, and 18.97 MiB is reserved by PyTorch but unallocated. expandable_segments is enabled. If instead the process is running out of virtual address space (VSZ), expandable segments may be over-reserving VA (each segment reserves ~9/8 of device memory, times the number of streams); reduce it via PYTORCH_CUDA_ALLOC_CONF expandable_segments_reserve / expandable_segments_reserve_by_class.

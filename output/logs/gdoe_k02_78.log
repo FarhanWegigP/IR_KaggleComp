@@ -1,0 +1,2 @@
+[k02] cut 78: latih [57, 60, 64, 67, 71] | 60 fitur | 7,489,633 baris | val 0.4204 [302s]
+   gain top: nwb_gap, sas_logp, ic3, ib3, ease_rk, sas_gap, ic7, cv_nt

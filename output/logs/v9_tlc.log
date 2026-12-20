@@ -1,0 +1,4 @@
+[tlc] cut 71: latih [57, 60, 64] | 62 fitur | muat 22s
+   listwise: latih 0.4702 | val 0.4280 [93s]
+[tlc] cut 78: latih [57, 60, 64, 67, 71] | 62 fitur | muat 36s
+   listwise: latih 0.4604 | val 0.4200 [163s]

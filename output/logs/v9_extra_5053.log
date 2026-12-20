@@ -1,0 +1,12 @@
+/root/IR_KaggleComp/v3_sasrec.py:33: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+  sampel: 244,320 pembeli + 0 non-pembeli | target bantu klik: 1,266,115 pasangan
+[data cut 50] 9,399,406 token, 1,951,077 user, V 70,328, 244,320 sampel latih, 272,289 pasangan beli (3s)
+    nwb fitur cut 50: 3,797,352 pasangan, terisi 100.0% (7s)
+v8x 50: 3,797,352 baris, kolom ['ease_s', 'ease_rel', 'ease_rk', 'sas_logp', 'sas_gap', 'nwb_s', 'nwb_lp', 'nwb_rk', 'nwb_gap'] | null ease 0.00 sas 0.00 nwb 0.00 | ease 10s sas 3s nwb 9s
+/root/IR_KaggleComp/v3_sasrec.py:33: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+  sampel: 296,316 pembeli + 0 non-pembeli | target bantu klik: 1,659,001 pasangan
+[data cut 53] 9,832,969 token, 2,036,507 user, V 71,651, 296,316 sampel latih, 331,444 pasangan beli (3s)
+    nwb fitur cut 53: 3,742,761 pasangan, terisi 100.0% (7s)
+v8x 53: 3,742,761 baris, kolom ['ease_s', 'ease_rel', 'ease_rk', 'sas_logp', 'sas_gap', 'nwb_s', 'nwb_lp', 'nwb_rk', 'nwb_gap'] | null ease 0.00 sas 0.00 nwb 0.00 | ease 10s sas 2s nwb 10s

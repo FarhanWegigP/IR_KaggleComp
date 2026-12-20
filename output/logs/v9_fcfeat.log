@@ -1,0 +1,16 @@
+  fc fit cut 57: 12 cut latih, 709,901 baris [19s]
+v8fc 57: 3,860,144 baris, null 0.007
+  fc fit cut 60: 15 cut latih, 892,392 baris [10s]
+v8fc 60: 3,740,711 baris, null 0.006
+  fc fit cut 64: 19 cut latih, 1,136,361 baris [12s]
+v8fc 64: 3,638,728 baris, null 0.006
+  fc fit cut 67: 20 cut latih, 1,204,087 baris [20s]
+v8fc 67: 3,648,606 baris, null 0.006
+  fc fit cut 71: 20 cut latih, 1,220,985 baris [19s]
+v8fc 71: 5,484,269 baris, null 0.007
+  fc fit cut 74: 20 cut latih, 1,239,876 baris [15s]
+v8fc 74: 7,144,461 baris, null 0.008
+  fc fit cut 78: 24 cut latih, 1,506,622 baris [16s]
+v8fc 78: 7,455,981 baris, null 0.009
+  fc fit cut 85: 29 cut latih, 1,857,105 baris [19s]
+v8fc 85: 7,033,041 baris, null 0.008

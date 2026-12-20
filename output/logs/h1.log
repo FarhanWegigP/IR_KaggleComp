@@ -1,0 +1,68 @@
+  sampel: 335,877 pembeli + 0 non-pembeli | target bantu klik: 1,837,777 pasangan
+[data cut 57] 10,378,080 token, 2,129,692 user, V 73,023, 335,877 sampel latih, 376,077 pasangan beli (3s)
+    nwb fitur cut 57: 576,112 pasangan, terisi 100.0% (5s)
+    blok nwb tr 57: 4 kolom (5s)
+  sampel: 357,124 pembeli + 0 non-pembeli | target bantu klik: 1,922,248 pasangan
+[data cut 60] 10,786,354 token, 2,196,677 user, V 74,514, 357,124 sampel latih, 399,998 pasangan beli (3s)
+    nwb fitur cut 60: 554,375 pasangan, terisi 100.0% (4s)
+    blok nwb tr 60: 4 kolom (4s)
+  sampel: 386,289 pembeli + 0 non-pembeli | target bantu klik: 2,040,080 pasangan
+[data cut 64] 11,333,133 token, 2,284,699 user, V 77,837, 386,289 sampel latih, 432,486 pasangan beli (3s)
+    nwb fitur cut 64: 527,469 pasangan, terisi 100.0% (4s)
+    blok nwb tr 64: 4 kolom (5s)
+  sampel: 435,743 pembeli + 0 non-pembeli | target bantu klik: 2,242,058 pasangan
+[data cut 71] 12,377,882 token, 2,451,448 user, V 84,941, 435,743 sampel latih, 487,403 pasangan beli (3s)
+    nwb fitur cut 71: 7,834,427 pasangan, terisi 100.0% (7s)
+    blok nwb tgt 71: 4 kolom (7s)
+[h1] cut 71 train [57, 60, 64] 1,657,956 baris / 15,824 pos | eval 7,834,427 | 110 fitur
+/root/IR_KaggleComp/.venv/lib/python3.12/site-packages/xgboost/core.py:569: UserWarning: [00:45:16] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+   xgbbin   cut 71: recall 0.4172 (rep 0.2896 exp 0.1276) [112s]
+   xgb      cut 71: recall 0.4180 (rep 0.2900 exp 0.1280) [138s]
+   blend    cut 71: recall 0.4209 (rep 0.2906 exp 0.1302)
+   waktu cut 71: 276s
+  sampel: 407,926 pembeli + 0 non-pembeli | target bantu klik: 2,126,872 pasangan
+[data cut 67] 11,755,806 token, 2,353,166 user, V 81,260, 407,926 sampel latih, 456,403 pasangan beli (3s)
+    nwb fitur cut 67: 528,226 pasangan, terisi 100.0% (5s)
+    blok nwb tr 67: 4 kolom (5s)
+  sampel: 435,743 pembeli + 0 non-pembeli | target bantu klik: 2,242,058 pasangan
+[data cut 71] 12,377,882 token, 2,451,448 user, V 84,941, 435,743 sampel latih, 487,403 pasangan beli (4s)
+    nwb fitur cut 71: 774,522 pasangan, terisi 100.0% (5s)
+    blok nwb tr 71: 4 kolom (5s)
+  sampel: 490,505 pembeli + 0 non-pembeli | target bantu klik: 2,500,535 pasangan
+[data cut 78] 13,751,530 token, 2,651,932 user, V 90,973, 490,505 sampel latih, 548,959 pasangan beli (4s)
+    nwb fitur cut 78: 10,662,878 pasangan, terisi 100.0% (8s)
+    blok nwb tgt 78: 4 kolom (10s)
+[h1] cut 78 train [64, 67, 71] 1,830,217 baris / 17,495 pos | eval 10,662,878 | 110 fitur
+   xgbbin   cut 78: recall 0.4122 (rep 0.2836 exp 0.1285) [146s]
+   xgb      cut 78: recall 0.4106 (rep 0.2838 exp 0.1268) [177s]
+   blend    cut 78: recall 0.4140 (rep 0.2841 exp 0.1299)
+   waktu cut 78: 348s
+  sampel: 456,608 pembeli + 0 non-pembeli | target bantu klik: 2,332,589 pasangan
+[data cut 74] 12,836,542 token, 2,528,352 user, V 87,880, 456,608 sampel latih, 510,780 pasangan beli (4s)
+    nwb fitur cut 74: 1,012,041 pasangan, terisi 100.0% (6s)
+    blok nwb tr 74: 4 kolom (6s)
+  sampel: 490,505 pembeli + 0 non-pembeli | target bantu klik: 2,500,535 pasangan
+[data cut 78] 13,751,530 token, 2,651,932 user, V 90,973, 490,505 sampel latih, 548,959 pasangan beli (4s)
+    nwb fitur cut 78: 1,073,721 pasangan, terisi 100.0% (6s)
+    blok nwb tr 78: 4 kolom (6s)
+  sampel: 586,139 pembeli + 0 non-pembeli | target bantu klik: 3,068,294 pasangan
+[data cut 85] 15,434,216 token, 2,894,318 user, V 97,209, 586,139 sampel latih, 658,254 pasangan beli (4s)
+    nwb fitur cut 85: 10,034,033 pasangan, terisi 100.0% (9s)
+    blok nwb test 85: 4 kolom (10s)
+[h1] cut 85 train [71, 74, 78] 2,860,284 baris / 27,249 pos | eval 10,034,033 | 110 fitur
+   xgbbin   test: output/subs/h1_xgbbin.csv [160s]
+   xgb      test: output/subs/h1_xgb.csv [215s]
+   blend    test: output/subs/h1_blend.csv
+   waktu cut 85: 402s
+
+RINGKASAN h1 (1026s)
+  xgbbin   71: 0.4172 | 78: 0.4122 | rata2 0.4147
+  xgb      71: 0.4180 | 78: 0.4106 | rata2 0.4143
+  blend    71: 0.4209 | 78: 0.4140 | rata2 0.4174

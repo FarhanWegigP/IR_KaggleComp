@@ -2,6 +2,8 @@
 
 Konteks proyek untuk Claude Code. Baca seluruh file ini sebelum mengubah apa pun.
 
+**Sesi baru: baca [HANDOFF.md](HANDOFF.md) dulu.** Isinya status terbaru, semua eksperimen, resep FINAL8, yang sedang jalan, dan jebakan. Perbarui file itu setiap ada hasil atau keputusan baru.
+
 ## Tentang user
 - Tio (Farhan Wegig), mahasiswa Sains Data UNS. Komunikasi dalam Bahasa Indonesia santai.
 - Mesin: Windows, Python 3.12 (`C:\Users\Farhan Wegig\AppData\Local\Programs\Python\Python312`), GPU NVIDIA RTX (CUDA lewat XGBoost).
@@ -253,3 +255,32 @@ Dua tahap, semua pakai **polars**:
 - Ariannezhad dkk. (2022). *ReCANet: A Repeat Consumption-Aware Neural Network for Next Basket Recommendation in Grocery Shopping.* SIGIR '22. DOI: 10.1145/3477495.3531708.
 - Li dkk. (2024). *Are We Really Achieving Better Beyond-Accuracy Performance in Next Basket Recommendation?* SIGIR '24. DOI: 10.1145/3626772.3657835.
 - Pola kandidat + GBDT ranker dan co-visitation mengikuti solusi juara Kaggle **H&M Personalized Fashion Recommendations** (2022) dan **OTTO Multi-Objective RecSys** (2023). Write-up keduanya ada di forum Kaggle, tidak ber-DOI.
+
+## Sesi v4 (10 Des 2026, mesin Linux A4000): ringkasan
+- Detail lengkap: [EXPERIMENTS.md](EXPERIMENTS.md) §15. Harness: `v4_exp.py` (validasi 71/78 + `--sub`), blok fitur `v4_blocks.py`, blend test `v4_final.py`, semua submission di `output/subs/`.
+- Venv: `.venv` (Python 3.12, `uv`). GPU dipakai bersama Ollama (±3 GB sisa), jadi SASRec dilatih dengan `SAS_BS=256 SAS_NNEG=2048`. XGB device diatur lewat `XGB_DEVICE`.
+- Yang dipakai: **fitur skor EASE** (`v4_ease.py`, +0,0024 rata-rata xgbbin). Yang dibuang: `ctrans`/`mom`/`uprof`, model explore terpisah.
+- Final sesi ini: `output/subs/FINAL_v1_e1_e3_e5_val0.4187.csv`, RRF v1@3 + E1 (xgbbin, xgb) + E3 (xgbbin, xgb) + E5 lgbnn. Validasi di mesin ini 0,4187 (v1 di mesin ini 0,4088).
+- Belum dijalankan: `v4_nwb.py` (model next-week-buy), SASRec batch penuh.
+
+## Sesi v6 (10–11 Des 2026): NWB-2 neural + hybrid
+- Detail: [EXPERIMENTS.md](EXPERIMENTS.md) §16, plan: `PLAN_NWB2.md`. Model `v6_nwb2.py` (HSTU, softmax penuh, aux_next).
+- Model murni: ensemble 4 model, val ±0,394. Di bawah pipeline lama, tapi menambah sinyal explore.
+- **Final terbaru: `output/subs/FINAL3_v1_e1_e3_e5_h1x2_nwbens_x2_val0.4227.csv`** (val 0,4273 / 0,4180, rata-rata 0,4227; FINAL lama 0,4187).
+- **Bug:** ID Categorical (`cat_id`, `cat1_id`, `brand_id`) dari `P.load` tidak deterministik antar proses. Jangan simpan model yang bergantung pada ID ini. Pakai dense rank teks.
+- Ollama distop (`systemctl stop ollama`) supaya GPU penuh. Nyalakan lagi dengan `systemctl start ollama`.
+
+## PLAN v8 (11 Des 2026): model sederhana + pengolahan data
+- Detail: [EXPERIMENTS.md](EXPERIMENTS.md) §17–18, `PLAN_V8.md`.
+- `v8_simple.py`: MLP kecil listwise, dibangun dari nol (46 fitur, build 10 detik/cut), val 0,4162 (ensemble 5).
+- F2 `--cutdecay 0.5 --daywt 1.0` di `v4_exp.py`: xgbbin 0,4172.
+- **Final terbaru: `output/subs/FINAL4_f3_f2c_v8mlp_x8_val0.4253.csv`** (0,4306 / 0,4200, rata-rata 0,4253; FINAL3 0,4227).
+- User test ≈ pembeli minggu test (profil cocok dengan pembeli cut 78), jadi cut 78 adalah proksi terbaik.
+- **v8 C (11 Des):** MLP + skor EASE/SAS/NWB (`v8b.py --extra`, fitur `v8_extra.py`) = model tunggal 0,4237. Ensemble 4 seed 0,4254 (= FINAL4).
+- **FINAL5 = FINAL4 + c1ens@32:** `output/subs/FINAL5_f4_c1ens_x32_val0.4266.csv` (0,4305 / 0,4226). Naik di cut 78, datar di cut 71.
+- Hati-hati: proses lain di `/root/yoks` bisa memakai GPU (sampai 8,4 GB). Jalankan job GPU satu per satu.
+- **Kandidat lebar v8w** (`V8PFX=v8w`: + NWB top300, EASE top100, SAS top100): cakupan 0,62 → 0,6545, tapi model tunggal hanya +0,0005.
+- **FINAL6 = FINAL4 + c1ens@16 + w1ens@16:** `output/subs/FINAL6_f4_c1x16_w1x16_val0.4271.csv` (0,4313 / 0,4230, rata-rata 0,4271). Naik di kedua cut vs FINAL4.
+- **v9 (11 Des): matriks penggantian komponen** (EXPERIMENTS.md §21, `PLAN_V9.md`). Loss BCE menang sebagai model tunggal (0,4250), tapi blend butuh campuran listwise + BCE. GBDT di fitur v8 (`v9_gbdt.py`) lemah sendirian tapi menambah keragaman.
+- **FINAL8 (terbaik, 13 Des, belum disubmit):** `output/subs/FINAL8_f7_xgbrank4seed_val0.4298.csv` = FINAL7 dg g1,g2 → scens@40 (XGB rank 4 seed + fitur RP3β/TE), 0,4336 / 0,4261.
+- **FINAL7:** `output/subs/FINAL7_f6_wb_g1g2_rank_val0.4285.csv` (0,4327 / 0,4243, rata-rata 0,4285; FINAL6 0,4271). Dibuat dengan `v9_final.py`. **Public LB 0,44410** (12 Des 2026, disubmit Tio sbg sub7.csv; sebelumnya hdh.csv 0,44241, FINAL3 0,43462). FINAL7A (c1/wb → versi RP3β, val 0,4289 tapi naiknya hampir semua dari cut 71) public **0,44173**: lebih buruk. Aturan baru: perubahan wajib naik ≥+0,0005 di cut 78.

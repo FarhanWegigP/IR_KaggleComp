@@ -1,0 +1,8 @@
+m_t3k	5	3000	0.2	ncut	0
+m_n5	5	1800	0.5	ncut	0
+m_s3	5	1800	0.2	step3	1
+m_s1	5	1800	0.2	step1	1
+m_s2	5	1800	0.2	step2	1
+m_s2t3k	5	3000	0.2	step2	1
+m_s1t3k	5	3000	0.2	step1	1
+m_s2n5	5	1800	0.5	step2	1

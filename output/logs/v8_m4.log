@@ -1,0 +1,4 @@
+[m4] cut 71: latih [57, 60, 64] | 46 fitur | muat 12s
+   listwise: latih 0.4627 | val 0.4201 [52s]
+[m4] cut 78: latih [57, 60, 64, 67, 71] | 46 fitur | muat 20s
+   listwise: latih 0.4513 | val 0.4116 [89s]

@@ -1,0 +1,4 @@
+[sbc] cut 71: latih [57, 60, 64] | 58 fitur | muat 18s
+   listwise: latih 0.4719 | val 0.4284 [90s]
+[sbc] cut 78: latih [57, 60, 64, 67, 71] | 58 fitur | muat 30s
+   listwise: latih 0.4615 | val 0.4201 [158s]

@@ -1,0 +1,4 @@
+[wb1] cut 71: latih [57, 60, 64] | 58 fitur | muat 22s
+   listwise: latih 0.4669 | val 0.4293 [96s]
+[wb1] cut 78: latih [57, 60, 64, 67, 71] | 58 fitur | muat 37s
+   listwise: latih 0.4574 | val 0.4205 [170s]

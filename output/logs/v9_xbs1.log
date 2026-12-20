@@ -1,0 +1,4 @@
+[xbs1] cut 71: latih [57, 60, 64] | 58 fitur | muat 20s
+   listwise: latih 0.4675 | val 0.4288 [81s]
+[xbs1] cut 78: latih [57, 60, 64, 67, 71] | 58 fitur | muat 33s
+   listwise: latih 0.4569 | val 0.4204 [142s]

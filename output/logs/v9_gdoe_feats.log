@@ -1,0 +1,13 @@
+v8wte 57: 5,041,452 baris, null rconv 0.004, g0 0.0010 u0 0.0010 [13s]
+v8wte 60: 4,878,250 baris, null rconv 0.007, g0 0.0011 u0 0.0011 [16s]
+v8wte 64: 4,739,196 baris, null rconv 0.007, g0 0.0009 u0 0.0009 [15s]
+v8wte 67: 4,820,812 baris, null rconv 0.036, g0 0.0010 u0 0.0010 [15s]
+v8wte 71: 7,203,158 baris, null rconv 0.023, g0 0.0008 u0 0.0008 [13s]
+v8wte 74: 9,403,356 baris, null rconv 0.016, g0 0.0010 u0 0.0010 [15s]
+v8wte 78: 9,762,044 baris, null rconv 0.011, g0 0.0008 u0 0.0008 [21s]
+v8wte 85: 9,143,401 baris, null rconv 0.015, g0 0.0011 u0 0.0011 [16s]
+v8te 50: 3,797,352 baris, null rconv 0.001, g0 0.0012 u0 0.0012 [11s]
+v8te 53: 3,742,761 baris, null rconv 0.002, g0 0.0013 u0 0.0013 [11s]
+  fc fit cut 57: 12 cut latih, 709,901 baris [4476s]
+v8wfc 57: 5,041,452 baris, null 0.006
+Terminated                 V8PFX=v8w .venv/bin/python v9_fc.py feats 57,60,64,67,71,74,78,85

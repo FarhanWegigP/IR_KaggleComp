@@ -1,0 +1,4 @@
+[rpb3] cut 71: latih [57, 60, 64] | 70 fitur | muat 23s
+   listwise: latih 0.4751 | val 0.4291 [96s]
+[rpb3] cut 78: latih [57, 60, 64, 67, 71] | 70 fitur | muat 37s
+   listwise: latih 0.4647 | val 0.4225 [169s]

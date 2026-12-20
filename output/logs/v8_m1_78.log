@@ -1,0 +1,7 @@
+[m1] cut 78: latih [57, 60, 64, 67, 71] | 46 fitur | muat 22s
+   listwise: latih 0.4495 | val 0.4104 [72s]
+/root/IR_KaggleComp/v8_simple.py:320: FutureWarning: `x0` has been deprecated in v4.9.0. This feature will be removed in v6.0.0. See https://github.com/optuna/optuna/releases/tag/v4.9.0.
+  sampler = optuna.samplers.CmaEsSampler(x0={f"x{i}": 0.0 for i in range(len(v0))}, sigma0=1.0, seed=seed)
+/root/IR_KaggleComp/v8_simple.py:320: FutureWarning: `sigma0` has been deprecated in v4.9.0. This feature will be removed in v6.0.0. See https://github.com/optuna/optuna/releases/tag/v4.9.0.
+  sampler = optuna.samplers.CmaEsSampler(x0={f"x{i}": 0.0 for i in range(len(v0))}, sigma0=1.0, seed=seed)
+   CMA-ES 300: latih 0.4495 -> 0.4501 | val 0.4109 [476s]

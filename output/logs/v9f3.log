@@ -1,0 +1,44 @@
+/root/IR_KaggleComp/v3_sasrec.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+    blok sasb tr 57: 2 kolom (3s)
+    blok tlin tr 57: 3 kolom (13s)
+/root/IR_KaggleComp/v3_sasrec.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, c["layers"])
+    blok sasb tr 60: 2 kolom (2s)
+    blok tlin tr 60: 3 kolom (10s)
+    blok sasb tr 64: 2 kolom (2s)
+    blok tlin tr 64: 3 kolom (4s)
+    blok sasb tgt 71: 2 kolom (4s)
+    blok tlin tgt 71: 3 kolom (34s)
+[v9f3] cut 71 train [57, 60, 64] 1,657,956 baris / 15,824 pos | eval 7,834,427 | 115 fitur
+/root/IR_KaggleComp/.venv/lib/python3.12/site-packages/xgboost/core.py:569: UserWarning: [03:59:48] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+   xgbbin   cut 71: recall 0.4198 (rep 0.2899 exp 0.1300) [341s]
+   waktu cut 71: 425s
+    blok sasb tr 67: 2 kolom (2s)
+    blok tlin tr 67: 3 kolom (6s)
+    blok sasb tr 71: 2 kolom (2s)
+    blok tlin tr 71: 3 kolom (6s)
+    blok sasb tgt 78: 2 kolom (5s)
+    blok tlin tgt 78: 3 kolom (38s)
+[v9f3] cut 78 train [64, 67, 71] 1,830,217 baris / 17,495 pos | eval 10,662,878 | 115 fitur
+   xgbbin   cut 78: recall 0.4158 (rep 0.2843 exp 0.1315) [429s]
+   waktu cut 78: 500s
+    blok sasb tr 74: 2 kolom (3s)
+    blok tlin tr 74: 3 kolom (8s)
+    blok sasb tr 78: 2 kolom (3s)
+    blok tlin tr 78: 3 kolom (7s)
+    blok sasb test 85: 2 kolom (5s)
+    blok tlin test 85: 3 kolom (42s)
+[v9f3] cut 85 train [71, 74, 78] 2,860,284 baris / 27,249 pos | eval 10,034,033 | 115 fitur
+   xgbbin   test: output/subs/v9f3_xgbbin.csv [459s]
+   waktu cut 85: 541s
+
+RINGKASAN v9f3 (1466s)
+  xgbbin   71: 0.4198 | 78: 0.4158 | rata2 0.4178

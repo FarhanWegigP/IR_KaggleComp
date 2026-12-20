@@ -1,0 +1,4 @@
+[x_noease] cut 71: latih [57, 60, 64] | 54 fitur | muat 15s
+   listwise: latih 0.4696 | val 0.4256 [73s]
+[x_noease] cut 78: latih [57, 60, 64, 67, 71] | 54 fitur | muat 25s
+   listwise: latih 0.4595 | val 0.4191 [126s]

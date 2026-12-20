@@ -1,0 +1,14 @@
+[e5] cut 71 train [57, 60, 64] 1,657,956 baris / 15,824 pos | eval 7,834,427 | 103 fitur
+   top fitur: ui_r(21.6%), ui_recency_rank(20.2%), nsrc(16.6%), cv2_r(5.4%), ui_wdecay(3.9%), ui_s(3.4%), cv1_r(2.6%), i_buy14(2.0%), cv2_rel(1.6%), u_age(1.1%), cv1_rel(0.9%), gp_s(0.7%), price_ratio_last(0.7%), i_cartrate14(0.7%), i_click1(0.6%), price_z(0.6%), i_click_trend(0.6%), i_buyers7(0.6%), i_pop_rank(0.5%), gp_r(0.5%)
+   lgbnn    cut 71: recall 0.4147 (rep 0.2911 exp 0.1237) [1089s]
+   waktu cut 71: 1092s
+[e5] cut 78 train [64, 67, 71] 1,830,217 baris / 17,495 pos | eval 10,662,878 | 103 fitur
+   top fitur: ui_r(28.2%), ui_recency_rank(19.6%), nsrc(11.8%), cv2_r(5.7%), ui_s(4.4%), cv1_r(2.4%), i_buyers7(2.1%), cv2_rel(1.5%), u_age(1.2%), i_cart3(1.2%), cv1_rel(0.9%), i_cartrate14(0.8%), ui_wdecay(0.8%), gp_s(0.7%), i_click_trend(0.7%), ui_age(0.6%), price_ratio_last(0.6%), price_z(0.6%), c2b_rel(0.5%), u_price_std(0.5%)
+   lgbnn    cut 78: recall 0.4080 (rep 0.2851 exp 0.1229) [252s]
+   waktu cut 78: 253s
+[e5] cut 85 train [71, 74, 78] 2,860,284 baris / 27,249 pos | eval 10,034,033 | 103 fitur
+   lgbnn    test: output/subs/e5_lgbnn.csv [279s]
+   waktu cut 85: 280s
+
+RINGKASAN e5 (1625s)
+  lgbnn    71: 0.4147 | 78: 0.4080 | rata2 0.4114

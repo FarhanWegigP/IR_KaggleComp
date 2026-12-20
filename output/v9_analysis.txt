@@ -1,0 +1,124 @@
+
+====================================================================================================
+CUT 71
+====================================================================================================
+
+[1] Recall per segmen (porsi baris pertama)
+    model     total    rep    exp |    a0-3  a15-30    a31+   a4-14    e1-2    e3-7    e31+   e8-30    d0-1    d2-4    d5-6      p0 p151-1k  p<=150    p>1k
+    porsi            0.300  0.700 |   0.339   0.217   0.121   0.323   0.218   0.275   0.154   0.352   0.206   0.330   0.464   0.337   0.202   0.264   0.197
+    FINAL3   0.4273 0.2936 0.1336 |   0.567   0.298   0.230   0.441   0.341   0.411   0.480   0.470   0.533   0.419   0.386   0.225   0.457   0.715   0.358
+    FINAL4   0.4306 0.2952 0.1354 |   0.571   0.301   0.235   0.444   0.341   0.417   0.483   0.474   0.539   0.424   0.387   0.227   0.464   0.715   0.363
+    FINAL6   0.4313 0.2952 0.1361 |   0.569   0.304   0.237   0.445   0.344   0.418   0.487   0.471   0.541   0.424   0.388   0.228   0.467   0.711   0.368
+    c1ens    0.4290 0.2944 0.1346 |   0.566   0.303   0.238   0.441   0.342   0.418   0.482   0.468   0.538   0.422   0.385   0.228   0.464   0.702   0.370
+    w1ens    0.4282 0.2941 0.1341 |   0.566   0.303   0.237   0.440   0.344   0.416   0.481   0.467   0.536   0.423   0.384   0.226   0.469   0.698   0.371
+    v1       0.4120 0.2906 0.1214 |   0.553   0.283   0.221   0.422   0.333   0.397   0.459   0.453   0.523   0.403   0.369   0.222   0.442   0.675   0.355
+    f2c      0.4203 0.2900 0.1304 |   0.557   0.293   0.223   0.436   0.336   0.406   0.466   0.464   0.530   0.413   0.377   0.216   0.460   0.699   0.356
+    nwb_ens  0.3954 0.2873 0.1081 |   0.527   0.274   0.220   0.405   0.319   0.381   0.434   0.437   0.494   0.388   0.357   0.192   0.418   0.697   0.317
+
+[2] Posisi rank positif di FINAL6 (porsi total pembelian)
+    rank   1-10 : 0.3523 (repeat 0.79)
+    rank  11-20 : 0.0510 (repeat 0.22)
+    rank  21-30 : 0.0280 (repeat 0.13)
+    rank  31-35 : 0.0103 (repeat 0.12)
+    rank  36-40 : 0.0108 (repeat 0.02)
+    rank  41-50 : 0.0176 (repeat 0.07)
+    rank  51-100: 0.0541 (repeat 0.03)
+    rank 101-300: 0.0832 (repeat 0.01)
+    tidak di top-300 blend: 0.3423 (repeat 0.00)
+
+[3] Komplementaritas terhadap FINAL6
+    oracle union 0.4762 | FINAL6 0.4313
+    FINAL3   kena & F6 miss 0.0145 | miss & F6 kena 0.0185 | net -0.0040
+    FINAL4   kena & F6 miss 0.0098 | miss & F6 kena 0.0105 | net -0.0007
+    c1ens    kena & F6 miss 0.0051 | miss & F6 kena 0.0074 | net -0.0023
+    w1ens    kena & F6 miss 0.0056 | miss & F6 kena 0.0087 | net -0.0031
+    v1       kena & F6 miss 0.0152 | miss & F6 kena 0.0345 | net -0.0193
+    f2c      kena & F6 miss 0.0165 | miss & F6 kena 0.0275 | net -0.0109
+    nwb_ens  kena & F6 miss 0.0157 | miss & F6 kena 0.0515 | net -0.0358
+
+[4] Pasca-proses FINAL6
+    dasar 0.4313
+    (a) repeat x(1-0.10): +0.0003
+    (a) repeat x(1+0.05): -0.0009
+    (a) repeat x(1+0.10): -0.0009
+    (a) repeat x(1+0.20): -0.0012
+    (a) repeat x(1+0.40): -0.0014
+    (b) item di top30 >20% user x0.9: -0.0005
+    (b) item di top30 >30% user x0.9: -0.0005
+    (b) item di top30 >30% user x0.8: -0.0008
+    (b) item di top30 >50% user x0.9: +0.0002
+
+[5] Konsentrasi: item paling sering direkomendasikan di top30 FINAL6 vs pembelian nyata
+    item  52541: direkomendasikan ke 74.5% user | dibeli 199 kali (presisi 0.0258)
+    item  38110: direkomendasikan ke 63.7% user | dibeli 91 kali (presisi 0.0138)
+    item  23279: direkomendasikan ke 63.4% user | dibeli 76 kali (presisi 0.0116)
+    item  23892: direkomendasikan ke 57.4% user | dibeli 73 kali (presisi 0.0123)
+    item  40312: direkomendasikan ke 56.8% user | dibeli 56 kali (presisi 0.0095)
+    item  14735: direkomendasikan ke 48.4% user | dibeli 31 kali (presisi 0.0062)
+    item  47055: direkomendasikan ke 46.3% user | dibeli 89 kali (presisi 0.0185)
+    item  78979: direkomendasikan ke 43.9% user | dibeli 57 kali (presisi 0.0125)
+    item  77402: direkomendasikan ke 43.5% user | dibeli 53 kali (presisi 0.0118)
+    item  26547: direkomendasikan ke 40.0% user | dibeli 36 kali (presisi 0.0087)
+    porsi slot yang dipakai item 'ke >10% user': 0.344
+
+====================================================================================================
+CUT 78
+====================================================================================================
+
+[1] Recall per segmen (porsi baris pertama)
+    model     total    rep    exp |    a0-3  a15-30    a31+   a4-14    e1-2    e3-7    e31+   e8-30    d0-1    d2-4    d5-6      p0 p151-1k  p<=150    p>1k
+    porsi            0.293  0.707 |   0.421   0.144   0.175   0.261   0.216   0.267   0.161   0.356   0.330   0.421   0.249   0.289   0.218   0.263   0.230
+    FINAL3   0.4180 0.2868 0.1312 |   0.542   0.312   0.232   0.401   0.335   0.410   0.458   0.456   0.524   0.392   0.322   0.208   0.445   0.688   0.348
+    FINAL4   0.4200 0.2873 0.1327 |   0.545   0.315   0.229   0.404   0.336   0.416   0.457   0.457   0.525   0.395   0.323   0.208   0.446   0.690   0.353
+    FINAL6   0.4230 0.2874 0.1356 |   0.546   0.313   0.235   0.411   0.342   0.416   0.459   0.461   0.529   0.398   0.324   0.211   0.452   0.690   0.357
+    c1ens    0.4218 0.2869 0.1350 |   0.546   0.310   0.234   0.409   0.341   0.414   0.458   0.461   0.529   0.396   0.322   0.211   0.454   0.681   0.361
+    w1ens    0.4225 0.2870 0.1355 |   0.546   0.309   0.239   0.409   0.342   0.416   0.456   0.461   0.531   0.396   0.323   0.211   0.458   0.680   0.362
+    v1       0.4056 0.2846 0.1210 |   0.530   0.300   0.216   0.391   0.325   0.395   0.444   0.445   0.511   0.382   0.306   0.201   0.438   0.654   0.348
+    f2c      0.4140 0.2840 0.1299 |   0.538   0.306   0.231   0.397   0.332   0.413   0.447   0.450   0.521   0.388   0.315   0.203   0.444   0.679   0.349
+    nwb_ens  0.3922 0.2810 0.1111 |   0.507   0.290   0.225   0.375   0.324   0.385   0.416   0.428   0.494   0.365   0.302   0.176   0.413   0.688   0.307
+
+[2] Posisi rank positif di FINAL6 (porsi total pembelian)
+    rank   1-10 : 0.3446 (repeat 0.79)
+    rank  11-20 : 0.0490 (repeat 0.22)
+    rank  21-30 : 0.0294 (repeat 0.12)
+    rank  31-35 : 0.0125 (repeat 0.08)
+    rank  36-40 : 0.0090 (repeat 0.08)
+    rank  41-50 : 0.0197 (repeat 0.06)
+    rank  51-100: 0.0529 (repeat 0.03)
+    rank 101-300: 0.0872 (repeat 0.01)
+    tidak di top-300 blend: 0.3411 (repeat 0.00)
+
+[3] Komplementaritas terhadap FINAL6
+    oracle union 0.4702 | FINAL6 0.4230
+    FINAL3   kena & F6 miss 0.0136 | miss & F6 kena 0.0186 | net -0.0050
+    FINAL4   kena & F6 miss 0.0094 | miss & F6 kena 0.0123 | net -0.0030
+    c1ens    kena & F6 miss 0.0056 | miss & F6 kena 0.0068 | net -0.0012
+    w1ens    kena & F6 miss 0.0064 | miss & F6 kena 0.0069 | net -0.0005
+    v1       kena & F6 miss 0.0172 | miss & F6 kena 0.0346 | net -0.0174
+    f2c      kena & F6 miss 0.0166 | miss & F6 kena 0.0257 | net -0.0091
+    nwb_ens  kena & F6 miss 0.0186 | miss & F6 kena 0.0495 | net -0.0308
+
+[4] Pasca-proses FINAL6
+    dasar 0.4230
+    (a) repeat x(1-0.10): -0.0001
+    (a) repeat x(1+0.05): -0.0001
+    (a) repeat x(1+0.10): -0.0003
+    (a) repeat x(1+0.20): -0.0004
+    (a) repeat x(1+0.40): -0.0006
+    (b) item di top30 >20% user x0.9: -0.0006
+    (b) item di top30 >30% user x0.9: -0.0007
+    (b) item di top30 >30% user x0.8: -0.0012
+    (b) item di top30 >50% user x0.9: -0.0005
+
+[5] Konsentrasi: item paling sering direkomendasikan di top30 FINAL6 vs pembelian nyata
+    item  52541: direkomendasikan ke 70.0% user | dibeli 219 kali (presisi 0.0223)
+    item  38110: direkomendasikan ke 65.5% user | dibeli 141 kali (presisi 0.0153)
+    item  23279: direkomendasikan ke 57.1% user | dibeli 105 kali (presisi 0.0131)
+    item  47055: direkomendasikan ke 51.4% user | dibeli 138 kali (presisi 0.0191)
+    item  40312: direkomendasikan ke 50.1% user | dibeli 63 kali (presisi 0.0090)
+    item  23892: direkomendasikan ke 48.0% user | dibeli 87 kali (presisi 0.0129)
+    item  67762: direkomendasikan ke 43.7% user | dibeli 117 kali (presisi 0.0191)
+    item  77402: direkomendasikan ke 42.1% user | dibeli 92 kali (presisi 0.0156)
+    item  78979: direkomendasikan ke 41.2% user | dibeli 71 kali (presisi 0.0123)
+    item  36976: direkomendasikan ke 40.9% user | dibeli 65 kali (presisi 0.0113)
+    porsi slot yang dipakai item 'ke >10% user': 0.326

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/root/IR_KaggleComp/v9_gbdt.py", line 56, in <module>
+    imp = dict(zip([f"f{i}" for i in range(len(feats))], bst.get_feature_importance()))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/IR_KaggleComp/.venv/lib/python3.12/site-packages/catboost/core.py", line 3548, in get_feature_importance
+    raise CatBoostError(
+_catboost.CatBoostError: Feature importance type EFstrType.LossFunctionChange requires training dataset                             to be passed to this function.

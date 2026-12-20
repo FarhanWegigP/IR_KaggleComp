@@ -1,0 +1,4 @@
+[data cut 78] 13,751,530 token, 2,651,932 user, V 90,973, 490,505 sampel latih, 548,959 pasangan beli (4s)
+[f0] cut 78 model 26.6M param | cfg {"maxlen": 100, "d": 256, "layers": 4, "heads": 4, "drop": 0.1, "epochs": 12, "bs": 512, "lr": 0.001, "wd": 0.01, "warm": 0.05, "amin": 14, "seed": 42, "item_feats": false, "ctx": false, "arch": "tf", "fourier": false, "repeat_head": false, "aux_next": 0.0, "cl": 0.0, "anomaly_w": 0.3, "eval_every": 1}
+  [f0] ep 1/12 loss 7.1227 (325s) | @30 0.2431(rep 0.1825 exp 0.0606) @100 0.2981(rep 0.2011 exp 0.0970) @300 0.3625(rep 0.2174 exp 0.1450)
+  [f0] ep 2/12 loss 2.9893 (312s) | @30 0.2071(rep 0.1649 exp 0.0423) @100 0.2564(rep 0.1848 exp 0.0716) @300 0.3134(rep 0.2025 exp 0.1109)

@@ -1,0 +1,12 @@
+[sb] cut 64: latih [50, 53, 57] | 62 fitur | muat 22s
+   listwise: latih 0.4712 | val 0.4448 [287s]
+[sb] cut 67: latih [50, 53, 57, 60] | 62 fitur | muat 27s
+   listwise: latih 0.4721 | val 0.4455 [359s]
+[sb] cut 74: latih [50, 53, 57, 60, 64, 67] | 62 fitur | muat 30s
+   listwise: latih 0.4644 | val 0.4265 [425s]
+[sb] cut 71: latih [50, 53, 57, 60, 64] | 62 fitur | muat 24s
+   listwise: latih 0.4658 | val 0.4304 [353s]
+[sb] cut 78: latih [50, 53, 57, 60, 64, 67, 71] | 62 fitur | muat 36s
+   listwise: latih 0.4593 | val 0.4216 [528s]
+[sb] cut 85: latih [50, 53, 57, 60, 64, 67, 71, 74, 78] | 62 fitur | muat 51s
+   listwise: latih 0.4516 | val nan [793s]

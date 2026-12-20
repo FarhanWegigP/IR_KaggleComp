@@ -1,0 +1,8 @@
+  sampel: 586,139 pembeli + 0 non-pembeli | target bantu klik: 3,068,294 pasangan
+[data cut 85] 15,434,216 token, 2,894,318 user, V 97,209, 586,139 sampel latih, 658,254 pasangan beli (5s)
+[g5] cut 85 model 27.1M param | cfg {"maxlen": 100, "d": 256, "layers": 4, "heads": 4, "drop": 0.2, "epochs": 4, "bs": 1024, "lr": 0.001, "wd": 0.05, "warm": 0.05, "amin": 14, "seed": 42, "item_feats": true, "ctx": true, "arch": "hstu", "fourier": true, "repeat_head": true, "xhead": false, "xk": 150, "rep_len": 0, "aux_next": 2.5, "cl": 0.0, "aux_click": 1.0, "aux_cap": 60, "next_max": 16384, "next_neg": 8192, "nb_n": 0, "nb_click": true, "anomaly_w": 0.3, "tok_drop": 0.2, "mask_future": true, "rec_tau": 0.0, "eval_every": 1}
+  [g5] ep 1/4 loss 34.2808 (274s)
+  [g5] ep 2/4 loss 28.2025 (270s)
+  [g5] ep 3/4 loss 25.9910 (270s)
+  [g5] ep 4/4 loss 24.9936 (270s)
+submission: output/subs/v6_g5.csv

@@ -1,0 +1,4 @@
+[tec] cut 71: latih [57, 60, 64] | 67 fitur | muat 26s
+   listwise: latih 0.4755 | val 0.4270 [99s]
+[tec] cut 78: latih [57, 60, 64, 67, 71] | 67 fitur | muat 44s
+   listwise: latih 0.4639 | val 0.4205 [176s]

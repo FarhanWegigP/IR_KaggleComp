@@ -1,0 +1,19 @@
+/root/IR_KaggleComp/.venv/lib/python3.12/site-packages/xgboost/core.py:569: UserWarning: [09:34:54] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+  e4r cut 71: recall 0.4101 (rep 0.2901 exp 0.1200)
+  e4m cut 71: recall 0.4144 (rep 0.2901 exp 0.1243)
+  e4g cut 71: recall 0.4135 (rep 0.2904 exp 0.1231)
+  base cut 71: recall 0.4163 (rep 0.2900 exp 0.1263) [149s]
+  e4r cut 78: recall 0.4052 (rep 0.2839 exp 0.1213)
+  e4m cut 78: recall 0.4083 (rep 0.2840 exp 0.1243)
+  e4g cut 78: recall 0.4086 (rep 0.2842 exp 0.1244)
+  base cut 78: recall 0.4066 (rep 0.2835 exp 0.1231) [186s]
+  e4r: rata2 0.4077
+  e4m: rata2 0.4113
+  e4g: rata2 0.4110

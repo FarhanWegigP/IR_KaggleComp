@@ -1,0 +1,4 @@
+[n2cs3] cut 71: latih [57, 60, 64] | 58 fitur | muat 18s
+   listwise: latih 0.4736 | val 0.4274 [90s]
+[n2cs3] cut 78: latih [57, 60, 64, 67, 71] | 58 fitur | muat 31s
+   listwise: latih 0.4618 | val 0.4191 [158s]

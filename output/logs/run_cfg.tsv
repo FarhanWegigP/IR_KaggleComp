@@ -1,0 +1,24 @@
+r09s4	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --trees 1000 --depth 6 --ncut 5 --seed 4
+scs4	--lr 0.05 --mcw 20 --pairs 30 --col 0.7 --trees 1000 --depth 6 --ncut 5 --seed 4
+r09s5	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --trees 1000 --depth 6 --ncut 5 --seed 5
+scs5	--lr 0.05 --mcw 20 --pairs 30 --col 0.7 --trees 1000 --depth 6 --ncut 5 --seed 5
+r09s6	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --trees 1000 --depth 6 --ncut 5 --seed 6
+scs6	--lr 0.05 --mcw 20 --pairs 30 --col 0.7 --trees 1000 --depth 6 --ncut 5 --seed 6
+r09s7	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --trees 1000 --depth 6 --ncut 5 --seed 7
+scs7	--lr 0.05 --mcw 20 --pairs 30 --col 0.7 --trees 1000 --depth 6 --ncut 5 --seed 7
+r09s1	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --trees 1000 --depth 6 --ncut 5 --seed 1
+r09s2	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --trees 1000 --depth 6 --ncut 5 --seed 2
+r09s3	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --trees 1000 --depth 6 --ncut 5 --seed 3
+m_s1	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --depth 6 --ncut 99 --trees 1000 --cuts step1
+m_s2	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --depth 6 --ncut 99 --trees 1000 --cuts step2
+m_s3	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --depth 6 --ncut 99 --trees 1000 --cuts step3
+m_s1t3k	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --depth 6 --ncut 99 --trees 3000 --cuts step1
+m_s2t3k	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --depth 6 --ncut 99 --trees 3000 --cuts step2
+m_t3k	--lr 0.05 --mcw 100 --pairs 30 --col 0.3 --depth 6 --ncut 99 --trees 3000
+r02s1	--lr 0.05 --mcw 100 --pairs 60 --col 0.3 --trees 1800 --depth 5 --ncut 8 --seed 1
+r02s2	--lr 0.05 --mcw 100 --pairs 60 --col 0.3 --trees 1800 --depth 5 --ncut 8 --seed 2
+r02s3	--lr 0.05 --mcw 100 --pairs 60 --col 0.3 --trees 1800 --depth 5 --ncut 8 --seed 3
+r02s4	--lr 0.05 --mcw 100 --pairs 60 --col 0.3 --trees 1800 --depth 5 --ncut 8 --seed 4
+r02s5	--lr 0.05 --mcw 100 --pairs 60 --col 0.3 --trees 1800 --depth 5 --ncut 8 --seed 5
+r02s6	--lr 0.05 --mcw 100 --pairs 60 --col 0.3 --trees 1800 --depth 5 --ncut 8 --seed 6
+r02s7	--lr 0.05 --mcw 100 --pairs 60 --col 0.3 --trees 1800 --depth 5 --ncut 8 --seed 7

@@ -1,0 +1,17 @@
+/root/IR_KaggleComp/v9_lgcn.py:31: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  A = torch.sparse_coo_tensor(torch.from_numpy(np.stack([r, c])), torch.from_numpy(v.astype(np.float32)), (n, n)).coalesce()
+/root/IR_KaggleComp/v9_lgcn.py:64: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot += float(loss)
+  lgcn cut 78 ep0 loss 0.5220 (179s)
+  lgcn cut 78 ep1 loss 0.2279 (352s)
+  lgcn cut 78 ep2 loss 0.1666 (525s)
+  lgcn cut 78 ep3 loss 0.1375 (698s)
+  lgcn cut 78 ep4 loss 0.1172 (873s)
+  lgcn cut 78 ep5 loss 0.1025 (1047s)
+  lgcn cut 78 ep6 loss 0.0916 (1220s)
+  lgcn cut 78 ep7 loss 0.0833 (1393s)
+  lgcn cut 78 ep8 loss 0.0764 (1567s)
+  lgcn cut 78 ep9 loss 0.0707 (1739s)
+LGCN cut 78 @30: 0.1907 explore 0.0663
+LGCN cut 78 @100: 0.2766 explore 0.1104
